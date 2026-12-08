@@ -68,7 +68,7 @@ Matched against the live `saleApp` database (330 active shared products) on 2026
 | arouge-lip, arouge-liquid | #53 アルージェ (one family product covering the whole line) |
 | prieclat-wrinkle, prieclat-serum | #247 プリエクラ (family; aliases パワーセラム, レチノオイル…) |
 
-## New products (5 + the "new" rows above)
+## New products (6, plus the 2 "new product" rows above = 8)
 
 vc60000 (薬日本堂 VC60000＆プラセンタ), ss-uv-aqua (エスセレクト アクアマイルド UVカットジェル),
 kakkisei (活輝生), nu-inulin (イヌリンファイバー), nu-glucosamine (N-アセチルグルコサミン50000＆MSM),
