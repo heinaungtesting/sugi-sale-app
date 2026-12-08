@@ -61,7 +61,7 @@ describe('Prisma schema contract', () => {
   it('maps reviewed customer info with product classification', () => {
     expect(schema).toMatch(/model Product \{[\s\S]*?productType\s+String\s+@default\("other"\)\s+@map\("product_type"\)/);
     expect(schema).toMatch(/model Product \{[\s\S]*?riskClass\s+String\?\s+@map\("risk_class"\)/);
-    expect(schema).toMatch(/model ProductCustomerInfo \{[\s\S]*?@@unique\(\[productId, language, fieldKey\]/);
+    expect(schema).toMatch(/model ProductCustomerInfo \{[\s\S]*?@@unique\(\[productId, itemKey, language, fieldKey\]/);
     expect(schema).toMatch(/model ProductCustomerInfo \{[\s\S]*?reviewer\s+SugiUser\?\s+@relation/);
   });
 });

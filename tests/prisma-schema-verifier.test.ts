@@ -67,7 +67,7 @@ describe('Prisma schema verifier', () => {
       'idx_puf_published',
       'idx_products_search_pgroonga',
       'idx_product_variants_search_pgroonga',
-      'product_customer_info_product_language_field_key',
+      'product_customer_info_product_item_language_field_key',
       'idx_pci_published',
       'idx_pci_review_queue',
       'idx_pci_content_version',
@@ -106,6 +106,13 @@ describe('Prisma schema verifier', () => {
   });
 
   it('requires PostgreSQL-only constraints, generated columns, persistence, indexes, and native columns', () => {
+    expect(expectedSchemaSemantics.checkConstraints).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ name: 'product_customer_info_language_check', definitionIncludes: expect.arrayContaining(['zh-hant']) }),
+        expect.objectContaining({ name: 'product_customer_info_field_key_check', definitionIncludes: expect.arrayContaining(['best_for', 'supports']) }),
+        expect.objectContaining({ name: 'product_customer_info_item_key_check' }),
+      ]),
+    );
     expect(expectedSchemaSemantics.checkConstraints).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ name: 'sales_logs_quantity_check' }),

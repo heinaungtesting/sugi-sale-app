@@ -36,3 +36,22 @@ describe('Prisma initial migration contract', () => {
     expect(migration).not.toMatch(/^\s*WITH\b/im);
   });
 });
+
+describe('Product Space content migration', () => {
+  it('adds item_key, zh-Hant and guide field keys', () => {
+    const migration = readFileSync(
+      join(process.cwd(), 'prisma/migrations/20261208_product_space_content/migration.sql'),
+      'utf8',
+    );
+    expect(migration).toMatch(/^BEGIN;/m);
+    expect(migration).toMatch(/^COMMIT;/m);
+    expect(migration).toContain(`ADD COLUMN "item_key" TEXT NOT NULL DEFAULT ''`);
+    expect(migration).toContain(`'zh-Hant'`);
+    for (const key of ['what', 'why', 'features', 'best_for', 'limits', 'dose', 'supports', 'say']) {
+      expect(migration).toContain(`'${key}'`);
+    }
+    expect(migration).toContain('DROP INDEX IF EXISTS "sugi"."product_customer_info_product_language_field_key"');
+    expect(migration).toContain('CREATE UNIQUE INDEX "product_customer_info_product_item_language_field_key"');
+    expect(migration).not.toMatch(/^\s*(?:INSERT|DELETE)\b/im);
+  });
+});

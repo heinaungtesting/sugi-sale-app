@@ -321,6 +321,7 @@ model EnrichmentAudit {
 model ProductCustomerInfo {
   id             BigInt    @id @default(autoincrement())
   productId      BigInt    @map("product_id")
+  itemKey        String    @default("") @map("item_key")
   language       String
   fieldKey       String    @map("field_key")
   body           String
@@ -339,7 +340,7 @@ model ProductCustomerInfo {
   product        Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
   reviewer       SugiUser? @relation(fields: [reviewedBy], references: [id], onDelete: NoAction)
 
-  @@unique([productId, language, fieldKey], map: "product_customer_info_product_language_field_key")
+  @@unique([productId, itemKey, language, fieldKey], map: "product_customer_info_product_item_language_field_key")
   @@index([contentVersion], map: "idx_pci_content_version")
   @@map("product_customer_info")
   @@schema("sugi")
