@@ -33,15 +33,39 @@ describe('customer info UI contract', () => {
     expect(cache).toContain('carded_product_ids');
   });
 
-  it('shows EN and 中文 with a remembered choice and the fixed section order', () => {
+  it('shows four languages with a remembered choice and the fixed section order', () => {
     const card = source('components/CustomerInfoCard.tsx');
     const domain = source('domain/customer-info/customer-info.ts');
     expect(card).toContain('saveCardLanguage(next)');
-    expect(domain).toContain("toggle: 'EN'");
-    expect(domain).toContain("toggle: '中文'");
+    for (const toggle of ["toggle: 'EN'", "toggle: '简体'", "toggle: '繁體'", "toggle: '日本語'"]) expect(domain).toContain(toggle);
     expect(domain).toContain("'unique_features', 'purpose', 'risks', 'ingredients'");
     expect(card).toContain('card.product_name');
     expect(card).toContain('copy.disclaimer');
+  });
+
+  it('shows a picker when a product has several items, and guide sections as lists and a quote', () => {
+    const card = source('components/CustomerInfoCard.tsx');
+    expect(card).toContain('copy.choose');
+    expect(card).toContain('copy.back');
+    expect(card).toContain('GUIDE_SECTION_ORDER');
+    expect(card).toContain('LIST_FIELDS');
+    expect(card).toContain('customer-info-say');
+    expect(card).toContain('customer-info-picker');
+    expect(card).toContain('items.length === 1');
+  });
+
+  it('drops the old single-card offline cache when the cache shape changes', () => {
+    const cache = source('lib/customer-info-cache.ts');
+    expect(cache).toContain('const DB_VERSION = 2;');
+    expect(cache).toContain("deleteObjectStore('cards')");
+    expect(cache).toContain('CustomerInfoCard[]');
+  });
+
+  it('styles Traditional Chinese, lists, the picker and the quoted phrase', () => {
+    const css = source('app/globals.css');
+    expect(css).toMatch(/\[lang="zh-Hant"\][^{]*\{ font-family: "Noto Sans TC"/);
+    expect(css).toContain('.customer-info-picker');
+    expect(css).toContain('.customer-info-say');
   });
 
   it('meets the readability and touch-target rules', () => {

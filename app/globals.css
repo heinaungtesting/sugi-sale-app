@@ -3671,15 +3671,17 @@ button:active { transform: scale(.97); }
   position: sticky;
   top: 0;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
   padding: 8px 0;
   background: var(--ci-bg);
 }
 .customer-info-toggle { display: inline-flex; border: 2px solid var(--ci-ink); border-radius: 999px; overflow: hidden; }
 .customer-info-toggle button {
-  min-width: 72px;
+  min-width: 56px;
+  padding: 0 10px;
   min-height: 48px;
   border: 0;
   border-radius: 0;
@@ -3702,6 +3704,7 @@ button:active { transform: scale(.97); }
 }
 .customer-info-body, .customer-info-status { font-size: max(20px, 1.25rem); line-height: 1.6; }
 .customer-info-overlay [lang="zh-Hans"], .customer-info-overlay[lang="zh-Hans"] { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+.customer-info-overlay [lang="zh-Hant"], .customer-info-overlay[lang="zh-Hant"] { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; }
 .customer-info-body h2, .customer-info-status h2 { margin: 12px 0 0; font-size: 1.5em; line-height: 1.3; }
 .customer-info-ja-name { margin: 4px 0 0; color: var(--ci-muted); font-size: .85em; }
 .customer-info-badge {
@@ -3718,6 +3721,40 @@ button:active { transform: scale(.97); }
 .customer-info-section p { margin: 0; white-space: pre-line; }
 .customer-info-risks { border-left: 4px solid #b45309; padding-left: 12px; }
 .customer-info-note { font-weight: 700; }
+.customer-info-section ul { margin: 0; padding-left: 1.2em; }
+.customer-info-section li + li { margin-top: 6px; }
+.customer-info-limits { border-left: 4px solid #b45309; padding-left: 12px; }
+.customer-info-say-quote {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--ci-active);
+  border-radius: 8px;
+  background: var(--ci-badge);
+  font-style: normal;
+}
+.customer-info-back {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 2px solid var(--ci-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ci-ink);
+  font-weight: 700;
+}
+.customer-info-choose { margin: 12px 0 8px; color: var(--ci-muted); }
+.customer-info-picker { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.customer-info-picker button {
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 2px solid var(--ci-line);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ci-ink);
+  font-size: 1em;
+  font-weight: 700;
+  text-align: left;
+}
 .customer-info-disclaimer { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--ci-line); color: var(--ci-muted); font-size: .8em; }
 
 /* ── Admin: customer info review ─────────────────────────────────────────── */

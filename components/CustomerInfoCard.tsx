@@ -5,30 +5,57 @@ import {
   CARD_COPY,
   CARD_SECTION_ORDER,
   CUSTOMER_LANGUAGES,
+  GUIDE_SECTION_ORDER,
+  LIST_FIELDS,
   badgeText,
   type CustomerInfoCard as Card,
   type CustomerLanguage,
+  type FieldKey,
 } from '@/domain/customer-info/customer-info';
 import { getCachedCards, readCardLanguage, saveCardLanguage } from '@/lib/customer-info-cache';
 
-type Cards = Partial<Record<CustomerLanguage, Card>>;
+type Cards = Partial<Record<CustomerLanguage, Card[]>>;
 
 async function fetchCards(productId: number): Promise<Cards> {
   const cards: Cards = {};
   await Promise.all(CUSTOMER_LANGUAGES.map(async (language) => {
     const response = await fetch(`/api/products/${productId}/customer-info?lang=${language}`, { cache: 'no-store' }).catch(() => null);
-    if (response?.status === 200) cards[language] = await response.json() as Card;
+    if (response?.status === 200) {
+      const { items } = await response.json() as { items: Card[] };
+      if (items.length > 0) cards[language] = items;
+    }
   }));
   return cards;
 }
 
+function Section({ field, card }: { field: Exclude<FieldKey, 'display_name'>; card: Card }) {
+  const body = card.fields[field];
+  if (!body) return null;
+  const copy = CARD_COPY[card.language];
+  const isList = (LIST_FIELDS as readonly string[]).includes(field);
+  return (
+    <section className={`customer-info-section customer-info-${field}`}>
+      <h3>{copy.sections[field]}</h3>
+      {isList ? (
+        <ul>{body.split('\n').filter((line) => line.trim()).map((line, index) => <li key={index}>{line}</li>)}</ul>
+      ) : field === 'say' ? (
+        <blockquote className="customer-info-say-quote">{body}</blockquote>
+      ) : (
+        <p>{body}</p>
+      )}
+    </section>
+  );
+}
+
 /**
  * Full-screen card staff turn toward the customer. Reads the device cache
- * first so it opens with no signal; it never touches the sale queue.
+ * first so it opens with no signal; it never touches the sale queue. When one
+ * product carries several catalogue items, staff pick the item first.
  */
 export function CustomerInfoCard({ productId, productName, onClose }: { productId: number; productName: string; onClose: () => void }) {
   const [cards, setCards] = useState<Cards | null>(null);
   const [language, setLanguage] = useState<CustomerLanguage>('en');
+  const [itemKey, setItemKey] = useState<string | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -63,9 +90,11 @@ export function CustomerInfoCard({ productId, productName, onClose }: { productI
     };
   }, [onClose]);
 
-  const languages = CUSTOMER_LANGUAGES.filter((code) => cards?.[code]);
-  const activeLanguage = cards?.[language] ? language : languages[0];
-  const card = activeLanguage ? cards?.[activeLanguage] : undefined;
+  const languages = CUSTOMER_LANGUAGES.filter((code) => cards?.[code]?.length);
+  const activeLanguage = cards?.[language]?.length ? language : languages[0];
+  const items = (activeLanguage && cards?.[activeLanguage]) || [];
+  // The chosen item stays selected across languages when it exists there.
+  const card = items.length === 1 ? items[0] : items.find((item) => item.item_key === itemKey);
   const copy = CARD_COPY[activeLanguage ?? 'en'];
 
   function choose(next: CustomerLanguage) {
@@ -77,6 +106,9 @@ export function CustomerInfoCard({ productId, productName, onClose }: { productI
     <div className="customer-info-overlay" role="dialog" aria-modal="true" aria-labelledby="customer-info-title" lang={activeLanguage ?? 'en'}>
       <div className="customer-info-sheet">
         <div className="customer-info-toolbar">
+          {card && items.length > 1 && (
+            <button type="button" className="customer-info-back" onClick={() => setItemKey(null)}>‹ {copy.back}</button>
+          )}
           {languages.length > 0 && (
             <div className="customer-info-toggle" role="group" aria-label="Language">
               {languages.map((code) => (
@@ -98,11 +130,23 @@ export function CustomerInfoCard({ productId, productName, onClose }: { productI
 
         {cards === null ? (
           <p className="customer-info-status" aria-live="polite">…</p>
-        ) : !card ? (
+        ) : items.length === 0 ? (
           <div className="customer-info-status">
             <h2 id="customer-info-title" lang="ja">{productName}</h2>
             <p lang="ja">準備中 — この商品のお客様向け情報はまだありません。</p>
             <p>Customer information for this product is not available yet.</p>
+          </div>
+        ) : !card ? (
+          <div className="customer-info-body">
+            <h2 id="customer-info-title" lang="ja">{productName}</h2>
+            <p className="customer-info-choose">{copy.choose}</p>
+            <ul className="customer-info-picker">
+              {items.map((item) => (
+                <li key={item.item_key}>
+                  <button type="button" onClick={() => setItemKey(item.item_key)}>{item.fields.display_name}</button>
+                </li>
+              ))}
+            </ul>
           </div>
         ) : (
           <article className="customer-info-body">
@@ -111,12 +155,9 @@ export function CustomerInfoCard({ productId, productName, onClose }: { productI
               <p className="customer-info-ja-name" lang="ja">{card.product_name}</p>
               <p className="customer-info-badge">{badgeText(card)}</p>
             </header>
-            {CARD_SECTION_ORDER.map((key) => card.fields[key] ? (
-              <section key={key} className={`customer-info-section customer-info-${key}`}>
-                <h3>{copy.sections[key]}</h3>
-                <p>{card.fields[key]}</p>
-              </section>
-            ) : null)}
+            {(card.layout === 'guide' ? GUIDE_SECTION_ORDER : CARD_SECTION_ORDER).map((field) => (
+              <Section key={field} field={field} card={card} />
+            ))}
             {card.product_type === 'supplement' && <p className="customer-info-note">{copy.supplementNote}</p>}
             <footer className="customer-info-disclaimer">{copy.disclaimer}</footer>
           </article>

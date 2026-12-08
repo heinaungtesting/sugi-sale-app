@@ -2,17 +2,18 @@
 
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import { useEffect, useState } from 'react';
-import type { CustomerInfoCard, CustomerLanguage } from '@/domain/customer-info/customer-info';
+import { isCustomerLanguage, type CustomerInfoCard, type CustomerLanguage } from '@/domain/customer-info/customer-info';
 
 // Published customer cards cached on the device so the card opens with no
 // signal (FR offline). Cards are shared catalog content, not per-user data.
 
 const DB_NAME = 'sugi-customer-info';
-const DB_VERSION = 1;
+// v2: a product holds a list of item cards per language (Product Space import).
+const DB_VERSION = 2;
 const SYNC_INTERVAL_MS = 6 * 60 * 60 * 1000;
 export const CARD_LANGUAGE_STORAGE_KEY = 'sugi-customer-info-language';
 
-export type CachedProductCards = { product_id: number; cards: Partial<Record<CustomerLanguage, CustomerInfoCard>> };
+export type CachedProductCards = { product_id: number; cards: Partial<Record<CustomerLanguage, CustomerInfoCard[]>> };
 
 type BundleResponse = {
   version: number;
@@ -35,7 +36,13 @@ const listeners = new Set<(ids: Set<number>) => void>();
 function db() {
   if (!dbPromise) {
     dbPromise = openDB<CustomerInfoDb>(DB_NAME, DB_VERSION, {
-      upgrade(database) {
+      upgrade(database, oldVersion) {
+        // Older caches hold one card per language: drop them and the sync
+        // version so the next sync is a full one in the new shape.
+        if (oldVersion >= 1) {
+          database.deleteObjectStore('cards');
+          database.deleteObjectStore('meta');
+        }
         database.createObjectStore('cards', { keyPath: 'product_id' });
         database.createObjectStore('meta', { keyPath: 'key' });
       },
@@ -134,7 +141,8 @@ export function useCustomerInfoIndex(): Set<number> {
 
 export function readCardLanguage(): CustomerLanguage {
   try {
-    return window.localStorage.getItem(CARD_LANGUAGE_STORAGE_KEY) === 'zh-Hans' ? 'zh-Hans' : 'en';
+    const stored = window.localStorage.getItem(CARD_LANGUAGE_STORAGE_KEY);
+    return isCustomerLanguage(stored) ? stored : 'en';
   } catch {
     return 'en';
   }
