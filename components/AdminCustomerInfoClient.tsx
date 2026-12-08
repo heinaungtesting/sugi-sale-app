@@ -8,6 +8,7 @@ import {
   PRODUCT_TYPES,
   RISK_CLASSES,
   findBlockedClaims,
+  isClaimCheckedField,
   type ContentLanguage,
   type FieldKey,
   type ProductType,
@@ -17,6 +18,7 @@ import {
 
 type QueueRow = {
   id: number;
+  item_key: string;
   language: ContentLanguage;
   field_key: FieldKey;
   body: string;
@@ -44,9 +46,17 @@ const FIELD_LABELS: Record<FieldKey, string> = {
   ingredients: '成分',
   kampo_formula: '処方（漢方）',
   claim: '表示制度の届出表示',
+  what: '何の商品か',
+  why: 'おすすめ理由',
+  features: '特徴',
+  best_for: 'こんな方に',
+  limits: '注意',
+  dose: '用法',
+  supports: 'その他の成分',
+  say: '接客フレーズ',
 };
 
-const LANGUAGE_LABELS: Record<ContentLanguage, string> = { ja: '日本語（原文）', en: 'English', 'zh-Hans': '简体中文' };
+const LANGUAGE_LABELS: Record<ContentLanguage, string> = { ja: '日本語', en: 'English', 'zh-Hans': '简体中文', 'zh-Hant': '繁體中文' };
 const STATUS_LABELS: Record<RowStatus, string> = { draft: '下書き', published: '公開中', rejected: '差し戻し', stale: '要再確認' };
 const ERROR_LABELS: Record<string, string> = {
   ja_not_published: '先に日本語の原文を承認してください。',
@@ -58,7 +68,7 @@ function RowEditor({ row, productType, hasClaim, onChanged }: { row: QueueRow; p
   const [body, setBody] = useState(row.body);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const blocked = productType === 'supplement' && !hasClaim && row.field_key !== 'claim' ? findBlockedClaims(body) : [];
+  const blocked = productType === 'supplement' && !hasClaim && isClaimCheckedField(row.field_key) ? findBlockedClaims(body) : [];
 
   async function send(payload: Record<string, unknown>) {
     setBusy(true);
@@ -335,7 +345,9 @@ export function AdminCustomerInfoClient({ initialQueue, initialHermes }: { initi
       {queue.length === 0 && <p className="muted">対象の商品はありません。</p>}
 
       {queue.map((product) => {
-        const byKey = new Map(product.rows.map((row) => [`${row.language}:${row.field_key}`, row]));
+        const byKey = new Map(product.rows.map((row) => [`${row.item_key}:${row.language}:${row.field_key}`, row]));
+        const items = [...new Set(product.rows.map((row) => row.item_key))].sort();
+        const hasClaim = (language: ContentLanguage) => product.rows.some((row) => row.language === language && row.field_key === 'claim' && row.status === 'published');
         return (
           <article key={product.product_id} className="ci-product">
             <h2>{product.product_name}</h2>
@@ -353,24 +365,28 @@ export function AdminCustomerInfoClient({ initialQueue, initialHermes }: { initi
                 </ul>
               </details>
             )}
-            {FIELD_KEYS.filter((key) => CONTENT_LANGUAGES.some((language) => byKey.has(`${language}:${key}`))).map((key) => (
-              <section key={key} className="ci-field">
-                <h3>{FIELD_LABELS[key]}</h3>
-                <div className="ci-columns">
-                  {CONTENT_LANGUAGES.map((language) => {
-                    const row = byKey.get(`${language}:${key}`);
-                    const hasClaim = byKey.get(`${language}:claim`)?.status === 'published';
-                    return (
-                      <div key={language} className="ci-column">
-                        <h4>{LANGUAGE_LABELS[language]}</h4>
-                        {row
-                          ? <RowEditor key={`${row.id}:${row.status}:${row.body}`} row={row} productType={product.product_type} hasClaim={hasClaim} onChanged={() => reload()} />
-                          : <p className="muted">未作成</p>}
-                      </div>
-                    );
-                  })}
-                </div>
-              </section>
+            {items.map((item) => (
+              <div key={item || 'classic'} className="ci-item">
+                {item && <h3 className="ci-item-title">{byKey.get(`${item}:ja:display_name`)?.body ?? item}</h3>}
+                {FIELD_KEYS.filter((key) => CONTENT_LANGUAGES.some((language) => byKey.has(`${item}:${language}:${key}`))).map((key) => (
+                  <section key={key} className="ci-field">
+                    <h3>{FIELD_LABELS[key]}</h3>
+                    <div className="ci-columns">
+                      {CONTENT_LANGUAGES.map((language) => {
+                        const row = byKey.get(`${item}:${language}:${key}`);
+                        return (
+                          <div key={language} className="ci-column">
+                            <h4>{item === '' && language === 'ja' ? `${LANGUAGE_LABELS[language]}（原文）` : LANGUAGE_LABELS[language]}</h4>
+                            {row
+                              ? <RowEditor key={`${row.id}:${row.status}:${row.body}`} row={row} productType={product.product_type} hasClaim={hasClaim(language)} onChanged={() => reload()} />
+                              : <p className="muted">未作成</p>}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </section>
+                ))}
+              </div>
             ))}
           </article>
         );

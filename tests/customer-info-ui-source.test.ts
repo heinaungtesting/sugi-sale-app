@@ -86,6 +86,14 @@ describe('customer info UI contract', () => {
     expect(source('app/admin/page.tsx')).toContain('/admin/customer-info');
   });
 
+  it('admin review groups by item and labels guide fields', () => {
+    const admin = source('components/AdminCustomerInfoClient.tsx');
+    expect(admin).toContain("'zh-Hant': '繁體中文'");
+    expect(admin).toContain('接客フレーズ');
+    expect(admin).toContain('isClaimCheckedField(row.field_key)');
+    expect(admin).toMatch(/`\$\{row\.item_key\}:\$\{row\.language\}:\$\{row\.field_key\}`/);
+  });
+
   it('never auto-publishes customer info from the enrichment publisher', () => {
     expect(source('scripts/enrich/publish.ts')).not.toContain('product_customer_info');
     const ingest = source('app/api/admin/customer-info/ingest/route.ts');
