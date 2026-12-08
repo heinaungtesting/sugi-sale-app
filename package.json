@@ -15,6 +15,7 @@
     "create:admin": "tsx scripts/create-admin.ts",
     "seed:user": "tsx scripts/create-user.ts",
     "seed:catalog": "tsx prisma/seed.ts",
+    "import:product-space": "tsx scripts/product-space/import.ts",
     "backup": "bash scripts/backup-db.sh",
     "restore": "bash scripts/restore-db.sh"
   },

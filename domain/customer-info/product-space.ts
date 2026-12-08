@@ -1,5 +1,10 @@
 // Product Space export (v32) → structured records. Pure: no I/O, so the
 // parser, the import and the tests share one reading of the export.
+// Server/script only (uses node:crypto); the client never imports it.
+import { createHash } from 'node:crypto';
+import type { FieldKey, ProductType, RiskClass } from './customer-info';
+
+export const IMPORT_SOURCE = 'product-space-v32';
 
 export const PRODUCT_SPACE_LANGS = ['en', 'zh-Hans', 'zh-Hant', 'ja'] as const;
 export type ProductSpaceLang = (typeof PRODUCT_SPACE_LANGS)[number];
@@ -133,4 +138,61 @@ export function parseProductSpaceExport(markdown: string): ProductSpaceRecord[] 
   if (start < 0) throw new Error('export has no "## 5." products section');
   const section = markdown.slice(start, end < 0 ? undefined : end);
   return section.split(/\n### 5\.\d+ /).slice(1).map(parseProduct);
+}
+
+// ── Import mapping ───────────────────────────────────────────────────────────
+
+export type ImportRow = { language: ProductSpaceLang; field_key: FieldKey; body: string };
+
+const TEXT_FIELDS: Array<[keyof ProductSpaceText, FieldKey]> = [
+  ['name', 'display_name'],
+  ['what', 'what'],
+  ['why', 'why'],
+  ['features', 'features'],
+  ['best', 'best_for'],
+  ['limits', 'limits'],
+  ['dose', 'dose'],
+  ['say', 'say'],
+];
+
+/** One row per language and field; lists become one line per bullet; empty fields are skipped. */
+export function buildImportRows(record: ProductSpaceRecord): ImportRow[] {
+  const rows: ImportRow[] = [];
+  for (const language of PRODUCT_SPACE_LANGS) {
+    const text = record.text[language];
+    for (const [source, field_key] of TEXT_FIELDS) {
+      const value = text[source];
+      const body = (Array.isArray(value) ? value.join('\n') : value).trim();
+      if (body) rows.push({ language, field_key, body });
+    }
+    const supports = record.supports[language].join('\n').trim();
+    if (supports) rows.push({ language, field_key: 'supports', body: supports });
+  }
+  return rows;
+}
+
+const RISK_BY_CLASSIFICATION: Record<string, RiskClass> = {
+  '指定第2類医薬品': 'designated2',
+  '第2類医薬品': 'class2',
+  '第3類医薬品': 'class3',
+  '医薬部外品': 'quasi_drug',
+};
+
+/** The badge classification the export implies (spec 6.3). */
+export function classificationFor(record: ProductSpaceRecord): { product_type: ProductType; risk_class: RiskClass | null } {
+  if (record.cat === 'supplement') return { product_type: 'supplement', risk_class: 'food' };
+  const fromLabel = record.classification ? RISK_BY_CLASSIFICATION[record.classification] ?? null : null;
+  if (record.cat === 'medicine') return { product_type: 'medicine', risk_class: fromLabel };
+  if (record.quasi || fromLabel === 'quasi_drug') return { product_type: 'other', risk_class: 'quasi_drug' };
+  return { product_type: 'other', risk_class: null };
+}
+
+/** Recorded in prompt_version so a re-run can tell its own text from an admin edit. */
+export function importStamp(body: string): string {
+  return `export-v32:${createHash('sha256').update(body, 'utf8').digest('hex').slice(0, 16)}`;
+}
+
+/** App category for products the import has to create. */
+export function categoryFor(record: ProductSpaceRecord): string {
+  return ['medicine', 'supplement', 'oralcare'].includes(record.cat) ? 'ヘルスケア' : '化粧品';
 }

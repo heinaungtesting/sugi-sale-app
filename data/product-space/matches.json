@@ -1,0 +1,176 @@
+{
+  "guard-kowa": {
+    "productId": 146
+  },
+  "beta-sg": {
+    "productId": 258
+  },
+  "vc60000": {
+    "create": true
+  },
+  "lipo-vc": {
+    "productId": 269
+  },
+  "curety": {
+    "productId": 113
+  },
+  "ppt-shampoo": {
+    "productId": 153
+  },
+  "chondroitin": {
+    "productId": 135
+  },
+  "arouge-lip": {
+    "productId": 53
+  },
+  "coq10": {
+    "productId": 323
+  },
+  "denthealth": {
+    "productId": 167
+  },
+  "ss-uv-aqua": {
+    "create": true
+  },
+  "ss-uv-toneup": {
+    "productId": 60
+  },
+  "piles-exa": {
+    "productId": 223
+  },
+  "elixir-std": {
+    "productId": 62
+  },
+  "elixir-bright": {
+    "productId": 65
+  },
+  "elixir-pink": {
+    "productId": 64
+  },
+  "elixir-beige": {
+    "productId": 63
+  },
+  "euglena": {
+    "productId": 265
+  },
+  "yunker-zonne": {
+    "productId": 263
+  },
+  "hepalyse-ex": {
+    "productId": 255
+  },
+  "nmn50000": {
+    "productId": 10
+  },
+  "clever": {
+    "productId": 122
+  },
+  "arouge-liquid": {
+    "productId": 53
+  },
+  "ss-aojiru": {
+    "productId": 308
+  },
+  "ss-zinc": {
+    "productId": 286
+  },
+  "ss-retinol": {
+    "productId": 352
+  },
+  "ss-multivit": {
+    "productId": 273
+  },
+  "ss-hemeiron": {
+    "productId": 272
+  },
+  "bofu-z": {
+    "productId": 329
+  },
+  "bufferin-dx": {
+    "productId": 202
+  },
+  "ss-lutein": {
+    "productId": 276
+  },
+  "nu-lutein": {
+    "create": true
+  },
+  "nu-nattokinase": {
+    "productId": 317
+  },
+  "nu-crocetin": {
+    "productId": 11
+  },
+  "kakkisei": {
+    "create": true
+  },
+  "rakkisei": {
+    "productId": 344
+  },
+  "hyakkisei": {
+    "productId": 338
+  },
+  "nu-inulin": {
+    "create": true
+  },
+  "lumin-a": {
+    "productId": 278
+  },
+  "hyalein-s": {
+    "productId": 230
+  },
+  "medplus12": {
+    "productId": 142
+  },
+  "guard-ex": {
+    "productId": 143
+  },
+  "medplus-active": {
+    "create": true
+  },
+  "knoll-mask": {
+    "productId": 188
+  },
+  "nu-glucosamine": {
+    "create": true
+  },
+  "nu-koso234": {
+    "create": true
+  },
+  "nu-denshichi": {
+    "productId": 306
+  },
+  "genseiju-ginseng": {
+    "productId": 325
+  },
+  "genseiju-kumazasa": {
+    "productId": 324
+  },
+  "nmn88800": {
+    "productId": 350
+  },
+  "hari-premium-nx": {
+    "productId": 199
+  },
+  "hari-ace-premium-a": {
+    "productId": 196
+  },
+  "hari-v-sekitome": {
+    "productId": 191
+  },
+  "prieclat-wrinkle": {
+    "productId": 247
+  },
+  "prieclat-serum": {
+    "productId": 247
+  },
+  "elixir-serum-aa": {
+    "productId": 357
+  },
+  "elixir-totalv": {
+    "productId": 347
+  },
+  "elixir-retinol-l": {
+    "productId": 76
+  }
+}
