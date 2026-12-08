@@ -16,7 +16,7 @@ describe.skipIf(!databaseUrl)('customer info repository (PostgreSQL)', () => {
   const reviewer = { id: 0, username: 'reviewer' };
 
   async function rowId(language: string, field: string) {
-    const result = await pool.query('SELECT id FROM product_customer_info WHERE product_id = $1 AND language = $2 AND field_key = $3', [productId, language, field]);
+    const result = await pool.query(`SELECT id FROM product_customer_info WHERE product_id = $1 AND item_key = '' AND language = $2 AND field_key = $3`, [productId, language, field]);
     return Number(result.rows[0].id);
   }
 
@@ -79,18 +79,19 @@ describe.skipIf(!databaseUrl)('customer info repository (PostgreSQL)', () => {
     for (const field of REQUIRED.slice(0, -1)) {
       expect((await repo.reviewCustomerInfoRow(await rowId('en', field), { action: 'approve', body: null }, reviewer)).ok).toBe(true);
     }
-    expect(await repo.getCustomerInfoCard(productId, 'en')).toEqual({ status: 'unavailable', available_languages: [] });
+    expect(await repo.getCustomerInfoCards(productId, 'en')).toEqual({ status: 'unavailable', available_languages: [] });
 
     await repo.reviewCustomerInfoRow(await rowId('en', 'ingredients'), { action: 'approve', body: null }, reviewer);
-    const lookup = await repo.getCustomerInfoCard(productId, 'en');
+    const lookup = await repo.getCustomerInfoCards(productId, 'en');
     expect(lookup.status).toBe('ok');
     if (lookup.status === 'ok') {
-      expect(lookup.card.product_name).toBe('葛根湯エキス錠');
-      expect(lookup.card.fields.unique_features).toBe('EN unique_features');
-      expect(lookup.card.available_languages).toEqual(['en']);
+      expect(lookup.items).toHaveLength(1);
+      expect(lookup.items[0]).toMatchObject({ item_key: '', layout: 'classic', product_name: '葛根湯エキス錠' });
+      expect(lookup.items[0].fields.unique_features).toBe('EN unique_features');
+      expect(lookup.items[0].available_languages).toEqual(['en']);
     }
-    expect(await repo.getCustomerInfoCard(productId, 'zh-Hans')).toMatchObject({ status: 'unavailable' });
-    expect(await repo.getCustomerInfoCard(privateProductId, 'en')).toEqual({ status: 'not_found' });
+    expect(await repo.getCustomerInfoCards(productId, 'zh-Hans')).toMatchObject({ status: 'unavailable' });
+    expect(await repo.getCustomerInfoCards(privateProductId, 'en')).toEqual({ status: 'not_found' });
     const after = Number((await pool.query('SELECT COUNT(*) FROM enrichment_audit WHERE event = $1', ['customer_info_approve'])).rows[0].count);
     expect(after - before).toBe(REQUIRED.length * 2);
   });
@@ -98,7 +99,7 @@ describe.skipIf(!databaseUrl)('customer info repository (PostgreSQL)', () => {
   it('puts published cards in the offline bundle', async () => {
     const bundle = await repo.getCustomerInfoBundle(0);
     expect(bundle.carded_product_ids).toEqual([productId]);
-    expect(bundle.products[0].cards.en?.fields.purpose).toBe('EN purpose');
+    expect(bundle.products[0].cards.en?.[0].fields.purpose).toBe('EN purpose');
     expect(await repo.getCustomerInfoBundle(bundle.version)).toMatchObject({ products: [], carded_product_ids: [productId] });
   });
 
@@ -106,7 +107,7 @@ describe.skipIf(!databaseUrl)('customer info repository (PostgreSQL)', () => {
     const { version } = await repo.getCustomerInfoBundle(0);
     const result = await repo.reviewCustomerInfoRow(await rowId('ja', 'purpose'), { action: 'approve', body: 'JA purpose (改訂)' }, reviewer);
     expect(result.ok && result.staled_row_ids).toEqual([await rowId('en', 'purpose')]);
-    expect(await repo.getCustomerInfoCard(productId, 'en')).toMatchObject({ status: 'unavailable' });
+    expect(await repo.getCustomerInfoCards(productId, 'en')).toMatchObject({ status: 'unavailable' });
 
     const bundle = await repo.getCustomerInfoBundle(version);
     expect(bundle.version).toBeGreaterThan(version);
@@ -125,6 +126,34 @@ describe.skipIf(!databaseUrl)('customer info repository (PostgreSQL)', () => {
     expect(await repo.setProductClassification(productId, 'supplement', 'food', reviewer)).toBe(true);
     const result = await repo.reviewCustomerInfoRow(await rowId('ja', 'unique_features'), { action: 'approve', body: '免疫力を高める' }, reviewer);
     expect(result).toEqual({ ok: false, code: 'blocked_claims', blocked: ['免疫力'] });
+  });
+
+  it('guide rows on another item survive a Hermes Japanese approve', async () => {
+    for (const [language, field, body] of [['en', 'display_name', 'Guide EN'], ['en', 'what', 'What EN'], ['en', 'limits', 'Limits EN'], ['ja', 'display_name', 'ガイド'], ['ja', 'what', '何'], ['ja', 'limits', '注意']]) {
+      await pool.query(
+        `INSERT INTO product_customer_info (product_id, item_key, language, field_key, body, status, generated_by, reviewed_by, reviewed_at)
+         VALUES ($1, 'kakkonto-guide', $2, $3, $4, 'published', 'product-space-v32', $5, now())`,
+        [productId, language, field, body, reviewer.id],
+      );
+    }
+    const result = await repo.reviewCustomerInfoRow(await rowId('ja', 'display_name'), { action: 'approve', body: 'JA display_name (改訂)' }, reviewer);
+    expect(result.ok).toBe(true);
+    const guide = await pool.query(`SELECT DISTINCT status FROM product_customer_info WHERE product_id = $1 AND item_key = 'kakkonto-guide'`, [productId]);
+    expect(guide.rows).toEqual([{ status: 'published' }]);
+    const lookup = await repo.getCustomerInfoCards(productId, 'ja');
+    expect(lookup).toMatchObject({ status: 'ok', items: [{ item_key: 'kakkonto-guide', layout: 'guide' }] });
+  });
+
+  it('approves caution text on a supplement but still blocks selling claims', async () => {
+    const insert = async (field: string, body: string) => Number((await pool.query(
+      `INSERT INTO product_customer_info (product_id, item_key, language, field_key, body, status, generated_by)
+       VALUES ($1, 'kakkonto-guide', 'zh-Hant', $2, $3, 'draft', 'product-space-v32') RETURNING id`,
+      [productId, field, body],
+    )).rows[0].id);
+    const limits = await insert('limits', '治療中の方は医師に相談');
+    expect(await repo.reviewCustomerInfoRow(limits, { action: 'approve', body: null }, reviewer)).toMatchObject({ ok: true, status: 'published' });
+    const what = await insert('what', '病気が治る');
+    expect(await repo.reviewCustomerInfoRow(what, { action: 'approve', body: null }, reviewer)).toMatchObject({ ok: false, code: 'blocked_claims' });
   });
 
   it('enforces that a published row has a reviewer', async () => {

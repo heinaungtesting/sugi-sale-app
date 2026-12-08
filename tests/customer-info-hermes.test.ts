@@ -67,6 +67,7 @@ describe('Hermes settings rules', () => {
       callback: { method: 'POST', url: 'http://localhost/api/admin/customer-info/ingest' },
     });
     expect(JSON.stringify(body)).not.toContain('secret');
+    expect(body.allowed_fields).toEqual(['display_name', 'unique_features', 'purpose', 'risks', 'ingredients', 'kampo_formula', 'claim']);
   });
 });
 

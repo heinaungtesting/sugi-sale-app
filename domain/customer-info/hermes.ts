@@ -1,4 +1,4 @@
-import { CONTENT_LANGUAGES, FIELD_KEYS, REQUIRED_FIELDS, type ProductType, type RiskClass, type RowStatus } from './customer-info';
+import { HERMES_FIELD_KEYS, HERMES_LANGUAGES, REQUIRED_FIELDS, type ProductType, type RiskClass, type RowStatus } from './customer-info';
 
 // Settings for the Hermes agent that drafts customer info. The app calls the
 // endpoint to ask for drafts; Hermes answers later through the ingest route.
@@ -68,9 +68,9 @@ export function buildDraftRequest(product: DraftRequestProduct, callbackUrl: str
     category: product.category,
     product_type: product.product_type,
     risk_class: product.risk_class,
-    languages: CONTENT_LANGUAGES,
+    languages: HERMES_LANGUAGES,
     required_fields: REQUIRED_FIELDS,
-    allowed_fields: FIELD_KEYS,
+    allowed_fields: HERMES_FIELD_KEYS,
     existing_rows: product.existing,
     official_sources: product.sources,
     callback: { method: 'POST', url: callbackUrl, auth: 'Bearer CUSTOMER_INFO_INGEST_TOKEN' },

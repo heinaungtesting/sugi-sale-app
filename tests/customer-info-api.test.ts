@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
   currentUser: vi.fn(),
-  getCustomerInfoCard: vi.fn(),
+  getCustomerInfoCards: vi.fn(),
   getCustomerInfoBundle: vi.fn(),
   ingestCustomerInfo: vi.fn(),
   reviewCustomerInfoRow: vi.fn(),
@@ -17,7 +17,7 @@ vi.mock('@/lib/auth', () => ({
 vi.mock('@/lib/sugi-admin-db', () => ({ requireAdmin: async (user: { role: string } | null) => user?.role === 'admin' }));
 vi.mock('@/lib/sugi-db', () => ({ logSale: mocks.logSale }));
 vi.mock('@/repositories/customer-info-repository', () => ({
-  getCustomerInfoCard: mocks.getCustomerInfoCard,
+  getCustomerInfoCards: mocks.getCustomerInfoCards,
   getCustomerInfoBundle: mocks.getCustomerInfoBundle,
   ingestCustomerInfo: mocks.ingestCustomerInfo,
   reviewCustomerInfoRow: mocks.reviewCustomerInfoRow,
@@ -64,14 +64,14 @@ describe('GET /api/products/[id]/customer-info', () => {
 
   it('returns 404 for private, inactive, or missing products', async () => {
     mocks.currentUser.mockResolvedValue(staff);
-    mocks.getCustomerInfoCard.mockResolvedValue({ status: 'not_found' });
+    mocks.getCustomerInfoCards.mockResolvedValue({ status: 'not_found' });
     const response = await readCard(new Request('http://localhost/api/products/12/customer-info?lang=en'), params({ id: '12' }));
     expect(response.status).toBe(404);
   });
 
   it('returns 204 when the language has no complete published card', async () => {
     mocks.currentUser.mockResolvedValue(staff);
-    mocks.getCustomerInfoCard.mockResolvedValue({ status: 'unavailable', available_languages: ['en'] });
+    mocks.getCustomerInfoCards.mockResolvedValue({ status: 'unavailable', available_languages: ['en'] });
     const response = await readCard(new Request('http://localhost/api/products/12/customer-info?lang=zh-Hans'), params({ id: '12' }));
     expect(response.status).toBe(204);
     expect(response.headers.get('x-available-languages')).toBe('en');
@@ -79,17 +79,21 @@ describe('GET /api/products/[id]/customer-info', () => {
 
   it('returns the published card and rejects unknown languages', async () => {
     mocks.currentUser.mockResolvedValue(staff);
-    mocks.getCustomerInfoCard.mockResolvedValue({ status: 'ok', card: { product_id: 12, language: 'en' } });
+    mocks.getCustomerInfoCards.mockResolvedValue({ status: 'ok', items: [{ product_id: 12, item_key: 'arouge-lip' }, { product_id: 12, item_key: 'arouge-liquid' }] });
     const ok = await readCard(new Request('http://localhost/api/products/12/customer-info?lang=en'), params({ id: '12' }));
     expect(ok.status).toBe(200);
-    expect(await ok.json()).toEqual({ product_id: 12, language: 'en' });
+    expect((await ok.json()).items).toHaveLength(2);
+    for (const lang of ['zh-Hant', 'ja']) {
+      const other = await readCard(new Request(`http://localhost/api/products/12/customer-info?lang=${lang}`), params({ id: '12' }));
+      expect(other.status).toBe(200);
+    }
     const bad = await readCard(new Request('http://localhost/api/products/12/customer-info?lang=ko'), params({ id: '12' }));
     expect(bad.status).toBe(400);
   });
 
   it('never logs a sale', async () => {
     mocks.currentUser.mockResolvedValue(staff);
-    mocks.getCustomerInfoCard.mockResolvedValue({ status: 'ok', card: {} });
+    mocks.getCustomerInfoCards.mockResolvedValue({ status: 'ok', items: [] });
     await readCard(new Request('http://localhost/api/products/12/customer-info?lang=en'), params({ id: '12' }));
     expect(mocks.logSale).not.toHaveBeenCalled();
   });

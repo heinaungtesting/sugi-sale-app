@@ -4,6 +4,7 @@ import { pool, query, queryOne } from '@/lib/db';
 import {
   buildCards,
   findBlockedClaims,
+  isClaimCheckedField,
   requiresClaimBlocklist,
   type ContentLanguage,
   type CustomerInfoCard,
@@ -26,6 +27,7 @@ export function hashJaBody(body: string): string {
 type DbRow = {
   id: string;
   product_id: string;
+  item_key: string;
   language: ContentLanguage;
   field_key: FieldKey;
   body: string;
@@ -41,6 +43,7 @@ function toRow(row: DbRow): CustomerInfoRow {
   return {
     id: Number(row.id),
     product_id: Number(row.product_id),
+    item_key: row.item_key,
     language: row.language,
     field_key: row.field_key,
     body: row.body,
@@ -51,7 +54,7 @@ function toRow(row: DbRow): CustomerInfoRow {
   };
 }
 
-const ROW_COLUMNS = 'id, product_id, language, field_key, body, status, ja_source_hash, content_version, reviewed_at';
+const ROW_COLUMNS = 'id, product_id, item_key, language, field_key, body, status, ja_source_hash, content_version, reviewed_at';
 
 // Only active global (shared) products can carry a customer card (FR-2).
 const CARD_PRODUCT_FILTER = 'p.is_active = TRUE AND p.user_id IS NULL';
@@ -67,7 +70,7 @@ async function loadCardSources(productIds: number[]): Promise<ProductCardSource[
     ),
     query<DbRow>(
       `SELECT ${ROW_COLUMNS} FROM product_customer_info
-       WHERE product_id = ANY($1::bigint[]) AND status = 'published' AND language <> 'ja'`,
+       WHERE product_id = ANY($1::bigint[]) AND status = 'published'`,
       [productIds],
     ),
   ]);
@@ -83,20 +86,21 @@ async function loadCardSources(productIds: number[]): Promise<ProductCardSource[
 export type CardLookup =
   | { status: 'not_found' }
   | { status: 'unavailable'; available_languages: CustomerLanguage[] }
-  | { status: 'ok'; card: CustomerInfoCard };
+  | { status: 'ok'; items: CustomerInfoCard[] };
 
-export async function getCustomerInfoCard(productId: number, language: CustomerLanguage): Promise<CardLookup> {
+/** Every item card the product has in one language ('' item first). */
+export async function getCustomerInfoCards(productId: number, language: CustomerLanguage): Promise<CardLookup> {
   const [source] = await loadCardSources([productId]);
   if (!source) return { status: 'not_found' };
   const cards = buildCards(source);
-  const card = cards[language];
-  if (!card) return { status: 'unavailable', available_languages: Object.keys(cards) as CustomerLanguage[] };
-  return { status: 'ok', card };
+  const items = cards[language];
+  if (!items?.length) return { status: 'unavailable', available_languages: Object.keys(cards) as CustomerLanguage[] };
+  return { status: 'ok', items };
 }
 
 export type CustomerInfoBundle = {
   version: number;
-  products: Array<{ product_id: number; cards: Partial<Record<CustomerLanguage, CustomerInfoCard>> }>;
+  products: Array<{ product_id: number; cards: Partial<Record<CustomerLanguage, CustomerInfoCard[]>> }>;
   /** Every product that currently has a card; the client drops anything else. */
   carded_product_ids: number[];
 };
@@ -120,7 +124,7 @@ export async function getCustomerInfoBundle(since: number): Promise<CustomerInfo
     `SELECT DISTINCT pci.product_id
      FROM product_customer_info pci
      JOIN products p ON p.id = pci.product_id
-     WHERE pci.status = 'published' AND pci.language <> 'ja' AND ${CARD_PRODUCT_FILTER}`,
+     WHERE pci.status = 'published' AND ${CARD_PRODUCT_FILTER}`,
   );
   const allSources = since > 0
     ? await loadCardSources(publishedProducts.map((row) => Number(row.product_id)))
@@ -160,7 +164,7 @@ export async function listReviewQueue(statuses: RowStatus[] = ['draft', 'stale']
     query<DbRow & { source_ids: string[]; reject_reason: string | null; model_id: string | null; prompt_version: string | null }>(
       `SELECT ${ROW_COLUMNS}, source_ids, reject_reason, model_id, prompt_version
        FROM product_customer_info WHERE product_id = ANY($1::bigint[])
-       ORDER BY product_id, field_key, language`,
+       ORDER BY product_id, item_key, field_key, language`,
       [ids],
     ),
     query<{ id: string; product_id: string; url: string; source_type: string; is_official: boolean }>(
@@ -218,7 +222,7 @@ async function markTranslationsStale(client: PoolClient, productId: number, fiel
      SET status = 'stale',
          content_version = nextval('customer_info_content_version_seq'),
          updated_at = now()
-     WHERE product_id = $1 AND field_key = $2 AND language <> 'ja'
+     WHERE product_id = $1 AND item_key = '' AND field_key = $2 AND language <> 'ja'
        AND status IN ('draft', 'published')
        AND ja_source_hash IS DISTINCT FROM $3
      RETURNING id`,
@@ -245,7 +249,7 @@ export async function reviewCustomerInfoRow(
 ): Promise<ReviewResult> {
   return withTransaction(async (client) => {
     const found = await client.query<DbRow & { product_type: ProductType }>(
-      `SELECT pci.id, pci.product_id, pci.language, pci.field_key, pci.body, pci.status,
+      `SELECT pci.id, pci.product_id, pci.item_key, pci.language, pci.field_key, pci.body, pci.status,
               pci.ja_source_hash, pci.content_version, pci.reviewed_at, p.product_type
        FROM product_customer_info pci
        JOIN products p ON p.id = pci.product_id
@@ -258,17 +262,20 @@ export async function reviewCustomerInfoRow(
     const productId = Number(current.product_id);
     const nextBody = action.action === 'reject' ? current.body : (action.body ?? current.body);
 
+    // Hermes (classic) rows translate a Japanese source; imported guide items carry
+    // every language as its own reviewed text, so they skip the source checks.
+    const translated = current.item_key === '';
     if (action.action === 'approve') {
-      if (current.language !== 'ja') {
+      if (translated && current.language !== 'ja') {
         const ja = await client.query<{ status: RowStatus; ja_source_hash: string | null }>(
           `SELECT status, ja_source_hash FROM product_customer_info
-           WHERE product_id = $1 AND field_key = $2 AND language = 'ja'`,
+           WHERE product_id = $1 AND item_key = '' AND field_key = $2 AND language = 'ja'`,
           [productId, current.field_key],
         );
         if (ja.rows[0]?.status !== 'published') return { ok: false, code: 'ja_not_published' };
         if (ja.rows[0].ja_source_hash !== current.ja_source_hash) return { ok: false, code: 'ja_source_changed' };
       }
-      if (current.field_key !== 'claim') {
+      if (isClaimCheckedField(current.field_key)) {
         const claim = await client.query(
           `SELECT 1 FROM product_customer_info
            WHERE product_id = $1 AND language = $2 AND field_key = 'claim' AND status = 'published'`,
@@ -282,7 +289,7 @@ export async function reviewCustomerInfoRow(
     }
 
     const nextStatus: RowStatus = action.action === 'approve' ? 'published' : action.action === 'reject' ? 'rejected' : 'draft';
-    const jaHash = current.language === 'ja' ? hashJaBody(nextBody) : current.ja_source_hash;
+    const jaHash = translated && current.language === 'ja' ? hashJaBody(nextBody) : current.ja_source_hash;
     await client.query(
       `UPDATE product_customer_info
        SET body = $2,
@@ -297,7 +304,7 @@ export async function reviewCustomerInfoRow(
       [rowId, nextBody, nextStatus, jaHash, action.action === 'reject' ? action.reason : null, reviewer.id],
     );
 
-    const staled = current.language === 'ja' && jaHash
+    const staled = translated && current.language === 'ja' && jaHash
       ? await markTranslationsStale(client, productId, current.field_key, jaHash)
       : [];
 
@@ -349,7 +356,7 @@ export async function ingestCustomerInfo(payload: IngestPayload): Promise<Ingest
       const jaHash = row.language === 'ja' ? hashJaBody(row.body) : row.ja_source_hash;
       if (row.language !== 'ja') {
         const ja = await client.query<{ ja_source_hash: string | null }>(
-          `SELECT ja_source_hash FROM product_customer_info WHERE product_id = $1 AND field_key = $2 AND language = 'ja'`,
+          `SELECT ja_source_hash FROM product_customer_info WHERE product_id = $1 AND item_key = '' AND field_key = $2 AND language = 'ja'`,
           [payload.product_id, row.field_key],
         );
         if (!ja.rows[0]) return { ok: false, code: 'ja_missing', detail: row.field_key };
@@ -358,7 +365,7 @@ export async function ingestCustomerInfo(payload: IngestPayload): Promise<Ingest
 
       const existing = await client.query<{ body: string; status: RowStatus; ja_source_hash: string | null }>(
         `SELECT body, status, ja_source_hash FROM product_customer_info
-         WHERE product_id = $1 AND language = $2 AND field_key = $3 FOR UPDATE`,
+         WHERE product_id = $1 AND item_key = '' AND language = $2 AND field_key = $3 FOR UPDATE`,
         [payload.product_id, row.language, row.field_key],
       );
       const current = existing.rows[0];
@@ -375,7 +382,7 @@ export async function ingestCustomerInfo(payload: IngestPayload): Promise<Ingest
         `INSERT INTO product_customer_info
            (product_id, language, field_key, body, status, source_ids, ja_source_hash, generated_by, model_id, prompt_version)
          VALUES ($1, $2, $3, $4, 'draft', $5::bigint[], $6, 'hermes', $7, $8)
-         ON CONFLICT (product_id, language, field_key) DO UPDATE SET
+         ON CONFLICT (product_id, item_key, language, field_key) DO UPDATE SET
            body = EXCLUDED.body,
            status = 'draft',
            reject_reason = NULL,
@@ -445,7 +452,7 @@ export async function getDraftRequestProduct(productId: number): Promise<DraftRe
       `SELECT language, field_key, status, ja_source_hash,
               CASE WHEN language = 'ja' THEN body END AS body
        FROM product_customer_info
-       WHERE product_id = $1 ORDER BY field_key, language`,
+       WHERE product_id = $1 AND item_key = '' ORDER BY field_key, language`,
       [productId],
     ),
     query<{ id: string; url: string; source_type: string }>(
