@@ -8,6 +8,7 @@ import {
   GUIDE_SECTION_ORDER,
   LIST_FIELDS,
   badgeText,
+  selectCard,
   type CustomerInfoCard as Card,
   type CustomerLanguage,
   type FieldKey,
@@ -93,8 +94,9 @@ export function CustomerInfoCard({ productId, productName, onClose }: { productI
   const languages = CUSTOMER_LANGUAGES.filter((code) => cards?.[code]?.length);
   const activeLanguage = cards?.[language]?.length ? language : languages[0];
   const items = (activeLanguage && cards?.[activeLanguage]) || [];
-  // The chosen item stays selected across languages when it exists there.
-  const card = items.length === 1 ? items[0] : items.find((item) => item.item_key === itemKey);
+  // The chosen item stays selected across languages; if it has no card in the
+  // new language the picker shows instead of a different product.
+  const card = selectCard(items, itemKey);
   const copy = CARD_COPY[activeLanguage ?? 'en'];
 
   function choose(next: CustomerLanguage) {
@@ -106,7 +108,7 @@ export function CustomerInfoCard({ productId, productName, onClose }: { productI
     <div className="customer-info-overlay" role="dialog" aria-modal="true" aria-labelledby="customer-info-title" lang={activeLanguage ?? 'en'}>
       <div className="customer-info-sheet">
         <div className="customer-info-toolbar">
-          {card && items.length > 1 && (
+          {card && itemKey !== null && (
             <button type="button" className="customer-info-back" onClick={() => setItemKey(null)}>‹ {copy.back}</button>
           )}
           {languages.length > 0 && (

@@ -51,7 +51,7 @@ describe('customer info UI contract', () => {
     expect(card).toContain('LIST_FIELDS');
     expect(card).toContain('customer-info-say');
     expect(card).toContain('customer-info-picker');
-    expect(card).toContain('items.length === 1');
+    expect(card).toContain('selectCard(items, itemKey)');
   });
 
   it('drops the old single-card offline cache when the cache shape changes', () => {
@@ -59,6 +59,13 @@ describe('customer info UI contract', () => {
     expect(cache).toContain('const DB_VERSION = 2;');
     expect(cache).toContain("deleteObjectStore('cards')");
     expect(cache).toContain('CustomerInfoCard[]');
+  });
+
+  it('never lets an old tab block the cache upgrade or hang the card', () => {
+    const cache = source('lib/customer-info-cache.ts');
+    expect(cache).toMatch(/blocking\(\) \{[^}]*\.close\(\)/s);
+    expect(cache).toContain('blocked()');
+    expect(cache).toContain('CACHE_OPEN_TIMEOUT_MS');
   });
 
   it('styles Traditional Chinese, lists, the picker and the quoted phrase', () => {

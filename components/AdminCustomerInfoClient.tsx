@@ -347,7 +347,7 @@ export function AdminCustomerInfoClient({ initialQueue, initialHermes }: { initi
       {queue.map((product) => {
         const byKey = new Map(product.rows.map((row) => [`${row.item_key}:${row.language}:${row.field_key}`, row]));
         const items = [...new Set(product.rows.map((row) => row.item_key))].sort();
-        const hasClaim = (language: ContentLanguage) => product.rows.some((row) => row.language === language && row.field_key === 'claim' && row.status === 'published');
+        const hasClaim = (item: string, language: ContentLanguage) => byKey.get(`${item}:${language}:claim`)?.status === 'published';
         return (
           <article key={product.product_id} className="ci-product">
             <h2>{product.product_name}</h2>
@@ -378,7 +378,7 @@ export function AdminCustomerInfoClient({ initialQueue, initialHermes }: { initi
                           <div key={language} className="ci-column">
                             <h4>{item === '' && language === 'ja' ? `${LANGUAGE_LABELS[language]}（原文）` : LANGUAGE_LABELS[language]}</h4>
                             {row
-                              ? <RowEditor key={`${row.id}:${row.status}:${row.body}`} row={row} productType={product.product_type} hasClaim={hasClaim(language)} onChanged={() => reload()} />
+                              ? <RowEditor key={`${row.id}:${row.status}:${row.body}`} row={row} productType={product.product_type} hasClaim={hasClaim(item, language)} onChanged={() => reload()} />
                               : <p className="muted">未作成</p>}
                           </div>
                         );

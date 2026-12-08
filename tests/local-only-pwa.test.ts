@@ -89,7 +89,7 @@ describe('local-only offline PWA contract', () => {
     expect(manifest.start_url).toBe('/');
     expect(manifest.scope).toBe('/');
     expect(precachedUrls).toContain('/local');
-    expect(worker).toContain("const CACHE_VERSION = 'sugi-pwa-v23'");
+    expect(worker).toContain("const CACHE_VERSION = 'sugi-pwa-v24'");
     expect(worker).toContain("setTimeout(() => {");
     expect(worker).toContain("self.clients.matchAll({ type: 'window' })");
     expect(worker).toContain('client.navigate(client.url)');

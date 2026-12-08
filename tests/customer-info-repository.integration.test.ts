@@ -156,6 +156,21 @@ describe.skipIf(!databaseUrl)('customer info repository (PostgreSQL)', () => {
     expect(await repo.reviewCustomerInfoRow(what, { action: 'approve', body: null }, reviewer)).toMatchObject({ ok: false, code: 'blocked_claims' });
   });
 
+  it("a registered claim only exempts its own item's text", async () => {
+    await pool.query(
+      `INSERT INTO product_customer_info (product_id, item_key, language, field_key, body, status, reviewed_by, reviewed_at)
+       VALUES ($1, '', 'en', 'claim', 'Registered claim text', 'published', $2, now())
+       ON CONFLICT (product_id, item_key, language, field_key) DO UPDATE SET status = 'published', reviewed_by = $2, reviewed_at = now()`,
+      [productId, reviewer.id],
+    );
+    const what = Number((await pool.query(
+      `INSERT INTO product_customer_info (product_id, item_key, language, field_key, body, status, generated_by)
+       VALUES ($1, 'other-sku', 'en', 'what', 'It cures colds.', 'draft', 'product-space-v32') RETURNING id`,
+      [productId],
+    )).rows[0].id);
+    expect(await repo.reviewCustomerInfoRow(what, { action: 'approve', body: null }, reviewer)).toMatchObject({ ok: false, code: 'blocked_claims' });
+  });
+
   it('enforces that a published row has a reviewer', async () => {
     await expect(pool.query(`UPDATE product_customer_info SET status = 'published', reviewed_by = NULL WHERE id = $1`, [await rowId('en', 'risks')]))
       .rejects.toThrow(/product_customer_info_published_reviewed/);

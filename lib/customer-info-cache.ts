@@ -11,6 +11,7 @@ const DB_NAME = 'sugi-customer-info';
 // v2: a product holds a list of item cards per language (Product Space import).
 const DB_VERSION = 2;
 const SYNC_INTERVAL_MS = 6 * 60 * 60 * 1000;
+const CACHE_OPEN_TIMEOUT_MS = 1500;
 export const CARD_LANGUAGE_STORAGE_KEY = 'sugi-customer-info-language';
 
 export type CachedProductCards = { product_id: number; cards: Partial<Record<CustomerLanguage, CustomerInfoCard[]>> };
@@ -46,9 +47,22 @@ function db() {
         database.createObjectStore('cards', { keyPath: 'product_id' });
         database.createObjectStore('meta', { keyPath: 'key' });
       },
+      blocked() {
+        // Another tab still has the old version open; the service worker
+        // reload releases it. Until then callers time out and use the network.
+      },
+      blocking() {
+        // A newer version wants to upgrade: let go so this tab never blocks it.
+        void dbPromise?.then((database) => database.close());
+        dbPromise = null;
+      },
     });
   }
-  return dbPromise;
+  // An upgrade blocked by another tab never resolves; never let a card wait on it.
+  return Promise.race([
+    dbPromise,
+    new Promise<never>((_, reject) => setTimeout(() => reject(new Error('customer info cache unavailable')), CACHE_OPEN_TIMEOUT_MS)),
+  ]);
 }
 
 function publish(ids: Set<number>) {

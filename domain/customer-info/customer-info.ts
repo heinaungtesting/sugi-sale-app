@@ -174,6 +174,16 @@ export function buildCards(source: ProductCardSource): Partial<Record<CustomerLa
   return cards;
 }
 
+/**
+ * Which item card to show: the chosen one if it exists in this language,
+ * otherwise the only item when nothing was chosen. undefined = show the picker.
+ * A chosen item is never silently replaced by a different product.
+ */
+export function selectCard(items: CustomerInfoCard[], itemKey: string | null): CustomerInfoCard | undefined {
+  if (itemKey !== null) return items.find((item) => item.item_key === itemKey);
+  return items.length === 1 ? items[0] : undefined;
+}
+
 // Effect words that must never appear on a plain health food (健康食品 with no
 // registered claim). The review screen highlights them; approval is refused.
 export const EFFECT_CLAIM_BLOCKLIST = [

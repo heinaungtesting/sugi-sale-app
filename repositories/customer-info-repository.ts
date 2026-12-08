@@ -278,8 +278,8 @@ export async function reviewCustomerInfoRow(
       if (isClaimCheckedField(current.field_key)) {
         const claim = await client.query(
           `SELECT 1 FROM product_customer_info
-           WHERE product_id = $1 AND language = $2 AND field_key = 'claim' AND status = 'published'`,
-          [productId, current.language],
+           WHERE product_id = $1 AND item_key = $3 AND language = $2 AND field_key = 'claim' AND status = 'published'`,
+          [productId, current.language, current.item_key],
         );
         if (requiresClaimBlocklist(current.product_type, (claim.rowCount ?? 0) > 0)) {
           const blocked = findBlockedClaims(nextBody);

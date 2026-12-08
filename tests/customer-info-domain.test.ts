@@ -9,6 +9,7 @@ import {
   findBlockedClaims,
   GUIDE_SECTION_ORDER,
   isClaimCheckedField,
+  selectCard,
   REQUIRED_FIELDS,
   requiresClaimBlocklist,
   validateIngestPayload,
@@ -88,6 +89,16 @@ describe('guide cards and items', () => {
     expect(cards.en?.map((card) => card.item_key)).toEqual(['arouge-lip']);
     expect(cards.ja?.map((card) => card.item_key)).toEqual(['arouge-liquid']);
     expect(availableLanguages(source([...guide('zh-Hant', 'x')]).rows)).toEqual(['zh-Hant']);
+  });
+
+  it('never swaps the chosen item for another when the language changes', () => {
+    const en = buildCards(source([...guide('en', 'arouge-lip'), ...guide('en', 'arouge-liquid'), ...guide('zh-Hans', 'arouge-liquid')]));
+    const zh = en['zh-Hans']!;
+    expect(selectCard(zh, null)?.item_key).toBe('arouge-liquid');
+    expect(selectCard(zh, 'arouge-liquid')?.item_key).toBe('arouge-liquid');
+    expect(selectCard(zh, 'arouge-lip')).toBeUndefined();
+    expect(selectCard(en.en!, null)).toBeUndefined();
+    expect(selectCard(en.en!, 'arouge-lip')?.item_key).toBe('arouge-lip');
   });
 
   it('every language has copy for every section', () => {
