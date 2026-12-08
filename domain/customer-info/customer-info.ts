@@ -1,8 +1,10 @@
 // Pure rules for customer-facing product info cards. No I/O here so the API,
 // repository, and client cache can share one definition of "a complete card".
 
-export const CUSTOMER_LANGUAGES = ['en', 'zh-Hans'] as const;
-export const CONTENT_LANGUAGES = ['ja', ...CUSTOMER_LANGUAGES] as const;
+export const CUSTOMER_LANGUAGES = ['en', 'zh-Hans', 'zh-Hant', 'ja'] as const;
+export const CONTENT_LANGUAGES = ['ja', 'en', 'zh-Hans', 'zh-Hant'] as const;
+/** Hermes drafts classic cards from a Japanese source into these languages only. */
+export const HERMES_LANGUAGES = ['ja', 'en', 'zh-Hans'] as const;
 export const PRODUCT_TYPES = ['medicine', 'kampo', 'supplement', 'other'] as const;
 export const RISK_CLASSES = ['class2', 'designated2', 'class3', 'quasi_drug', 'food'] as const;
 export const ROW_STATUSES = ['draft', 'published', 'rejected', 'stale'] as const;
@@ -11,7 +13,16 @@ export const ROW_STATUSES = ['draft', 'published', 'rejected', 'stale'] as const
 // who should not take it, then what is in it.
 export const REQUIRED_FIELDS = ['display_name', 'unique_features', 'purpose', 'risks', 'ingredients'] as const;
 export const OPTIONAL_FIELDS = ['kampo_formula', 'claim'] as const;
-export const FIELD_KEYS = [...REQUIRED_FIELDS, ...OPTIONAL_FIELDS] as const;
+export const HERMES_FIELD_KEYS = [...REQUIRED_FIELDS, ...OPTIONAL_FIELDS] as const;
+// Guide cards come from the Product Space export: every language is its own
+// reviewed text (no Japanese source), and one product can carry several items.
+export const GUIDE_FIELDS = ['what', 'why', 'features', 'best_for', 'limits', 'dose', 'supports', 'say'] as const;
+export const GUIDE_REQUIRED_FIELDS = ['display_name', 'what', 'limits'] as const;
+export const FIELD_KEYS = [...HERMES_FIELD_KEYS, ...GUIDE_FIELDS] as const;
+/** Stored as one line per bullet. */
+export const LIST_FIELDS = ['features', 'supports'] as const;
+/** Safety text: allowed to say "consult a doctor if under treatment". */
+export const CAUTION_FIELDS = ['limits', 'dose', 'risks'] as const;
 
 export type CustomerLanguage = (typeof CUSTOMER_LANGUAGES)[number];
 export type ContentLanguage = (typeof CONTENT_LANGUAGES)[number];
@@ -19,6 +30,9 @@ export type ProductType = (typeof PRODUCT_TYPES)[number];
 export type RiskClass = (typeof RISK_CLASSES)[number];
 export type RowStatus = (typeof ROW_STATUSES)[number];
 export type FieldKey = (typeof FIELD_KEYS)[number];
+export type HermesLanguage = (typeof HERMES_LANGUAGES)[number];
+export type HermesFieldKey = (typeof HERMES_FIELD_KEYS)[number];
+export type CardLayout = 'classic' | 'guide';
 
 export const MAX_BODY_LENGTH = 4000;
 export const MAX_INGEST_ROWS = 64;
@@ -26,6 +40,7 @@ export const MAX_INGEST_ROWS = 64;
 export type CustomerInfoRow = {
   id: number;
   product_id: number;
+  item_key: string;
   language: ContentLanguage;
   field_key: FieldKey;
   body: string;
@@ -37,6 +52,9 @@ export type CustomerInfoRow = {
 
 export type CustomerInfoCard = {
   product_id: number;
+  /** '' = the product's own (Hermes) card; otherwise the Product Space item id. */
+  item_key: string;
+  layout: CardLayout;
   product_name: string;
   language: CustomerLanguage;
   available_languages: CustomerLanguage[];
@@ -75,47 +93,83 @@ export function isRiskClass(value: unknown): value is RiskClass {
   return typeof value === 'string' && (RISK_CLASSES as readonly string[]).includes(value);
 }
 
-function publishedFields(rows: CustomerInfoRow[], language: CustomerLanguage) {
+export function isHermesLanguage(value: unknown): value is HermesLanguage {
+  return typeof value === 'string' && (HERMES_LANGUAGES as readonly string[]).includes(value);
+}
+
+export function isHermesFieldKey(value: unknown): value is HermesFieldKey {
+  return typeof value === 'string' && (HERMES_FIELD_KEYS as readonly string[]).includes(value);
+}
+
+/** Caution text and registered claims are never run through the effect-word blocklist. */
+export function isClaimCheckedField(field: FieldKey): boolean {
+  return field !== 'claim' && !(CAUTION_FIELDS as readonly string[]).includes(field);
+}
+
+function publishedFields(rows: CustomerInfoRow[], itemKey: string, language: CustomerLanguage) {
   const fields: Partial<Record<FieldKey, string>> = {};
   for (const row of rows) {
-    if (row.language === language && row.status === 'published') fields[row.field_key] = row.body;
+    if (row.item_key === itemKey && row.language === language && row.status === 'published') fields[row.field_key] = row.body;
   }
   return fields;
 }
 
-/** A language is shown only when every required field is published in it (FR-4). */
-export function availableLanguages(rows: CustomerInfoRow[]): CustomerLanguage[] {
-  return CUSTOMER_LANGUAGES.filter((language) => {
-    const fields = publishedFields(rows, language);
-    return REQUIRED_FIELDS.every((key) => Boolean(fields[key]?.trim()));
-  });
+const hasAll = (fields: Partial<Record<FieldKey, string>>, keys: readonly FieldKey[]) => keys.every((key) => Boolean(fields[key]?.trim()));
+
+/** Guide wins when both are complete; classic cards are never shown in Japanese (it is their source). */
+function layoutFor(fields: Partial<Record<FieldKey, string>>, language: CustomerLanguage): CardLayout | null {
+  if (hasAll(fields, GUIDE_REQUIRED_FIELDS)) return 'guide';
+  if (language !== 'ja' && hasAll(fields, REQUIRED_FIELDS)) return 'classic';
+  return null;
 }
 
-/** Builds every complete card for one product; an empty object means no card. */
-export function buildCards(source: ProductCardSource): Partial<Record<CustomerLanguage, CustomerInfoCard>> {
+function itemKeys(rows: CustomerInfoRow[]): string[] {
+  return [...new Set(rows.map((row) => row.item_key))].sort();
+}
+
+/** A language is offered when at least one item has a complete card in it (FR-4). */
+export function availableLanguages(rows: CustomerInfoRow[]): CustomerLanguage[] {
+  const items = itemKeys(rows);
+  return CUSTOMER_LANGUAGES.filter((language) => items.some((item) => layoutFor(publishedFields(rows, item, language), language)));
+}
+
+/** Builds every complete card for one product, per language, '' item first; an empty object means no card. */
+export function buildCards(source: ProductCardSource): Partial<Record<CustomerLanguage, CustomerInfoCard[]>> {
   const languages = availableLanguages(source.rows);
-  const cards: Partial<Record<CustomerLanguage, CustomerInfoCard>> = {};
+  const cards: Partial<Record<CustomerLanguage, CustomerInfoCard[]>> = {};
   for (const language of languages) {
-    const languageRows = source.rows.filter((row) => row.language === language && row.status === 'published');
-    const fields = publishedFields(source.rows, language);
-    // Optional sections only apply to their product type.
-    if (source.product_type !== 'kampo') delete fields.kampo_formula;
-    if (source.product_type !== 'supplement') delete fields.claim;
-    cards[language] = {
-      product_id: source.product_id,
-      product_name: source.product_name,
-      language,
-      available_languages: languages,
-      product_type: source.product_type,
-      risk_class: source.risk_class,
-      fields,
-      content_version: Math.max(0, ...source.rows.map((row) => row.content_version)),
-      reviewed_at: languageRows
-        .map((row) => row.reviewed_at)
-        .filter((value): value is string => Boolean(value))
-        .sort()
-        .at(-1) ?? null,
-    };
+    const list: CustomerInfoCard[] = [];
+    for (const item of itemKeys(source.rows)) {
+      const all = publishedFields(source.rows, item, language);
+      const layout = layoutFor(all, language);
+      if (!layout) continue;
+      const allowed: readonly FieldKey[] = layout === 'guide' ? ['display_name', ...GUIDE_FIELDS] : HERMES_FIELD_KEYS;
+      const fields: Partial<Record<FieldKey, string>> = {};
+      for (const key of allowed) if (all[key]) fields[key] = all[key];
+      // Optional sections only apply to their product type.
+      if (source.product_type !== 'kampo') delete fields.kampo_formula;
+      if (source.product_type !== 'supplement') delete fields.claim;
+      const itemRows = source.rows.filter((row) => row.item_key === item);
+      list.push({
+        product_id: source.product_id,
+        item_key: item,
+        layout,
+        product_name: source.product_name,
+        language,
+        available_languages: languages,
+        product_type: source.product_type,
+        risk_class: source.risk_class,
+        fields,
+        content_version: Math.max(0, ...itemRows.map((row) => row.content_version)),
+        reviewed_at: itemRows
+          .filter((row) => row.language === language && row.status === 'published')
+          .map((row) => row.reviewed_at)
+          .filter((value): value is string => Boolean(value))
+          .sort()
+          .at(-1) ?? null,
+      });
+    }
+    cards[language] = list;
   }
   return cards;
 }
@@ -126,6 +180,7 @@ export const EFFECT_CLAIM_BLOCKLIST = [
   '治る', '治す', '治療', '効く', '予防', '若返り', 'アンチエイジング', '免疫力',
   'cure', 'cures', 'heal', 'heals', 'treats', 'prevents', 'anti-aging', 'antiaging', 'boosts immunity',
   '治疗', '治愈', '预防', '抗衰老', '增强免疫',
+  '治癒', '預防', '增強免疫',
 ] as const;
 
 export function findBlockedClaims(text: string): string[] {
@@ -146,8 +201,8 @@ export function requiresClaimBlocklist(productType: ProductType, hasRegisteredCl
 const REVIEW_KEYS = ['status', 'reviewed_by', 'reviewed_at', 'reviewedBy', 'reviewedAt'];
 
 export type IngestRow = {
-  language: ContentLanguage;
-  field_key: FieldKey;
+  language: HermesLanguage;
+  field_key: HermesFieldKey;
   body: string;
   source_ids: number[];
   ja_source_hash: string | null;
@@ -182,8 +237,8 @@ export function validateIngestPayload(input: unknown): IngestValidation {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ok: false, error: 'invalid row' };
     const row = raw as Record<string, unknown>;
     if (REVIEW_KEYS.some((key) => key in row)) return { ok: false, error: 'review fields are not accepted' };
-    if (!isContentLanguage(row.language)) return { ok: false, error: 'invalid language' };
-    if (!isFieldKey(row.field_key)) return { ok: false, error: 'invalid field_key' };
+    if (!isHermesLanguage(row.language)) return { ok: false, error: 'invalid language' };
+    if (!isHermesFieldKey(row.field_key)) return { ok: false, error: 'invalid field_key' };
     if (typeof row.body !== 'string' || !row.body.trim() || row.body.length > MAX_BODY_LENGTH) {
       return { ok: false, error: 'invalid body' };
     }
@@ -243,6 +298,8 @@ export const CARD_COPY = {
   en: {
     toggle: 'EN',
     close: 'Close',
+    back: 'Back',
+    choose: 'Choose a product',
     sections: {
       unique_features: 'What makes it different',
       purpose: 'What it is for',
@@ -250,6 +307,14 @@ export const CARD_COPY = {
       ingredients: 'Ingredients',
       kampo_formula: 'Formula',
       claim: 'Registered claim',
+      what: 'What it does',
+      why: 'Why it is good',
+      features: 'Key features',
+      best_for: 'Best suited for',
+      limits: 'Limitations',
+      dose: 'How to use',
+      supports: 'Also in this product',
+      say: 'Say to the customer',
     },
     productType: { medicine: 'Pharmacy medicine', kampo: 'Kampo medicine', supplement: 'Food supplement', other: 'Product' },
     riskClass: {
@@ -259,8 +324,10 @@ export const CARD_COPY = {
     disclaimer: 'For reference. Read the package insert and ask staff if unsure.',
   },
   'zh-Hans': {
-    toggle: '中文',
+    toggle: '简体',
     close: '关闭',
+    back: '返回',
+    choose: '请选择商品',
     sections: {
       unique_features: '产品特点',
       purpose: '用途',
@@ -268,6 +335,14 @@ export const CARD_COPY = {
       ingredients: '成分',
       kampo_formula: '处方',
       claim: '注册功能声明',
+      what: '产品功效',
+      why: '推荐理由',
+      features: '主要特点',
+      best_for: '适合人群',
+      limits: '注意事项',
+      dose: '用法用量',
+      supports: '其他成分',
+      say: '对顾客说',
     },
     productType: { medicine: '药店药品', kampo: '汉方药', supplement: '保健食品', other: '商品' },
     riskClass: {
@@ -276,9 +351,66 @@ export const CARD_COPY = {
     supplementNote: '本品为食品，不是药品。',
     disclaimer: '仅供参考。请阅读说明书，如有疑问请咨询店员。',
   },
+  'zh-Hant': {
+    toggle: '繁體',
+    close: '關閉',
+    back: '返回',
+    choose: '請選擇商品',
+    sections: {
+      unique_features: '產品特點',
+      purpose: '用途',
+      risks: '風險與注意事項',
+      ingredients: '成分',
+      kampo_formula: '處方',
+      claim: '註冊功能聲明',
+      what: '產品功效',
+      why: '推薦理由',
+      features: '主要特點',
+      best_for: '適合對象',
+      limits: '注意事項',
+      dose: '用法用量',
+      supports: '其他成分',
+      say: '對顧客說',
+    },
+    productType: { medicine: '藥局藥品', kampo: '漢方藥', supplement: '保健食品', other: '商品' },
+    riskClass: {
+      class2: '第2類', designated2: '指定第2類', class3: '第3類', quasi_drug: '醫藥部外品', food: '食品',
+    },
+    supplementNote: '本品為食品，不是藥品。',
+    disclaimer: '僅供參考。請閱讀說明書，如有疑問請洽詢店員。',
+  },
+  ja: {
+    toggle: '日本語',
+    close: '閉じる',
+    back: '戻る',
+    choose: '商品を選んでください',
+    sections: {
+      unique_features: '特徴',
+      purpose: '用途',
+      risks: '注意事項',
+      ingredients: '成分',
+      kampo_formula: '処方',
+      claim: '届出表示',
+      what: 'どんな商品か',
+      why: 'おすすめの理由',
+      features: '主な特徴',
+      best_for: 'こんな方に',
+      limits: 'ご注意',
+      dose: '使い方',
+      supports: 'その他の成分',
+      say: 'お客様へのひとこと',
+    },
+    productType: { medicine: '一般用医薬品', kampo: '漢方薬', supplement: '健康食品', other: '商品' },
+    riskClass: {
+      class2: '第2類医薬品', designated2: '指定第2類医薬品', class3: '第3類医薬品', quasi_drug: '医薬部外品', food: '食品',
+    },
+    supplementNote: 'この商品は食品であり、医薬品ではありません。',
+    disclaimer: '参考情報です。添付文書をお読みいただき、ご不明な点は店員にお尋ねください。',
+  },
 } as const satisfies Record<CustomerLanguage, unknown>;
 
-export const CARD_SECTION_ORDER: Exclude<FieldKey, 'display_name'>[] = ['unique_features', 'purpose', 'risks', 'ingredients', 'kampo_formula', 'claim'];
+export const CARD_SECTION_ORDER: Exclude<HermesFieldKey, 'display_name'>[] = ['unique_features', 'purpose', 'risks', 'ingredients', 'kampo_formula', 'claim'];
+export const GUIDE_SECTION_ORDER: (typeof GUIDE_FIELDS)[number][] = [...GUIDE_FIELDS];
 
 export function badgeText(card: Pick<CustomerInfoCard, 'language' | 'product_type' | 'risk_class'>): string {
   const copy = CARD_COPY[card.language];
