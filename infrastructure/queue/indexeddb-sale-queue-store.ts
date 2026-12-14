@@ -158,7 +158,7 @@ export async function claimQueueRecord(
   }
 }
 
-export type UnsentRemoval = 'removed' | 'absent' | 'in-flight' | 'unavailable';
+export type UnsentRemoval = 'removed' | 'absent' | 'in-flight' | 'synced' | 'unavailable';
 
 /**
  * Delete a tap that has not been sent, in the same kind of transaction a claim
@@ -179,7 +179,11 @@ export async function removeUnsentQueueRecord(
       return 'absent';
     }
     const leased = Boolean(current.leaseOwner) && Number(current.leaseExpiresAt ?? 0) > now;
-    if (current.status === 'synced' || (current.status === 'sending' && leased)) {
+    if (current.status === 'synced') {
+      await tx.done;
+      return 'synced';
+    }
+    if (current.status === 'sending' && leased) {
       await tx.done;
       return 'in-flight';
     }
