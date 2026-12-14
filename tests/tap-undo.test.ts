@@ -13,10 +13,13 @@ const removeEntry = vi.fn((key: string) => {
   return state.entries.length < before;
 });
 const csrfFetch = vi.fn();
+const cancelUnsentEntry = vi.fn(async (key: string): Promise<'cancelled' | 'in-flight' | 'missing'> => (removeEntry(key) ? 'cancelled' : 'missing'));
 
 vi.mock('@/lib/sale-queue', () => ({
   getSnapshot: () => state,
   removeEntry: (key: string) => removeEntry(key),
+  cancelUnsentEntry: (key: string) => cancelUnsentEntry(key),
+  isClaiming: () => false,
   subscribe: (cb: (snap: typeof state) => void) => {
     cb(state);
     return () => {};
@@ -31,6 +34,7 @@ describe('undoQueuedTap takes back exactly one tap', () => {
     state.entries = [];
     removeEntry.mockClear();
     csrfFetch.mockReset();
+    cancelUnsentEntry.mockClear();
   });
 
   it('drops a tap that is still waiting on the phone without calling the server', async () => {
@@ -62,5 +66,21 @@ describe('undoQueuedTap takes back exactly one tap', () => {
 
   it('reports a missing tap', async () => {
     await expect(undoQueuedTap('nope')).resolves.toEqual({ ok: false, reason: 'missing' });
+  });
+
+  it('does not report an unsent tap as undone while a sender holds it', async () => {
+    vi.useFakeTimers();
+    try {
+      state.entries = [{ idempotencyKey: 'a', status: 'pending' }];
+      cancelUnsentEntry.mockImplementation(async () => 'in-flight');
+      const result = undoQueuedTap('a');
+      await vi.runAllTimersAsync();
+      await expect(result).resolves.toEqual({ ok: false, reason: 'failed' });
+      expect(removeEntry).not.toHaveBeenCalled();
+      expect(csrfFetch).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+      cancelUnsentEntry.mockImplementation(async (key: string) => (removeEntry(key) ? 'cancelled' : 'missing'));
+    }
   });
 });

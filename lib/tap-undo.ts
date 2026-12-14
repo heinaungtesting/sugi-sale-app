@@ -1,7 +1,7 @@
 'use client';
 
 import { csrfFetch } from '@/lib/csrf-client';
-import { getSnapshot, removeEntry, subscribe, type QueueEntry } from '@/lib/sale-queue';
+import { cancelUnsentEntry, getSnapshot, isClaiming, removeEntry, subscribe, type QueueEntry } from '@/lib/sale-queue';
 
 export const UNDO_WAIT_MS = 10_000;
 
@@ -16,7 +16,7 @@ function findEntry(queueKey: string): QueueEntry | undefined {
 /** A tap that is being sent right now cannot be pulled back; wait for its answer. */
 export function waitUntilSettled(queueKey: string, timeoutMs = UNDO_WAIT_MS): Promise<QueueEntry | undefined> {
   return new Promise((resolve) => {
-    const settled = (entry: QueueEntry | undefined) => !entry || entry.status !== 'sending';
+    const settled = (entry: QueueEntry | undefined) => !entry || (entry.status !== 'sending' && !isClaiming(queueKey));
     const current = findEntry(queueKey);
     if (settled(current)) {
       resolve(current);
@@ -47,11 +47,21 @@ export function waitUntilSettled(queueKey: string, timeoutMs = UNDO_WAIT_MS): Pr
  * share one row, so a row above 1 is decreased and a row of 1 is deleted.
  * `knownQuantity` is the row's quantity as the screen shows it now.
  */
+export const UNDO_ROUNDS = 3;
+const ROUND_PAUSE_MS = 600;
+
 export async function undoQueuedTap(queueKey: string, knownQuantity?: number): Promise<UndoResult> {
-  const entry = await waitUntilSettled(queueKey);
-  if (!entry) return { ok: false, reason: 'missing' };
-  if (entry.status === 'pending' || entry.status === 'failed') {
-    return removeEntry(queueKey) ? { ok: true, action: 'dropped' } : { ok: false, reason: 'missing' };
+  let entry: QueueEntry | undefined;
+  for (let round = 0; ; round += 1) {
+    entry = await waitUntilSettled(queueKey);
+    if (!entry) return { ok: false, reason: 'missing' };
+    if (entry.status !== 'pending' && entry.status !== 'failed') break;
+    // An unsent tap is taken back only if no sender has claimed it; otherwise wait for the send to finish.
+    const cancel = await cancelUnsentEntry(queueKey);
+    if (cancel === 'cancelled') return { ok: true, action: 'dropped' };
+    if (cancel === 'missing') return { ok: false, reason: 'missing' };
+    if (round + 1 >= UNDO_ROUNDS) return { ok: false, reason: 'failed' };
+    await new Promise<void>((resolve) => setTimeout(resolve, ROUND_PAUSE_MS));
   }
   if (entry.status !== 'synced' || !entry.sale) return { ok: false, reason: 'failed' };
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return { ok: false, reason: 'offline' };
