@@ -37,6 +37,27 @@ type View = 'home' | 'history' | 'settings';
 const staticCatalog = productCatalog as SearchableProduct[];
 const TAP_DEBOUNCE_MS = 250;
 const LOCAL_PRODUCT_PAGE_SIZE = 12;
+// The bundled catalog ships without point values (they are store-internal and this
+// file is public). Points a person enters for a bundled item stay on this device only.
+const POINT_OVERRIDES_KEY = 'sugi-local-point-overrides';
+
+function variantKey(variant: ProductVariant): string {
+  return `${variant.productId}:${variant.variantId ?? 'base'}`;
+}
+
+function readPointOverrides(): Record<string, number> {
+  try {
+    const parsed: unknown = JSON.parse(window.localStorage.getItem(POINT_OVERRIDES_KEY) ?? '{}');
+    if (!parsed || typeof parsed !== 'object') return {};
+    return Object.fromEntries(
+      Object.entries(parsed as Record<string, unknown>).filter(
+        (entry): entry is [string, number] => typeof entry[1] === 'number' && Number.isInteger(entry[1]) && entry[1] > 0 && entry[1] <= 9999,
+      ),
+    );
+  } catch {
+    return {};
+  }
+}
 
 function uuid(): string {
   return crypto.randomUUID?.() ?? `local-${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -67,6 +88,7 @@ export function LocalOnlyApp() {
   const [editingProductId, setEditingProductId] = useState<string | null>(null);
   const [recentlyTapped, setRecentlyTapped] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [pointOverrides, setPointOverrides] = useState<Record<string, number>>({});
   const [busy, setBusy] = useState(false);
   const todayKey = tokyoDateKey();
 
@@ -83,6 +105,7 @@ export function LocalOnlyApp() {
 
   useEffect(() => {
     void reloadLocalData().catch(() => setNotice('端末内データを読み込めませんでした'));
+    setPointOverrides(readPointOverrides());
     void navigator.storage?.persist?.();
 
     if ('serviceWorker' in navigator) {
@@ -126,9 +149,33 @@ export function LocalOnlyApp() {
     setNotice(null);
   }
 
+  function pointsFor(variant: ProductVariant): number {
+    return variant.pointValue > 0 ? variant.pointValue : pointOverrides[variantKey(variant)] ?? 0;
+  }
+
+  function askForPoints(variant: ProductVariant): number | null {
+    const answer = window.prompt(`「${variant.productName}」の点数を入力してください（1〜9999）。この端末だけに保存します。`);
+    if (answer === null) return null;
+    const points = Number(answer.normalize('NFKC').trim());
+    if (!Number.isInteger(points) || points < 1 || points > 9999) {
+      setNotice('点数は1〜9999の整数で入力してください');
+      return null;
+    }
+    const next = { ...pointOverrides, [variantKey(variant)]: points };
+    window.localStorage.setItem(POINT_OVERRIDES_KEY, JSON.stringify(next));
+    setPointOverrides(next);
+    return points;
+  }
+
   async function logVariant(variant: ProductVariant) {
-    const tapKey = `${variant.productId}:${variant.variantId ?? 'base'}`;
+    const tapKey = variantKey(variant);
     if (recentlyTapped === tapKey) return;
+    let points = pointsFor(variant);
+    if (points <= 0) {
+      const entered = askForPoints(variant);
+      if (entered === null) return;
+      points = entered;
+    }
     triggerTapHaptic();
     setRecentlyTapped(tapKey);
     window.setTimeout(() => setRecentlyTapped((current) => current === tapKey ? null : current), TAP_DEBOUNCE_MS);
@@ -138,7 +185,7 @@ export function LocalOnlyApp() {
       productId: tapKey,
       productName: variant.productName,
       quantity: 1,
-      pointsPerItem: variant.pointValue,
+      pointsPerItem: points,
       createdAt: now.toISOString(),
       saleDate: tokyoDateKey(now),
     };
@@ -336,7 +383,7 @@ export function LocalOnlyApp() {
                       return (
                         <button key={key} className="variant-button sale-tap-button" disabled={isDebouncing} aria-busy={isDebouncing} onClick={() => void logVariant(variant)}>
                           <span>{label}</span>
-                          <small>{variant.pointValue.toLocaleString()}pt</small>
+                          <small>{pointsFor(variant) > 0 ? `${pointsFor(variant).toLocaleString()}pt` : '点数未設定'}</small>
                         </button>
                       );
                     })}

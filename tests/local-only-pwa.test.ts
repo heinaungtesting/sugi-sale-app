@@ -107,8 +107,18 @@ describe('local-only offline PWA contract', () => {
     const app = source('components/LocalOnlyApp.tsx');
     expect(app).toContain('今日のポイント');
     expect(app).toContain('today.totalPoints.toLocaleString()');
-    expect(app).toContain('variant.pointValue.toLocaleString()');
+    expect(app).toContain('pointsFor(variant).toLocaleString()');
     expect(app).toContain('(sale.pointsPerItem * sale.quantity).toLocaleString()');
+  });
+
+  it('ships the bundled catalog without store point values and asks for points on this device', () => {
+    const catalog = JSON.parse(source('data/local-product-catalog.json')) as Array<{ point_value: number; variant_point_value: number | null }>;
+    expect(catalog.length).toBeGreaterThan(0);
+    expect(catalog.every((row) => row.point_value === 0 && (row.variant_point_value ?? 0) === 0)).toBe(true);
+    const app = source('components/LocalOnlyApp.tsx');
+    expect(app).toContain('点数未設定');
+    expect(app).toContain('POINT_OVERRIDES_KEY');
+    expect(app).toContain('この端末だけに保存します');
   });
 
   it('warns that clearing browser data deletes local records', () => {
