@@ -11,9 +11,9 @@ describe('page loading performance contracts', () => {
     expect(header).toContain("import Link from 'next/link'");
     expect(header).toContain('<Link href="/"');
     expect(header).toContain('<Link href="/sales"');
-    expect(header).toContain('<Link href="/logs"');
+    expect(header).not.toContain('<Link href="/logs"');
     expect(header).toContain('<Link href="/feedback"');
-    expect(header).toContain('<Link href="/sessions"');
+    expect(header).toContain('href="/sessions"');
     expect(header).not.toMatch(/<a href="\/(?:sales|logs|feedback|sessions)"/);
   });
 

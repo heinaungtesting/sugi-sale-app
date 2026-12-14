@@ -183,7 +183,7 @@ export async function listSearchableProducts(userId: number, search = '', limit 
  if (!preparedSearch) throw new RangeError('invalid product search query');
  const previousMonth = getPreviousTokyoMonthKey();
   const hasSearch = preparedSearch.terms.length > 0;
-  const safeLimit = Math.max(1, Math.min(Number(limit) || 60, hasSearch ? 200 : 1000));
+  const safeLimit = Math.max(1, Math.min(Number(limit) || 60, hasSearch ? 200 : 3000));
   const candidateLimit = hasSearch ? PRODUCT_SEARCH_CANDIDATE_LIMIT : safeLimit;
   const rows = await querySearchProducts(
     `WITH search_terms AS MATERIALIZED (

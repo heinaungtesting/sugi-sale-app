@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import { AppHeader } from '@/components/AppHeader';
 import { AppShell } from '@/components/AppShell';
+import { HistoryTabs } from '@/components/HistoryTabs';
 import { SalesCalendarClient } from '@/components/SalesCalendarClient';
 import { currentUser } from '@/lib/auth';
 import { listSearchableProducts, salesByDate, salesByMonth, todaySaleDate } from '@/lib/sugi-db';
@@ -20,6 +21,7 @@ export default async function SalesPage() {
   return (
     <AppShell>
       <AppHeader user={user} totalPoints={day.total_points} totalItems={day.total_items} activePage="sales" showMetrics={false} />
+      <HistoryTabs active="calendar" />
       <SalesCalendarClient userId={user.id} products={products} initialMonth={month} initialDate={todayDate} monthTotals={monthTotals} day={day} />
     </AppShell>
   );

@@ -169,7 +169,7 @@ describe('home shift-speed UI contract', () => {
     const client = source('components/HomeShiftLoggerClient.tsx');
     expect(client).toContain('setServerToday((current) => ({');
     expect(client).toContain('recent: current.recent.filter((item) => item.id !== id)');
-    expect(client).toContain('res.ok || res.status === 404');
+    expect(client).toContain('!res.ok && res.status !== 404');
     expect(client).toContain('setPointError(null);');
   });
 });

@@ -27,7 +27,7 @@ describe('one-time bottom navigation announcement', () => {
     expect(home).toContain('showFeedbackPrompt={!showNavigationPrompt && showFeedbackPrompt}');
     expect(client).toContain('<NavigationChangePopup initialOpen={showNavigationPrompt} />');
     expect(popup).toContain('メニューを画面下に移動しました');
-    expect(popup).toContain('ホーム・履歴・全記録・ご意見');
+    expect(popup).toContain('ホーム・履歴・商品・ご意見');
     expect(popup).toContain("csrfFetch('/api/navigation/prompt'");
     expect(popup).toContain('この案内は一度だけ表示されます');
   });

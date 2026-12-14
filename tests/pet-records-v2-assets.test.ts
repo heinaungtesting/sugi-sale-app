@@ -73,7 +73,7 @@ describe('pet-records v2 asset roll-out', () => {
     const logger = readFileSync(join(process.cwd(), 'components/SearchProductLogger.tsx'), 'utf8');
     expect(logger).toContain('toast-error');
     expect(logger).toContain('toast-success');
-    expect(logger).toContain('t.quickAddError === toast');
+    expect(logger).toContain("toast.tone === 'error' ? 'toast-error' : 'toast-success'");
   });
 
   it('keeps decorative assets pointer-events:none so taps still register on buttons', () => {

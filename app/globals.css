@@ -3923,3 +3923,189 @@ button:active { transform: scale(.97); }
 .customer-info-overlay [lang="th"], .customer-info-overlay[lang="th"], .product-detail-info[lang="th"] { font-family: "Noto Sans Thai", "Thonburi", "Leelawadee UI", system-ui, sans-serif; line-height: 1.7; }
 .customer-info-toggle { flex-wrap: wrap; max-width: 100%; border-radius: 24px; }
 .customer-info-toggle button { min-width: 48px; flex: 1 0 auto; }
+
+/* ---- Tap confirmation bar (Home): sits just above the bottom tabs ---- */
+.tap-confirm-bar {
+  position: fixed;
+  z-index: 950;
+  left: 50%;
+  bottom: calc(86px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(410px, calc(100vw - 20px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 18px;
+  background: #3f6b3a;
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(63, 54, 40, .28);
+  font-size: 14px;
+  font-weight: 800;
+}
+.tap-confirm-text { display: grid; gap: 2px; min-width: 0; }
+.tap-confirm-text strong { font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tap-confirm-bar button {
+  flex: none;
+  min-width: 72px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: #3f6b3a;
+  font-weight: 900;
+  font-size: 15px;
+}
+.tap-confirm-bar.tap-confirm-undone { background: #5b6470; }
+.tap-confirm-bar.tap-confirm-undo-failed { background: #a4432f; }
+@media (prefers-reduced-motion: no-preference) {
+  .tap-confirm-bar { animation: tap-confirm-in .18s ease-out; }
+  @keyframes tap-confirm-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+}
+
+/* ---- Offline search note ---- */
+.search-offline-note {
+  margin: 8px 0 0;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: #fff1df;
+  color: #7a4a1e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---- Product photo on family cards ---- */
+.family-card-photo {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  width: 36px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--cute-line, #eadfc7);
+}
+.family-card:has(> .family-card-photo) h3 { padding-left: 50px !important; min-height: 52px !important; }
+
+/* ---- Devices link in the header (moved out of the bottom tabs) ---- */
+.header-devices-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(122, 92, 62, .2);
+  background: rgba(255, 253, 247, .8);
+  color: var(--text-choco, #65462f);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* ---- 履歴: calendar / month summary switch ---- */
+.history-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 10px 0;
+  padding: 5px;
+  border-radius: 18px;
+  background: rgba(255, 250, 240, .96);
+  border: 1px solid var(--cute-line, #eadfc7);
+}
+.history-tabs a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 14px;
+  color: var(--text-choco, #65462f);
+  font-weight: 800;
+  text-decoration: none;
+}
+.history-tabs a[aria-current="page"] { background: #e5f2da; box-shadow: inset 0 0 0 1px #9fc594; }
+
+.month-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.month-switcher a, .month-switcher-disabled {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.month-switcher a { background: #fffdf7; border: 1px solid var(--cute-line, #eadfc7); color: var(--text-choco, #65462f); }
+.month-switcher-disabled { color: #c4b6a4; }
+
+.copy-month-summary { display: grid; gap: 6px; margin-bottom: 10px; }
+.copy-month-summary button {
+  min-height: 44px;
+  border-radius: 14px;
+  border: 1px solid #9fc594;
+  background: #e5f2da;
+  color: var(--text-choco, #65462f);
+  font-weight: 800;
+}
+.copy-month-summary span { color: #a4432f; font-size: 12px; font-weight: 700; }
+
+.product-total-panel {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: #fffdf7;
+  border: 1px solid var(--cute-line, #eadfc7);
+}
+.product-total-panel summary { min-height: 32px; font-weight: 800; cursor: pointer; }
+.product-total-panel ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.product-total-panel li { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+.product-total-panel li strong { flex: none; }
+
+/* ---- 商品 gallery search and product-page logging ---- */
+.product-gallery-search { margin-bottom: 10px; }
+.product-gallery-search input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 16px;
+  border: 1px solid var(--cute-line, #eadfc7);
+  background: #fff;
+  font-size: 16px;
+}
+.product-gallery-empty { margin: 14px 0; text-align: center; color: var(--cute-muted, #9b866f); font-weight: 700; }
+
+.product-log-panel {
+  margin: 14px 0;
+  padding: 12px;
+  border-radius: 18px;
+  background: #f3f9ee;
+  border: 1px solid #c9e0bf;
+}
+.product-log-panel h3 { margin: 0 0 8px; font-size: 14px; }
+.product-log-unset { text-decoration: none; opacity: .8; }
+.product-log-note { margin: 12px 0; color: var(--cute-muted, #9b866f); font-size: 12px; }
+.product-log-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 8px 8px 8px 12px;
+  border-radius: 14px;
+  background: #3f6b3a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+.product-log-confirm.tap-confirm-undone { background: #5b6470; }
+.product-log-confirm.tap-confirm-undo-failed { background: #a4432f; }
+.product-log-confirm button { min-height: 40px; min-width: 64px; border: 0; border-radius: 12px; background: #fff; color: #3f6b3a; font-weight: 900; }

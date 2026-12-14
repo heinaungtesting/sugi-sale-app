@@ -9,6 +9,8 @@ import { buildCalendarCells, monthAnchorDate } from '@/lib/sales-calendar';
 import { mergeDisplayedSales } from '@/lib/sale-display';
 import { csrfFetch } from '@/lib/csrf-client';
 import { triggerTapHaptic } from '@/lib/haptics';
+import { invalidateCatalog, useProductCatalog } from '@/lib/product-catalog-cache';
+import { useOnlineStatus } from '@/lib/use-online-status';
 
 type MonthTotal = { sold_date: string; total_points: number; total_items: number };
 type SaleLog = { id: number; product_name: string; quantity: number; total_points: number; points_per_item: number; _queueKey?: string };
@@ -72,6 +74,10 @@ export function SalesCalendarClient({ userId, products, initialMonth, initialDat
   const [salePointEdit, setSalePointEdit] = useState('');
   const [salePointError, setSalePointError] = useState<string | null>(null);
   const [isSavingSalePoints, setIsSavingSalePoints] = useState(false);
+  const [editError, setEditError] = useState<string | null>(null);
+  const [busyLogId, setBusyLogId] = useState<number | null>(null);
+  const catalog = useProductCatalog(userId);
+  const online = useOnlineStatus();
   const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const longPressTriggered = useRef(false);
   const dateRequest = useRef(0);
@@ -116,14 +122,22 @@ export function SalesCalendarClient({ userId, products, initialMonth, initialDat
       return;
     }
 
+    // Same as Home: device catalog first, then the server's fuzzy matches on top.
+    const localProducts = catalog ?? products;
+    setSearchProducts(localProducts);
+    if (!online) {
+      setIsSearching(false);
+      return;
+    }
+
     const controller = new AbortController();
     setIsSearching(true);
     const timer = window.setTimeout(() => {
       fetch(`/api/products?q=${encodeURIComponent(normalizedQuery)}`, { signal: controller.signal })
         .then((res) => (res.ok ? res.json() : Promise.reject(new Error('search failed'))))
-        .then((data: SearchableProduct[]) => setSearchProducts(data))
+        .then((data: SearchableProduct[]) => setSearchProducts([...data, ...localProducts]))
         .catch((error) => {
-          if (error.name !== 'AbortError') setSearchProducts(products);
+          if (error.name !== 'AbortError') setSearchProducts(localProducts);
         })
         .finally(() => {
           if (!controller.signal.aborted) setIsSearching(false);
@@ -134,7 +148,7 @@ export function SalesCalendarClient({ userId, products, initialMonth, initialDat
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [normalizedQuery, products]);
+  }, [normalizedQuery, products, catalog, online]);
 
   useEffect(() => {
     const needsRefresh = queueSnapshot.entries.some((entry) =>
@@ -217,13 +231,34 @@ export function SalesCalendarClient({ userId, products, initialMonth, initialDat
     const res = await fetch(`/api/sales/month?month=${month}`);
     if (res.ok) setTotals(await res.json());
   }
+  // Row edits go straight to the server; say so when one does not land.
+  async function sendLogEdit(id: number, init: RequestInit) {
+    if (busyLogId === id) return;
+    setEditError(null);
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setEditError('オフラインのため変更は保存されていません。電波が戻ってからもう一度押してください。');
+      return;
+    }
+    setBusyLogId(id);
+    try {
+      const res = await csrfFetch(`/api/sales/${id}`, init);
+      if (!res.ok && res.status !== 404) {
+        setEditError('変更を保存できませんでした。もう一度お試しください。');
+        return;
+      }
+      await refreshSelected().catch(() => undefined);
+      router.refresh();
+    } catch {
+      setEditError('オフラインのため変更は保存されていません。電波が戻ってからもう一度押してください。');
+    } finally {
+      setBusyLogId((current) => (current === id ? null : current));
+    }
+  }
   async function deleteLog(id: number) {
-    const res = await csrfFetch(`/api/sales/${id}`, { method: 'DELETE' });
-    if (res.ok) { await refreshSelected(); router.refresh(); }
+    await sendLogEdit(id, { method: 'DELETE' });
   }
   async function changeQty(id: number, delta: number) {
-    const res = await csrfFetch(`/api/sales/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ delta }) });
-    if (res.ok) { await refreshSelected(); router.refresh(); }
+    await sendLogEdit(id, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ delta }) });
   }
   function closePointEditor() {
     if (isSavingPoints) return;
@@ -260,6 +295,7 @@ export function SalesCalendarClient({ userId, products, initialMonth, initialDat
       return;
     }
 
+    invalidateCatalog(userId);
     const savedVariant = editingVariant;
     const shouldLog = logAfterPointSave;
     setPointOverrides((current) => ({ ...current, [`${savedVariant.productId}:${savedVariant.variantId ?? 'base'}`]: points }));
@@ -476,6 +512,7 @@ export function SalesCalendarClient({ userId, products, initialMonth, initialDat
         </div>
 
         <div className="sales-log-scroll">
+          {editError && <div className="error" role="alert">{editError}</div>}
           {displayedLogs.length === 0 ? (
             <div className="sales-empty-state">
               <strong>記録はありません</strong>
@@ -494,9 +531,9 @@ export function SalesCalendarClient({ userId, products, initialMonth, initialDat
                     <span className="muted" aria-hidden="true">↻</span>
                   ) : (
                     <>
-                      <button aria-label={`${log.product_name}を減らす`} onClick={() => changeQty(log.id, -1)} disabled={isSavingSalePoints}>−</button>
-                      <button aria-label={`${log.product_name}を増やす`} onClick={() => changeQty(log.id, 1)} disabled={isSavingSalePoints}>+</button>
-                      <button className="danger-soft" onClick={() => deleteLog(log.id)} disabled={isSavingSalePoints}>削除</button>
+                      <button aria-label={`${log.product_name}を減らす`} onClick={() => changeQty(log.id, -1)} disabled={isSavingSalePoints || busyLogId === log.id}>−</button>
+                      <button aria-label={`${log.product_name}を増やす`} onClick={() => changeQty(log.id, 1)} disabled={isSavingSalePoints || busyLogId === log.id}>+</button>
+                      <button className="danger-soft" onClick={() => deleteLog(log.id)} disabled={isSavingSalePoints || busyLogId === log.id}>削除</button>
                     </>
                   )}
                 </div>

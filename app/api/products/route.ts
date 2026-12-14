@@ -7,6 +7,8 @@ import { incrementMetric, observeMetric } from '@/infrastructure/observability/m
 import { reserveRateLimit } from '@/infrastructure/rate-limit/postgres-rate-limit';
 import { prepareProductSearchQuery } from '@/lib/sugi-domain';
 
+const PRODUCT_CATALOG_LIMIT = 3000;
+
 export async function GET(req: Request) {
   const started = performance.now();
   const reqId = requestId(req);
@@ -15,6 +17,11 @@ export async function GET(req: Request) {
   const url = new URL(req.url);
   if (url.searchParams.get('parents') === '1') {
     return Response.json(await listVisibleProductParents(user.id));
+  }
+  if (url.searchParams.get('catalog') === '1') {
+    // The whole visible catalog for the device cache, so search keeps working offline.
+    const products = await listSearchableProducts(user.id, '', PRODUCT_CATALOG_LIMIT);
+    return Response.json(products, { headers: { 'Cache-Control': 'private, no-store' } });
   }
   const search = url.searchParams.get('q');
   if (search !== null) {
