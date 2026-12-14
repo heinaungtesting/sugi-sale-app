@@ -191,6 +191,21 @@ export const EFFECT_CLAIM_BLOCKLIST = [
   'cure', 'cures', 'heal', 'heals', 'treats', 'prevents', 'anti-aging', 'antiaging', 'boosts immunity',
   '治疗', '治愈', '预防', '抗衰老', '增强免疫',
   '治癒', '預防', '增強免疫',
+  // Body-function claims a plain health food may not make (薬機法 / 46通知): organs,
+  // blood, joints, sleep, fatigue, digestion, weight and ageing. Words that also name
+  // ingredients or nutrition facts (脂肪酸, 軟骨抽出物) or appear in official 栄養機能
+  // wording (metabolism) are left out so that honest text still passes.
+  '免疫', '肝臓', '肝機能', '血のめぐり', '血流', 'サラサラ', '血液', '血糖', '血圧', 'コレステロール',
+  '疲労', '疲れ', '関節', '眠り', '不眠', '寝つき', '熟睡', 'むくみ', '冷え',
+  '燃焼', '痩せ', 'お通じ', '便通', '便秘', '腸内環境', '整腸', '若々', '老化', 'エイジングケア',
+  'スタミナ', '体力', '滋養', 'ホルモン',
+  'immune system', 'liver', 'blood flow', 'circulation', 'blood sugar', 'blood pressure', 'cholesterol',
+  'fatigue', 'tired eyes', 'joint', 'joints', 'sleep', 'swelling', 'puffiness',
+  'fat burning', 'burns fat', 'bowel', 'constipation', 'intestinal', 'gut', 'youthful',
+  'aging care', 'ageing care', 'stamina', 'hormone', 'hormonal',
+  '肝脏', '血液循环', '血液顺畅', '疲劳', '关节', '失眠', '入睡', '睡眠不', '睡眠质量', '睡眠質量', '浮肿', '燃烧',
+  '血压', '胆固醇', '排便', '肠道环境', '耐力', '滋养', '激素',
+  '肝臟', '血液循環', '血液順暢', '疲勞', '關節', '浮腫', '燃燒', '血壓', '膽固醇', '腸道環境', '體力',
 ] as const;
 
 export function findBlockedClaims(text: string): string[] {
@@ -204,6 +219,16 @@ export function findBlockedClaims(text: string): string[] {
 /** Plain 健康食品 = a supplement with no published registered claim in that language. */
 export function requiresClaimBlocklist(productType: ProductType, hasRegisteredClaim: boolean): boolean {
   return productType === 'supplement' && !hasRegisteredClaim;
+}
+
+/**
+ * The bulk import publishes without a person reading each row, so every supplement
+ * row is checked there, even when the product has a registered claim: the claim
+ * field itself is exempt (see isClaimCheckedField), but the rest of the text is not.
+ * An admin approving by hand still follows requiresClaimBlocklist.
+ */
+export function importRequiresClaimBlocklist(productType: ProductType): boolean {
+  return productType === 'supplement';
 }
 
 // ── Ingest validation ────────────────────────────────────────────────────────

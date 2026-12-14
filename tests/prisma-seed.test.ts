@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   formatCatalogSeedSummary,
+  keepExistingPoints,
   loadCatalogSeedPrisma,
   normalizeCatalog,
   seedCatalog,
@@ -191,6 +192,20 @@ describe('catalog seed execution', () => {
     expect(prisma.variantUpserts).toBe(firstVariantUpserts);
     expect(prisma.transactions).toBe(4);
     expect(prisma.products.has('Unrelated product')).toBe(true);
+  });
+
+  it('keeps existing database points when the public catalog carries 0 (not set)', async () => {
+    const prisma = new FakeCatalogPrisma();
+    await seedCatalog(prisma, normalizeCatalog([row()]));
+    const product = prisma.products.get('Herbal Tea');
+    expect(product?.pointValue).toBe(120);
+
+    await seedCatalog(prisma, normalizeCatalog([row({ point_value: 0, variant_point_value: 0 })]));
+
+    expect(prisma.products.get('Herbal Tea')?.pointValue).toBe(120);
+    expect([...prisma.variants.values()].every((variant) => variant.pointValue === 120)).toBe(true);
+    expect(keepExistingPoints(0, undefined)).toBe(0);
+    expect(keepExistingPoints(50, 120)).toBe(50);
   });
 
   it('rejects a catalog key that collides with a user-owned product', async () => {

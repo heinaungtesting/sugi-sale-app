@@ -285,6 +285,9 @@ const sameVariant = (existing: StoredProductVariant, next: ProductVariantData) =
   && existing.isActive === next.isActive
   && sameStrings(existing.nicknames, next.nicknames);
 
+export const keepExistingPoints = (catalogPoints: number, existingPoints: number | undefined) =>
+  catalogPoints === 0 && existingPoints !== undefined ? existingPoints : catalogPoints;
+
 const newCounts = (): CatalogSeedCounts => ({ inserted: 0, updated: 0, skipped: 0, total: 0 });
 
 const recordWrite = (counts: CatalogSeedCounts, existing: unknown, unchanged: boolean) => {
@@ -300,15 +303,17 @@ export const seedCatalog = async (prisma: CatalogSeedClient, catalog: Normalized
 
   for (const family of catalog.products) {
     await prisma.$transaction(async (transaction) => {
+      const existingProduct = await transaction.product.findUnique({ where: { productName: family.key } });
+      // The public catalog carries 0 for every point value; 0 means "not set here",
+      // so an existing database value is kept instead of being wiped.
       const productData: ProductData = {
         productName: family.productName,
         category: family.category,
-        pointValue: family.pointValue,
+        pointValue: keepExistingPoints(family.pointValue, existingProduct?.pointValue),
         nicknames: family.nicknames,
         isActive: true,
         userId: null,
       };
-      const existingProduct = await transaction.product.findUnique({ where: { productName: family.key } });
       if (existingProduct && existingProduct.userId !== null) {
         throw new Error(`catalog product is not global: ${family.key}`);
       }
@@ -323,17 +328,17 @@ export const seedCatalog = async (prisma: CatalogSeedClient, catalog: Normalized
 
       for (const variant of family.variants) {
         expectedVariantKeys.push({ productId: product.id, variantLabel: variant.variantLabel });
+        const where = { productId_variantLabel: { productId: product.id, variantLabel: variant.variantLabel } };
+        const existingVariant = await transaction.productVariant.findUnique({ where });
         const variantData: ProductVariantData = {
           productId: product.id,
           variantLabel: variant.variantLabel,
           displayShortcut: variant.displayShortcut,
           unitCount: 1,
-          pointValue: variant.pointValue,
+          pointValue: keepExistingPoints(variant.pointValue, existingVariant?.pointValue),
           nicknames: variant.nicknames,
           isActive: true,
         };
-        const where = { productId_variantLabel: { productId: product.id, variantLabel: variant.variantLabel } };
-        const existingVariant = await transaction.productVariant.findUnique({ where });
         if (!existingVariant || !sameVariant(existingVariant, variantData)) {
           await transaction.productVariant.upsert({ where, create: variantData, update: variantData });
         }

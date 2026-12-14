@@ -1,6 +1,6 @@
 import type { PoolClient } from 'pg';
 import { pool } from '@/lib/db';
-import { findBlockedClaims, isClaimCheckedField, requiresClaimBlocklist, type ProductType } from '@/domain/customer-info/customer-info';
+import { findBlockedClaims, importRequiresClaimBlocklist, isClaimCheckedField, type ProductType } from '@/domain/customer-info/customer-info';
 import {
   IMPORT_SOURCE,
   buildImportRows,
@@ -132,12 +132,7 @@ export async function runProductSpaceImport(input: ImportInput): Promise<ImportR
       const productType = product.rows[0].product_type;
       for (const row of buildImportRows(record)) {
         const ref: RowRef = { productId, item: record.id, language: row.language, field: row.field_key };
-        const claim = await client.query(
-          `SELECT 1 FROM product_customer_info
-           WHERE product_id = $1 AND item_key = $3 AND language = $2 AND field_key = 'claim' AND status = 'published'`,
-          [productId, row.language, record.id],
-        );
-        const words = requiresClaimBlocklist(productType, (claim.rowCount ?? 0) > 0) && isClaimCheckedField(row.field_key)
+        const words = importRequiresClaimBlocklist(productType) && isClaimCheckedField(row.field_key)
           ? findBlockedClaims(row.body)
           : [];
         const status = words.length > 0 ? 'draft' : 'published';
