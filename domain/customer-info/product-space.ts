@@ -36,17 +36,30 @@ export type ProductSpaceRecord = {
   quasi: boolean;
   text: Record<ProductSpaceLang, ProductSpaceText> & Partial<Record<TranslationLang, ProductSpaceText>>;
   supports: Record<ProductSpaceLang, string[]> & Partial<Record<TranslationLang, string[]>>;
+  /** Why this record's ko/th rows wait as drafts for an admin instead of going live. */
+  translationReview?: string;
 };
 
 export type ProductSpaceTranslation = { text: ProductSpaceText; supports: string[] };
-export type ProductSpaceTranslations = Record<string, Partial<Record<TranslationLang, ProductSpaceTranslation>>>;
+export type ProductSpaceTranslationEntry = Partial<Record<TranslationLang, ProductSpaceTranslation>> & {
+  /** Set when the source text is under review: the ko/th rows import as drafts, never published. */
+  review?: string;
+};
+export type ProductSpaceTranslations = Record<string, ProductSpaceTranslationEntry>;
 
 /**
  * Adds the reviewed ko/th translations to the export records. A translation
  * must mirror its English source: same fields filled, same number of list
- * lines, so nothing is added or dropped in translation.
+ * lines, so nothing is added or dropped in translation. An entry marked
+ * `review` is held as drafts; if its English source has since changed shape,
+ * that product's ko/th is skipped (reported via onSkip) instead of failing the
+ * whole import, because the translation is waiting to be redone anyway.
  */
-export function withTranslations(records: ProductSpaceRecord[], translations: ProductSpaceTranslations): ProductSpaceRecord[] {
+export function withTranslations(
+  records: ProductSpaceRecord[],
+  translations: ProductSpaceTranslations,
+  onSkip: (id: string, problem: string) => void = () => undefined,
+): ProductSpaceRecord[] {
   const ids = new Set(records.map((record) => record.id));
   for (const id of Object.keys(translations)) {
     if (!ids.has(id)) throw new Error(`translations: unknown product ${id}`);
@@ -60,11 +73,15 @@ export function withTranslations(records: ProductSpaceRecord[], translations: Pr
       const translation = extra[language];
       if (!translation) continue;
       const problem = translationProblem(record, translation);
+      if (problem && extra.review) {
+        onSkip(record.id, `${language}: ${problem}`);
+        return record;
+      }
       if (problem) throw new Error(`translations: ${record.id} ${language}: ${problem}`);
       text[language] = translation.text;
       supports[language] = translation.supports;
     }
-    return { ...record, text, supports };
+    return extra.review ? { ...record, text, supports, translationReview: extra.review } : { ...record, text, supports };
   });
 }
 
@@ -195,7 +212,8 @@ export function parseProductSpaceExport(markdown: string): ProductSpaceRecord[] 
 
 // ── Import mapping ───────────────────────────────────────────────────────────
 
-export type ImportRow = { language: ImportLang; field_key: FieldKey; body: string };
+/** `review` set: the row must import as a draft for an admin, whatever the blocklist says. */
+export type ImportRow = { language: ImportLang; field_key: FieldKey; body: string; review?: string };
 
 const TEXT_FIELDS: Array<[keyof ProductSpaceText, FieldKey]> = [
   ['name', 'display_name'],
@@ -217,12 +235,17 @@ export function buildImportRows(record: ProductSpaceRecord): ImportRow[] {
     for (const [source, field_key] of TEXT_FIELDS) {
       const value = text[source];
       const body = (Array.isArray(value) ? value.join('\n') : value).trim();
-      if (body) rows.push({ language, field_key, body });
+      if (body) rows.push(withReview(record, { language, field_key, body }));
     }
     const supports = (record.supports[language] ?? []).join('\n').trim();
-    if (supports) rows.push({ language, field_key: 'supports', body: supports });
+    if (supports) rows.push(withReview(record, { language, field_key: 'supports', body: supports }));
   }
   return rows;
+}
+
+function withReview(record: ProductSpaceRecord, row: ImportRow): ImportRow {
+  const translated = (TRANSLATION_LANGS as readonly string[]).includes(row.language);
+  return translated && record.translationReview ? { ...row, review: record.translationReview } : row;
 }
 
 const RISK_BY_CLASSIFICATION: Record<string, RiskClass> = {

@@ -20,7 +20,7 @@ function print(report: ImportReport, dryRun: boolean) {
   console.log(`rows inserted: ${report.rows.inserted}, updated: ${report.rows.updated}, unchanged: ${report.rows.unchanged}`);
   console.log(`rows kept because an admin edited them: ${report.rows.kept_edited.length}`);
   for (const ref of report.rows.kept_edited) console.log(`  = ${line(ref)}`);
-  console.log(`rows held as drafts (effect words): ${report.rows.drafted.length}`);
+  console.log(`rows held as drafts (effect words or review): ${report.rows.drafted.length}`);
   for (const ref of report.rows.drafted) console.log(`  ! ${line(ref)}: ${ref.words.join(', ')}`);
 }
 
@@ -34,7 +34,8 @@ async function main() {
   const translations = existsSync(translationsFile)
     ? JSON.parse(readFileSync(translationsFile, 'utf8')) as ProductSpaceTranslations
     : {};
-  const records = withTranslations(exported, translations);
+  const records = withTranslations(exported, translations, (id, problem) =>
+    console.warn(`translations: skipped ${id} (held for review, English changed: ${problem}); redo its ko/th`));
   const matches = JSON.parse(readFileSync(join(dir, 'matches.json'), 'utf8')) as Record<string, ProductSpaceMatch>;
   // Imported after argument checks so a usage error never needs DATABASE_URL.
   const { runProductSpaceImport } = await import('../../repositories/product-space-import-repository');
