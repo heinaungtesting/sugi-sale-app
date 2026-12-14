@@ -11,6 +11,7 @@ import {
   isClaimCheckedField,
   selectCard,
   REQUIRED_FIELDS,
+  importRequiresClaimBlocklist,
   requiresClaimBlocklist,
   validateIngestPayload,
   validateReviewAction,
@@ -146,6 +147,26 @@ describe('effect-claim blocklist', () => {
     expect(requiresClaimBlocklist('supplement', false)).toBe(true);
     expect(requiresClaimBlocklist('supplement', true)).toBe(false);
     expect(requiresClaimBlocklist('medicine', false)).toBe(false);
+  });
+
+  it('checks every supplement row in the bulk import, registered claim or not', () => {
+    expect(importRequiresClaimBlocklist('supplement')).toBe(true);
+    expect(importRequiresClaimBlocklist('medicine')).toBe(false);
+    expect(importRequiresClaimBlocklist('kampo')).toBe(false);
+  });
+
+  it('flags body-function words a plain health food may not use', () => {
+    expect(findBlockedClaims('毎日のサラサラ習慣に')).toContain('サラサラ');
+    expect(findBlockedClaims('関節と動きのためのサプリ')).toContain('関節');
+    expect(findBlockedClaims('Supports your liver and blood flow')).toEqual(expect.arrayContaining(['liver', 'blood flow']));
+    expect(findBlockedClaims('适合在意血液循环的人')).toContain('血液循环');
+  });
+
+  it('lets official nutrient-function wording and ingredient names through', () => {
+    expect(findBlockedClaims('ビタミンCは、皮膚や粘膜の健康維持を助けるとともに、抗酸化作用を持つ栄養素です。')).toEqual([]);
+    expect(findBlockedClaims('Zinc is a nutrient involved in protein and nucleic acid metabolism.')).toEqual([]);
+    expect(findBlockedClaims('DHAを含む不飽和脂肪酸')).toEqual([]);
+    expect(findBlockedClaims('MSMと軟骨由来素材')).toEqual([]);
   });
 });
 

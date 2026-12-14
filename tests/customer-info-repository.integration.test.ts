@@ -125,7 +125,7 @@ describe.skipIf(!databaseUrl)('customer info repository (PostgreSQL)', () => {
   it('blocks effect claims on a plain health food', async () => {
     expect(await repo.setProductClassification(productId, 'supplement', 'food', reviewer)).toBe(true);
     const result = await repo.reviewCustomerInfoRow(await rowId('ja', 'unique_features'), { action: 'approve', body: '免疫力を高める' }, reviewer);
-    expect(result).toEqual({ ok: false, code: 'blocked_claims', blocked: ['免疫力'] });
+    expect(result).toEqual({ ok: false, code: 'blocked_claims', blocked: ['免疫力', '免疫'] });
   });
 
   it('guide rows on another item survive a Hermes Japanese approve', async () => {

@@ -309,36 +309,36 @@
     },
     "supports": {
       "en": [
-        "Ocean placenta (salmon ovary membrane extract) — supports the skin's moisture and firmness, working with vitamin C for a healthy glow",
-        "Goji berry — nourishes the body to support healthy-looking skin and eyes that get tired easily",
-        "Turmeric and white curcumin — support the liver, especially on days you drink alcohol",
-        "Cysteine peptide — helps keep skin looking clear and bright, together with vitamin C",
-        "Adzuki, mikan (hesperidin) and cardamom — adzuki helps the body shift excess water to ease puffiness, hesperidin supports smooth blood flow, and cardamom supports digestion after meals",
-        "Dokudami, purple chrysanthemum, lotus germ and fern extract — dokudami supports clear skin, purple chrysanthemum supports tired eyes, lotus germ supports a calm feeling, and fern extract is a plant extract that supports the skin alongside vitamin C"
+        "Ocean placenta (salmon ovary membrane extract)",
+        "Goji berry",
+        "Turmeric and white curcumin",
+        "Cysteine peptide",
+        "Adzuki, mikan (hesperidin) and cardamom",
+        "Dokudami, purple chrysanthemum, lotus germ and fern extract"
       ],
       "zh-Hans": [
-        "海洋胎盘素（鲑鱼卵巢膜提取物）——帮助肌肤保持水分和弹性，与维生素C一起让肌肤更有光泽",
-        "枸杞——滋养身体，帮助肌肤健康有光泽，也呵护容易疲劳的眼睛",
-        "姜黄与白姜黄素——呵护肝脏，尤其是在饮酒的日子",
-        "半胱氨酸肽——与维生素C一起，帮助肌肤保持透亮、减少暗沉感",
-        "小豆、蜜柑（橙皮苷）与小豆蔻——小豆帮助身体排出多余水分、减轻浮肿感，橙皮苷帮助血液顺畅流动，小豆蔻帮助餐后消化",
-        "鱼腥草、紫菊花、莲子胚芽与蕨类提取物——鱼腥草帮助肌肤清爽干净，紫菊花呵护容易疲劳的眼睛，莲子胚芽帮助心情平静，蕨类提取物与维生素C一起呵护肌肤"
+        "海洋胎盘素（鲑鱼卵巢膜提取物）",
+        "枸杞",
+        "姜黄与白姜黄素",
+        "半胱氨酸肽",
+        "小豆、蜜柑（橙皮苷）与小豆蔻",
+        "鱼腥草、紫菊花、莲子胚芽与蕨类提取物"
       ],
       "zh-Hant": [
-        "海洋胎盤素（鮭魚卵巢膜萃取物）——幫助肌膚保持水分和彈性，與維生素C一起讓肌膚更有光澤",
-        "枸杞——滋養身體，幫助肌膚健康有光澤，也呵護容易疲勞的眼睛",
-        "薑黃與白薑黃素——呵護肝臟，尤其是在飲酒的日子",
-        "半胱胺酸肽——與維生素C一起，幫助肌膚保持透亮、減少暗沉感",
-        "小豆、蜜柑（橙皮苷）與小豆蔻——小豆幫助身體排出多餘水分、減輕浮腫感，橙皮苷幫助血液順暢流動，小豆蔻幫助餐後消化",
-        "魚腥草、紫菊花、蓮子胚芽與蕨類萃取物——魚腥草幫助肌膚清爽乾淨，紫菊花呵護容易疲勞的眼睛，蓮子胚芽幫助心情平靜，蕨類萃取物與維生素C一起呵護肌膚"
+        "海洋胎盤素（鮭魚卵巢膜萃取物）",
+        "枸杞",
+        "薑黃與白薑黃素",
+        "半胱胺酸肽",
+        "小豆、蜜柑（橙皮苷）與小豆蔻",
+        "魚腥草、紫菊花、蓮子胚芽與蕨類萃取物"
       ],
       "ja": [
-        "オーシャンプラセンタ（サケ卵巣膜エキス）— ビタミンCと一緒に、肌のうるおいとハリを支え、ツヤのある肌をサポートします",
-        "クコの実 — 体を滋養し、健やかな肌と、疲れやすい目を支えます",
-        "ウコン・ホワイトクルクミン — お酒を飲む日の肝臓を支えます",
-        "システインペプチド — ビタミンCと一緒に、くすみの気にならない、明るくすっきりした肌を支えます",
-        "小豆、みかん（ヘスペリジン）、カルダモン — 小豆は余分な水分の巡りを助けてむくみ感をやわらげ、ヘスペリジンは血のめぐりを支え、カルダモンは食後の消化を助けます",
-        "どくだみ、紫菊花、ハス胚芽、シダエキス — どくだみはすっきりした肌を、紫菊花は疲れやすい目を、ハス胚芽は穏やかな気持ちを支え、シダエキスはビタミンCと一緒に肌を支える植物エキスです"
+        "オーシャンプラセンタ（サケ卵巣膜エキス）",
+        "クコの実",
+        "ウコン・ホワイトクルクミン",
+        "システインペプチド",
+        "小豆、みかん（ヘスペリジン）、カルダモン",
+        "どくだみ、紫菊花、ハス胚芽、シダエキス"
       ]
     }
   },
@@ -415,27 +415,27 @@
     "supports": {
       "en": [
         "Liposomal vitamin C — vitamin C in liposome form; it helps maintain the health of the skin and mucous membranes and has antioxidant action",
-        "Sustained-release vitamin C — releases its vitamin C gradually through the day, supporting skin and mucous membrane health with antioxidant action",
-        "High-concentration vitamin C — tops up the daily total of vitamin C for skin health and antioxidant support",
-        "Platinum nanocolloid — included for antioxidant support alongside the vitamin C"
+        "Sustained-release vitamin C",
+        "High-concentration vitamin C",
+        "Platinum nanocolloid"
       ],
       "zh-Hans": [
         "脂质体型维生素C——脂质体形式的维生素C，有助于维持皮肤和黏膜健康，并具有抗氧化作用",
-        "缓释型维生素C——在一天中慢慢释放维生素C，帮助维持皮肤和黏膜健康，并具有抗氧化作用",
-        "高浓度型维生素C——补足每日的维生素C总量，帮助肌肤健康和抗氧化",
-        "铂纳米胶体——与维生素C一起，提供抗氧化方面的支持"
+        "缓释型维生素C",
+        "高浓度型维生素C",
+        "铂纳米胶体"
       ],
       "zh-Hant": [
         "脂質體型維生素C——脂質體形式的維生素C，有助於維持皮膚和黏膜健康，並具有抗氧化作用",
-        "緩釋型維生素C——在一天中慢慢釋放維生素C，幫助維持皮膚和黏膜健康，並具有抗氧化作用",
-        "高濃度型維生素C——補足每日的維生素C總量，幫助肌膚健康和抗氧化",
-        "鉑奈米膠體——與維生素C一起，提供抗氧化方面的支持"
+        "緩釋型維生素C",
+        "高濃度型維生素C",
+        "鉑奈米膠體"
       ],
       "ja": [
         "リポソーム型ビタミンC — リポソームの形にしたビタミンCで、皮膚や粘膜の健康維持を助け、抗酸化作用を持ちます",
-        "持続型ビタミンC — ビタミンCをゆっくり放出し、皮膚や粘膜の健康維持と抗酸化を支えます",
-        "高濃度ビタミンC — 1日のビタミンC総量を補い、肌の健康と抗酸化を支えます",
-        "白金ナノコロイド — ビタミンCとともに、抗酸化を支えるために配合されています"
+        "持続型ビタミンC",
+        "高濃度ビタミンC",
+        "白金ナノコロイド"
       ]
     }
   },
@@ -563,7 +563,7 @@
     "text": {
       "en": {
         "name": "THE PPT SECOND IMPACT Premium Repair Kerax Shampoo",
-        "what": "A salon-style repair shampoo built on keratin — the protein hair itself is made of. Even the cleansing ingredient is keratin, so it cares for damage while you wash. Made for hair that is wavy, flyaway or spreads out with too much volume.",
+        "what": "A keratin-focused shampoo — keratin is the protein hair is made of. Even the cleansing ingredient is keratin-derived. Made for hair that is wavy, flyaway or spreads out with too much volume.",
         "why": "According to the maker, it contains 6 kinds of PPT keratin, and the cleansing ingredient itself — cocoyl hydrolyzed keratin K (wool) — is second in the ingredient list, which is unusual for a shampoo. It has a thick, gel-like texture and a floral-oriental fragrance.",
         "features": [
           "6 kinds of PPT keratin (maker-stated)",
@@ -574,12 +574,12 @@
         ],
         "best": "Damaged, coloured or permed hair; customers whose hair is wavy, flyaway or spreads out; fans of salon-quality shampoo.",
         "limits": "Standard cosmetic cautions: stop use if redness, swelling, itching or irritation appears; do not use on wounds or eczema; if it gets in your eyes, rinse immediately. It is fragranced, so it is not for fragrance-free requests.",
-        "say": "“This shampoo is made with keratin, the protein of hair itself. Even the washing ingredient is keratin, so it cares for damage while you wash. It is good for frizzy, wavy hair. It smells floral.”",
+        "say": "“This shampoo is made with keratin, the protein of hair itself. Even the washing ingredient is keratin-derived. It is good for frizzy, wavy hair. It smells floral.”",
         "dose": "Use as your regular shampoo: work the thick gel into a lather, wash hair and scalp, and rinse well."
       },
       "zh-Hans": {
         "name": "THE PPT SECOND IMPACT 高端修护角蛋白洗发水",
-        "what": "以角蛋白为核心的沙龙级修护洗发水——角蛋白正是头发本身的蛋白质。连清洁成分都是角蛋白，一边洗一边护理受损。适合波浪、毛躁飞翘、容易蓬松扩张的头发。",
+        "what": "以角蛋白为核心的洗发水——角蛋白正是头发本身的蛋白质。连清洁成分也来自角蛋白。适合波浪、毛躁飞翘、容易蓬松扩张的头发。",
         "why": "据厂家说明，本品含有6种PPT角蛋白，连清洁成分本身——椰油酰水解角蛋白K（羊毛）——都排在成分表第2位，这在洗发水中很少见。质地为浓稠的凝胶状，带有花香东方调香气。",
         "features": [
           "含6种PPT角蛋白（厂家说明）",
@@ -590,12 +590,12 @@
         ],
         "best": "染烫受损的头发；在意头发波浪、毛躁、蓬松的顾客；喜欢沙龙级洗发水的顾客。",
         "limits": "化妆品通用注意事项：出现发红、肿胀、瘙痒或刺激时请停用；伤口或湿疹部位请勿使用；如不慎入眼请立即冲洗。含有香料，不适合想要无香料的顾客。",
-        "say": "“这款洗发水用了角蛋白，就是头发本身的蛋白质。连清洁成分都是角蛋白，一边洗一边修护受损。适合毛躁、容易蓬松的头发。味道是花香调。”",
+        "say": "“这款洗发水用了角蛋白，就是头发本身的蛋白质。连清洁成分也来自角蛋白。适合毛躁、容易蓬松的头发。味道是花香调。”",
         "dose": "像平时的洗发水一样使用：将浓稠的凝胶揉出泡沫，清洗头发和头皮后冲洗干净。"
       },
       "zh-Hant": {
         "name": "THE PPT SECOND IMPACT 高端修護角蛋白洗髮精",
-        "what": "以角蛋白為核心的沙龍級修護洗髮精——角蛋白正是頭髮本身的蛋白質。連清潔成分都是角蛋白，一邊洗一邊護理受損。適合波浪、毛躁飛翹、容易蓬鬆擴張的頭髮。",
+        "what": "以角蛋白為核心的洗髮精——角蛋白正是頭髮本身的蛋白質。連清潔成分也來自角蛋白。適合波浪、毛躁飛翹、容易蓬鬆擴張的頭髮。",
         "why": "據廠家說明，本品含有6種PPT角蛋白，連清潔成分本身——椰油醯水解角蛋白K（羊毛）——都排在成分表第2位，這在洗髮精中很少見。質地為濃稠的凝膠狀，帶有花香東方調香氣。",
         "features": [
           "含6種PPT角蛋白（廠家說明）",
@@ -606,12 +606,12 @@
         ],
         "best": "染燙受損的頭髮；在意頭髮波浪、毛躁、蓬鬆的顧客；喜歡沙龍級洗髮精的顧客。",
         "limits": "化妝品通用注意事項：出現發紅、腫脹、搔癢或刺激時請停用；傷口或濕疹部位請勿使用；如不慎入眼請立即沖洗。含有香料，不適合想要無香料的顧客。",
-        "say": "“這款洗髮精用了角蛋白，就是頭髮本身的蛋白質。連清潔成分都是角蛋白，一邊洗一邊修護受損。適合毛躁、容易蓬鬆的頭髮。味道是花香調。”",
+        "say": "“這款洗髮精用了角蛋白，就是頭髮本身的蛋白質。連清潔成分也來自角蛋白。適合毛躁、容易蓬鬆的頭髮。味道是花香調。”",
         "dose": "像平時的洗髮精一樣使用：將濃稠的凝膠揉出泡沫，清洗頭髮和頭皮後沖洗乾淨。"
       },
       "ja": {
         "name": "THE PPT SECOND IMPACT プレミアムリペア ケラックス シャンプー",
-        "what": "髪そのもののたんぱく質「ケラチン」に特化した、サロン系の補修シャンプーです。洗う成分自体がケラチンなので、洗いながらダメージをケアします。うねり・浮き毛・広がりが気になる髪向けです。",
+        "what": "髪の主成分と同じたんぱく質「ケラチン」に特化したシャンプーです。洗浄成分にもケラチン由来の成分を使っています。うねり・浮き毛・広がりが気になる髪向けです。",
         "why": "メーカーによると、6種類のPPTケラチンを配合し、洗浄成分そのものであるココイル加水分解ケラチンK（羊毛）が成分表示の2番目に来る高濃度PPT処方です。とろみのあるジェル状テクスチャーで、フローラルオリエンタルの香りです。",
         "features": [
           "6種類のPPTケラチン配合（メーカー表示）",
@@ -622,26 +622,26 @@
         ],
         "best": "カラーやパーマで傷んだ髪、うねり・浮き毛・広がりが気になる方、サロン系シャンプーが好きな方に。",
         "limits": "化粧品の一般的な注意：赤み・はれ・かゆみ・刺激が出たら使用を中止してください。傷や湿疹のある部位には使えません。目に入ったらすぐに洗い流してください。香りがあるため、無香料希望の方には向きません。",
-        "say": "「こちらはケラチン配合のシャンプーです。洗う成分自体がケラチンなので、洗いながらダメージを補修します。うねりや広がりが気になる髪におすすめです。フローラルの香りです。」",
+        "say": "「こちらはケラチン配合のシャンプーです。洗う成分にもケラチン由来の成分を使っています。うねりや広がりが気になる髪におすすめです。フローラルの香りです。」",
         "dose": "いつものシャンプーと同じように使います。とろみのあるジェルを泡立て、髪と頭皮を洗ってよくすすいでください。"
       }
     },
     "supports": {
       "en": [
-        "Keratin PPTs, 6 kinds — keratin is the protein hair itself is made of; the PPTs repair damaged hair from inside and help tame waviness and spreading",
-        "Cocoyl hydrolyzed keratin K (wool) — the cleansing ingredient itself is keratin, so it washes the hair while caring for damage instead of stripping it"
+        "Keratin PPTs, 6 kinds — keratin is the protein hair itself is made of; they help tame waviness and spreading for more manageable hair",
+        "Cocoyl hydrolyzed keratin K (wool) — the cleansing ingredient itself is keratin-derived, so it washes without leaving hair squeaky"
       ],
       "zh-Hans": [
-        "角蛋白PPT（6种）——角蛋白是头发本身的蛋白质，PPT从内部修护受损发质，帮助改善波浪和蓬松扩张",
-        "椰油酰水解角蛋白K（羊毛）——清洁成分本身就是角蛋白，洗发的同时护理受损，而不是剥夺头发"
+        "角蛋白PPT（6种）——角蛋白是头发本身的蛋白质，帮助抑制波浪和蓬松扩张，让头发更易打理",
+        "椰油酰水解角蛋白K（羊毛）——清洁成分本身来自角蛋白，洗后头发不干涩"
       ],
       "zh-Hant": [
-        "角蛋白PPT（6種）——角蛋白是頭髮本身的蛋白質，PPT從內部修護受損髮質，幫助改善波浪和蓬鬆擴張",
-        "椰油醯水解角蛋白K（羊毛）——清潔成分本身就是角蛋白，洗髮的同時護理受損，而不是剝奪頭髮"
+        "角蛋白PPT（6種）——角蛋白是頭髮本身的蛋白質，幫助抑制波浪和蓬鬆擴張，讓頭髮更易打理",
+        "椰油醯水解角蛋白K（羊毛）——清潔成分本身來自角蛋白，洗後頭髮不乾澀"
       ],
       "ja": [
-        "PPTケラチン6種 — ケラチンは髪そのもののたんぱく質です。PPTが傷んだ髪を内側から補修し、うねりや広がりを抑えるのを助けます",
-        "ココイル加水分解ケラチンK（羊毛） — 洗浄成分そのものがケラチンなので、髪をきしませず、洗いながらダメージをケアします"
+        "PPTケラチン6種 — ケラチンは髪そのもののたんぱく質です。うねりや広がりをおさえ、まとまりやすい髪に整えます",
+        "ココイル加水分解ケラチンK（羊毛） — 洗浄成分そのものがケラチン由来なので、髪をきしませずに洗えます"
       ]
     }
   },
@@ -838,56 +838,56 @@
     "text": {
       "en": {
         "name": "Yakunippondo Reduced CoQ10 300 (120 capsules)",
-        "what": "For energy and age-care: coenzyme Q10 is involved in the body's energy production, and the amount in the body falls with age. This gives you a full 300mg a day of the reduced (ready-to-use) form, with Kampo-style herbs such as red ginseng and reishi.",
+        "what": "For your daily health routine: coenzyme Q10 is a substance also found in the body. This gives you 300mg a day of the reduced form, with Kampo-style herbs such as red ginseng and reishi.",
         "why": "Made by Yakunippondo, a Japanese Kampo specialist shop — a generous daily amount of reduced CoQ10 in one simple routine.",
         "features": [
           "4 capsules a day (about 30 days per box)",
           "Reduced CoQ10 300mg a day",
           "Made in Japan"
         ],
-        "best": "For people who feel their energy is not what it was, and want to start age-care from the inside.",
+        "best": "For people who want a generous daily amount of CoQ10, or are looking for a Kampo-style supplement.",
         "limits": "If you are under medical treatment or pregnant/breastfeeding, consult a doctor before use. Please keep to the daily guide amount.",
         "say": "“This is a CoQ10 supplement from a Japanese Kampo shop. Four capsules a day give 300 milligrams of reduced CoQ10, with herbs like red ginseng and reishi. It is a supplement, not a medicine.”",
         "dose": "4 capsules a day — one box is about 30 days."
       },
       "zh-Hans": {
         "name": "药日本堂 还原型CoQ10 300（120粒）",
-        "what": "为补充活力和年龄保养：辅酶Q10参与身体的能量生成，而体内的含量会随年龄增长而减少。本品每日提供300mg还原型（可直接利用的形式）辅酶Q10，并配合高丽参、灵芝等汉方草本。",
+        "what": "日常健康习惯之选：辅酶Q10是人体内也有的成分。本品每日提供300mg还原型辅酶Q10，并配合高丽参、灵芝等汉方草本。",
         "why": "汉方专卖店药日本堂出品，每日用量充足的还原型辅酶Q10，服用方法简单。",
         "features": [
           "每日4粒（一盒约30天量）",
           "每日还原型辅酶Q10 300mg",
           "日本制造"
         ],
-        "best": "适合感觉活力不如从前、想从内在开始年龄保养的人。",
+        "best": "适合想每天充足补充辅酶Q10，或在找汉方风格保健品的人。",
         "limits": "正在接受治疗或怀孕、哺乳期的人，请先咨询医生。请遵守每日参考量。",
         "say": "“这是日本汉方专卖店药日本堂的辅酶Q10保健品。每天4粒有300毫克还原型辅酶Q10，还含高丽参、灵芝等草本成分。它是保健品，不是药品。”",
         "dose": "每日4粒 — 一盒约30天量。"
       },
       "zh-Hant": {
         "name": "藥日本堂 還原型CoQ10 300（120粒）",
-        "what": "為補充活力和年齡保養：輔酶Q10參與身體的能量生成，而體內的含量會隨年齡增長而減少。本品每日提供300mg還原型（可直接利用的形式）輔酶Q10，並配合高麗參、靈芝等漢方草本。",
+        "what": "日常健康習慣之選：輔酶Q10是人體內也有的成分。本品每日提供300mg還原型輔酶Q10，並配合高麗參、靈芝等漢方草本。",
         "why": "漢方專賣店藥日本堂出品，每日用量充足的還原型輔酶Q10，服用方法簡單。",
         "features": [
           "每日4粒（一盒約30天量）",
           "每日還原型輔酶Q10 300mg",
           "日本製造"
         ],
-        "best": "適合感覺活力不如從前、想從內在開始年齡保養的人。",
+        "best": "適合想每天充足補充輔酶Q10，或在找漢方風格保健品的人。",
         "limits": "正在接受治療或懷孕、哺乳期的人，請先諮詢醫生。請遵守每日參考量。",
         "say": "“這是日本漢方專賣店藥日本堂的輔酶Q10保健品。每天4粒有300毫克還原型輔酶Q10，還含高麗參、靈芝等草本成分。它是保健品，不是藥品。”",
         "dose": "每日4粒 — 一盒約30天量。"
       },
       "ja": {
         "name": "薬日本堂 還元型CoQ10 300（120粒）",
-        "what": "毎日の活力とエイジングケアに。コエンザイムQ10は体の中でエネルギーを生み出す働きに関わり、年齢とともに減っていく成分です。還元型を1日300mg、高麗人参や霊芝などの和漢素材と一緒に摂れます。",
+        "what": "毎日の健康習慣に。コエンザイムQ10は体の中にもある成分です。還元型を1日300mg、高麗人参や霊芝などの和漢素材と一緒に摂れます。",
         "why": "漢方専門店・薬日本堂の商品です。還元型CoQ10を1日の目安量たっぷり配合しています。",
         "features": [
           "1日4粒目安（約30日分）",
           "還元型コエンザイムQ10を1日300mg",
           "日本製"
         ],
-        "best": "以前より活力の衰えを感じていて、内側からのエイジングケアを始めたい方に。",
+        "best": "コエンザイムQ10を毎日しっかり摂りたい方、和漢素材のサプリを探している方に。",
         "limits": "治療中・妊娠中・授乳中の方は、医師に相談してからお使いください。1日の目安量を守ってください。",
         "say": "「こちらは漢方専門店・薬日本堂のCoQ10サプリメントです。1日4粒で還元型コエンザイムQ10が300mg、高麗人参や霊芝などの和漢素材も入っています。医薬品ではなくサプリメントです。」",
         "dose": "1日4粒が目安です（1箱で約30日分）。"
@@ -895,32 +895,32 @@
     },
     "supports": {
       "en": [
-        "PQQ — supports the body's energy production, in the mitochondria, the parts of your cells that make energy",
-        "5-ALA — supports your body's daily energy production",
-        "Reishi — supports the immune system and helps keep your daily condition steady",
-        "Korean ginseng — helps fight physical fatigue and keeps your energy up on tiring days",
-        "Jujube, black goji berry and fermented turmeric — jujube supports calm and rest, black goji berry's anthocyanins support tired eyes, and fermented turmeric supports the liver"
+        "PQQ",
+        "5-ALA",
+        "Reishi",
+        "Korean ginseng",
+        "Jujube, black goji berry and fermented turmeric"
       ],
       "zh-Hans": [
-        "PQQ——帮助身体产生能量（作用于细胞中产生能量的线粒体）",
-        "5-ALA——帮助身体的日常能量生成",
-        "灵芝——帮助免疫系统，维持稳定的日常状态",
-        "高丽参——帮助对抗身体疲劳，让忙碌疲惫的日子也有精力",
-        "大枣、黑枸杞与发酵姜黄——大枣帮助平静和休息，黑枸杞中的花青素呵护疲劳的眼睛，发酵姜黄呵护肝脏"
+        "PQQ",
+        "5-ALA",
+        "灵芝",
+        "高丽参",
+        "大枣、黑枸杞与发酵姜黄"
       ],
       "zh-Hant": [
-        "PQQ——幫助身體產生能量（作用於細胞中產生能量的粒線體）",
-        "5-ALA——幫助身體的日常能量生成",
-        "靈芝——幫助免疫系統，維持穩定的日常狀態",
-        "高麗參——幫助對抗身體疲勞，讓忙碌疲憊的日子也有精力",
-        "大棗、黑枸杞與發酵薑黃——大棗幫助平靜和休息，黑枸杞中的花青素呵護疲勞的眼睛，發酵薑黃呵護肝臟"
+        "PQQ",
+        "5-ALA",
+        "靈芝",
+        "高麗參",
+        "大棗、黑枸杞與發酵薑黃"
       ],
       "ja": [
-        "PQQ — 細胞の中でエネルギーを生み出すミトコンドリアを支え、体のエネルギーづくりをサポートします",
-        "5-ALA — 体の毎日のエネルギーづくりを支える成分です",
-        "霊芝 — 免疫の働きを支え、毎日のコンディションを整えます",
-        "高麗人参 — 体の疲れに働きかけ、疲れを感じる日の活力を支えます",
-        "棗、黒枸杞、発酵ウコン — 棗は穏やかな休息を、黒枸杞のアントシアニンは疲れやすい目を、発酵ウコンは肝臓を支えます"
+        "PQQ",
+        "5-ALA",
+        "霊芝",
+        "高麗人参",
+        "棗、黒枸杞、発酵ウコン"
       ]
     }
   },
@@ -1787,7 +1787,7 @@
     "text": {
       "en": {
         "name": "S SELECT Euglena + Lactic Acid Bacteria Health Support (150 tablets)",
-        "what": "The nutrients of vegetables, fish and meat in one supplement: Ishigaki Island euglena, a microalgae with 59 types of nutrients, plus lactic acid bacteria for your gut — made by Sugi's S SELECT brand with Euglena Co.",
+        "what": "The nutrients of vegetables, fish and meat in one supplement: Ishigaki Island euglena, a microalgae with 59 types of nutrients, plus lactic acid bacteria — made by Sugi's S SELECT brand with Euglena Co.",
         "why": "Per the package, 6 tablets provide 1 billion Ishigaki Island euglena cells and 50 billion lactic acid bacteria, and euglena contains 59 types of nutrients — the maker presents it as the nutrients of vegetables, fish and meat in one product. Euglena Co. states that euglena has no cell wall, which aids digestion (maker statement).",
         "features": [
           "Per 6 tablets (package): Ishigaki Island euglena 1 billion cells, lactic acid bacteria 50 billion",
@@ -1803,7 +1803,7 @@
       },
       "zh-Hans": {
         "name": "S SELECT 裸藻＋乳酸菌 健康支持（150粒）",
-        "what": "把蔬菜、鱼、肉的营养浓缩在一款补充剂里：含59种营养素的石垣岛裸藻，再加乳酸菌呵护肠道——由Sugi的S SELECT品牌与Euglena公司合作出品。",
+        "what": "把蔬菜、鱼、肉的营养浓缩在一款补充剂里：含59种营养素的石垣岛裸藻，再加乳酸菌——由Sugi的S SELECT品牌与Euglena公司合作出品。",
         "why": "据包装说明，6粒含石垣岛产裸藻（绿虫藻）10亿个和乳酸菌500亿个，裸藻含有59种营养素——厂家将其定位为一包集齐蔬菜、鱼、肉的营养。Euglena公司表示裸藻没有细胞壁，有助于消化吸收（厂家说明）。",
         "features": [
           "每6粒（包装标示）：石垣岛裸藻10亿个、乳酸菌500亿个",
@@ -1819,7 +1819,7 @@
       },
       "zh-Hant": {
         "name": "S SELECT 裸藻＋乳酸菌 健康支持（150粒）",
-        "what": "把蔬菜、魚、肉的營養濃縮在一款補充劑裡：含59種營養素的石垣島裸藻，再加乳酸菌呵護腸道——由Sugi的S SELECT品牌與Euglena公司合作出品。",
+        "what": "把蔬菜、魚、肉的營養濃縮在一款補充劑裡：含59種營養素的石垣島裸藻，再加乳酸菌——由Sugi的S SELECT品牌與Euglena公司合作出品。",
         "why": "據包裝說明，6粒含石垣島產裸藻（綠蟲藻）10億個和乳酸菌500億個，裸藻含有59種營養素——廠家將其定位為一包集齊蔬菜、魚、肉的營養。Euglena公司表示裸藻沒有細胞壁，有助於消化吸收（廠家說明）。",
         "features": [
           "每6粒（包裝標示）：石垣島裸藻10億個、乳酸菌500億個",
@@ -1852,28 +1852,28 @@
     },
     "supports": {
       "en": [
-        "Euglena (from Ishigaki Island) — a microalgae containing 59 types of nutrients — vitamins, minerals, amino acids, unsaturated fats including DHA, and paramylon; with no cell wall, its nutrients are easy for the body to digest and absorb",
-        "Lactic acid bacteria — good bacteria that support a healthy balance in the intestines",
-        "Spirulina and chlorella — nutrient-rich algae that top up daily nutrition alongside the euglena",
-        "Galacto-oligosaccharide — food for the good bacteria in the gut, supporting intestinal balance"
+        "Euglena (from Ishigaki Island)",
+        "Lactic acid bacteria",
+        "Spirulina and chlorella",
+        "Galacto-oligosaccharide"
       ],
       "zh-Hans": [
-        "裸藻（石垣岛产）——含有59种营养素的藻类，包括维生素、矿物质、氨基酸、含DHA的不饱和脂肪酸和裸藻淀粉等；没有细胞壁，营养容易被身体消化吸收",
-        "乳酸菌——帮助维持肠道环境平衡的好菌",
-        "螺旋藻和小球藻——营养丰富的藻类，与裸藻一起补充每日营养",
-        "低聚半乳糖——肠道好菌的食物，帮助维持肠道平衡"
+        "裸藻（石垣岛产）",
+        "乳酸菌",
+        "螺旋藻和小球藻",
+        "低聚半乳糖"
       ],
       "zh-Hant": [
-        "裸藻（石垣島產）——含有59種營養素的藻類，包括維生素、礦物質、氨基酸、含DHA的不飽和脂肪酸和裸藻澱粉等；沒有細胞壁，營養容易被身體消化吸收",
-        "乳酸菌——幫助維持腸道環境平衡的好菌",
-        "螺旋藻和小球藻——營養豐富的藻類，與裸藻一起補充每日營養",
-        "低聚半乳糖——腸道好菌的食物，幫助維持腸道平衡"
+        "裸藻（石垣島產）",
+        "乳酸菌",
+        "螺旋藻和小球藻",
+        "低聚半乳糖"
       ],
       "ja": [
-        "ユーグレナ（石垣島産） — ビタミン、ミネラル、アミノ酸、DHAを含む不飽和脂肪酸、パラミロンなど59種類の栄養素を含む藻です。細胞壁がないため、栄養素を消化・吸収しやすいのが特徴です",
-        "乳酸菌 — 腸内の環境のバランスを支える善玉菌です",
-        "スピルリナ・クロレラ — 栄養豊富な藻で、ユーグレナとともに毎日の栄養を補います",
-        "ガラクトオリゴ糖 — 腸内の善玉菌のエサになり、腸内環境を支えます"
+        "ユーグレナ（石垣島産）",
+        "乳酸菌",
+        "スピルリナ・クロレラ",
+        "ガラクトオリゴ糖"
       ]
     }
   },
@@ -2114,56 +2114,56 @@
     "text": {
       "en": {
         "name": "Yakunippondo NMN 50000 (180 capsules)",
-        "what": "For youthful daily vitality: NMN is the ingredient people choose when they want to stay active and feel like themselves as the years go on. This is a generous 90-day supply from a Japanese Kampo specialist, with Kampo-style herbs such as reishi and red ginseng.",
+        "what": "For your daily routine: NMN in a generous 90-day supply from a Japanese Kampo specialist, with Kampo-style herbs such as reishi and red ginseng.",
         "why": "Made in Japan by Yakunippondo, a Kampo specialist shop — one box covers about three months.",
         "features": [
           "2 capsules a day (about 90 days per box)",
           "Made in Japan",
           "Large 90-day box"
         ],
-        "best": "For people who want to keep feeling youthful and active as they age.",
+        "best": "For people who want to keep up an NMN habit long-term, or prefer buying a large box.",
         "limits": "If you are under medical treatment or pregnant/breastfeeding, consult a doctor before use.",
         "say": "“This is an NMN supplement from a Japanese Kampo shop. Two capsules a day, and one box lasts about three months. The 50000 is the total for the whole box. It is a supplement, not a medicine.”",
         "dose": "2 capsules a day — one box is about 90 days."
       },
       "zh-Hans": {
         "name": "药日本堂 NMN 50000（180粒）",
-        "what": "为保持年轻活力的每一天：NMN是许多人为了随着年龄增长仍保持活力、维持良好状态而选择的成分。本品是汉方专卖店出品的90天大容量装，并配合灵芝、高丽参等汉方草本。",
+        "what": "日常习惯之选：汉方专卖店出品的NMN 90天大容量装，并配合灵芝、高丽参等汉方草本。",
         "why": "日本制造，汉方专卖店药日本堂出品，一盒约三个月量。",
         "features": [
           "每日2粒（一盒约90天量）",
           "日本制造",
           "90天大容量装"
         ],
-        "best": "适合想随着年龄增长仍保持年轻活力和良好状态的人。",
+        "best": "适合想长期坚持NMN习惯，或喜欢一次买大容量的人。",
         "limits": "正在接受治疗或怀孕、哺乳期的人，请先咨询医生。",
         "say": "“这是日本汉方专卖店药日本堂的NMN保健品。每天2粒，一盒约三个月量。50000是整盒的总量。它是保健品，不是药品。”",
         "dose": "每日2粒 — 一盒约90天量。"
       },
       "zh-Hant": {
         "name": "藥日本堂 NMN 50000（180粒）",
-        "what": "為保持年輕活力的每一天：NMN是許多人為了隨著年齡增長仍保持活力、維持良好狀態而選擇的成分。本品是漢方專賣店出品的90天大容量裝，並配合靈芝、高麗參等漢方草本。",
+        "what": "日常習慣之選：漢方專賣店出品的NMN 90天大容量裝，並配合靈芝、高麗參等漢方草本。",
         "why": "日本製造，漢方專賣店藥日本堂出品，一盒約三個月量。",
         "features": [
           "每日2粒（一盒約90天量）",
           "日本製造",
           "90天大容量裝"
         ],
-        "best": "適合想隨著年齡增長仍保持年輕活力和良好狀態的人。",
+        "best": "適合想長期堅持NMN習慣，或喜歡一次買大容量的人。",
         "limits": "正在接受治療或懷孕、哺乳期的人，請先諮詢醫生。",
         "say": "“這是日本漢方專賣店藥日本堂的NMN保健品。每天2粒，一盒約三個月量。50000是整盒的總量。它是保健品，不是藥品。”",
         "dose": "每日2粒 — 一盒約90天量。"
       },
       "ja": {
         "name": "薬日本堂 NMN 50000（180粒）",
-        "what": "若々しい毎日の活力のために。年齢を重ねてもいきいきと過ごしたい方が選ぶ成分・NMNを、漢方専門店が90日分の大容量で。霊芝や高麗人参などの和漢素材も配合しています。",
+        "what": "毎日の健康習慣に。NMNを、漢方専門店が90日分の大容量で。霊芝や高麗人参などの和漢素材も配合しています。",
         "why": "漢方専門店・薬日本堂の日本製サプリメントです。1箱で約3ヶ月分あります。",
         "features": [
           "1日2粒目安（1箱約90日分）",
           "日本製",
           "約3ヶ月分の大容量"
         ],
-        "best": "年齢を重ねても、若々しくいきいき過ごしたい方に。",
+        "best": "NMNを長く続けたい方、大容量でまとめて買いたい方に。",
         "limits": "治療中・妊娠中・授乳中の方は、医師に相談してからお使いください。",
         "say": "「こちらは漢方専門店・薬日本堂のNMNサプリメントです。1日2粒で、1箱約3ヶ月分です。50000は1箱全体の総量の表記です。医薬品ではなくサプリメントです。」",
         "dose": "1日2粒が目安です（1箱で約90日分）。"
@@ -2171,32 +2171,32 @@
     },
     "supports": {
       "en": [
-        "Reishi — supports the immune system and helps keep your daily condition steady",
-        "Korean ginseng — helps fight fatigue and keeps you active and full of drive through the day",
-        "Cistanche — supports physical energy and stamina as you age",
-        "Chicken-blood vine and citrus peel — chicken-blood vine supports smooth blood flow, and citrus peel supports digestion and a comfortable stomach",
-        "Jujube — supports a calm feeling and restful sleep at night"
+        "Reishi",
+        "Korean ginseng",
+        "Cistanche",
+        "Chicken-blood vine and citrus peel",
+        "Jujube"
       ],
       "zh-Hans": [
-        "灵芝——帮助免疫系统，维持稳定的日常状态",
-        "高丽参——帮助对抗疲劳，让您整天保持活力和干劲",
-        "肉苁蓉——随着年龄增长，帮助维持体力和耐力",
-        "鸡血藤与橘皮——鸡血藤帮助血液顺畅流动，橘皮帮助消化，让肠胃更舒适",
-        "大枣——帮助心情平静，支持安稳的睡眠"
+        "灵芝",
+        "高丽参",
+        "肉苁蓉",
+        "鸡血藤与橘皮",
+        "大枣"
       ],
       "zh-Hant": [
-        "靈芝——幫助免疫系統，維持穩定的日常狀態",
-        "高麗參——幫助對抗疲勞，讓您整天保持活力和幹勁",
-        "肉蓯蓉——隨著年齡增長，幫助維持體力和耐力",
-        "雞血藤與橘皮——雞血藤幫助血液順暢流動，橘皮幫助消化，讓腸胃更舒適",
-        "大棗——幫助心情平靜，支持安穩的睡眠"
+        "靈芝",
+        "高麗參",
+        "肉蓯蓉",
+        "雞血藤與橘皮",
+        "大棗"
       ],
       "ja": [
-        "霊芝 — 免疫の働きを支え、毎日のコンディションを整えます",
-        "高麗人参 — 疲れに働きかけ、一日アクティブに過ごす活力を支えます",
-        "肉蓯蓉（ニクジュヨウ）— 年齢とともに気になる体力とスタミナを支えます",
-        "鶏血藤・橘皮 — 鶏血藤は血のめぐりを、橘皮は消化を助けておなかの心地よさを支えます",
-        "棗 — 穏やかな気持ちと、夜の休息を支えます"
+        "霊芝",
+        "高麗人参",
+        "肉蓯蓉（ニクジュヨウ）",
+        "鶏血藤・橘皮",
+        "棗"
       ]
     }
   },
@@ -2276,32 +2276,32 @@
     },
     "supports": {
       "en": [
-        "Grass-fed collagen peptide — collagen supports the skin's firmness and moisture and the joints; the peptide form dissolves easily and is nearly tasteless",
-        "WPI whey protein isolate — a high-purity protein that supports muscle maintenance and daily protein intake",
-        "Hyaluronic acid — holds many times its weight in water, supporting skin hydration",
-        "20 types of amino acids — the building blocks of the body's proteins, supporting skin, hair and muscle",
-        "20 types of lactic acid bacteria — good bacteria that support a healthy balance in the intestines"
+        "Grass-fed collagen peptide",
+        "WPI whey protein isolate",
+        "Hyaluronic acid",
+        "20 types of amino acids",
+        "20 types of lactic acid bacteria"
       ],
       "zh-Hans": [
-        "草饲胶原蛋白肽——胶原蛋白帮助肌肤的紧致和保湿，也关乎关节；肽的形式容易溶解，几乎无味无臭",
-        "WPI分离乳清蛋白——高纯度蛋白质，帮助维持肌肉和每日蛋白质摄入",
-        "玻尿酸——能锁住大量水分，帮助肌肤保湿",
-        "20种氨基酸——构成身体蛋白质的基础，帮助皮肤、头发和肌肉",
-        "20种乳酸菌——帮助维持肠道环境平衡的好菌"
+        "草饲胶原蛋白肽",
+        "WPI分离乳清蛋白",
+        "玻尿酸",
+        "20种氨基酸",
+        "20种乳酸菌"
       ],
       "zh-Hant": [
-        "草飼膠原蛋白肽——膠原蛋白幫助肌膚的緊緻和保濕，也關乎關節；肽的形式容易溶解，幾乎無味無臭",
-        "WPI分離乳清蛋白——高純度蛋白質，幫助維持肌肉和每日蛋白質攝入",
-        "玻尿酸——能鎖住大量水分，幫助肌膚保濕",
-        "20種氨基酸——構成身體蛋白質的基礎，幫助皮膚、頭髮和肌肉",
-        "20種乳酸菌——幫助維持腸道環境平衡的好菌"
+        "草飼膠原蛋白肽",
+        "WPI分離乳清蛋白",
+        "玻尿酸",
+        "20種氨基酸",
+        "20種乳酸菌"
       ],
       "ja": [
-        "グラスフェッドコラーゲンペプチド — コラーゲンは肌のハリとうるおい、関節を支えます。ペプチドの形で溶けやすく、ほぼ無味無臭です",
-        "WPIホエイプロテインアイソレート — 純度の高いプロテインで、筋肉の維持と毎日のたんぱく質補給を支えます",
-        "ヒアルロン酸 — 多くの水分を抱え込み、肌のうるおいを支えます",
-        "アミノ酸20種 — 体のたんぱく質のもとになり、肌・髪・筋肉を支えます",
-        "乳酸菌20種 — 腸内の環境のバランスを支える善玉菌です"
+        "グラスフェッドコラーゲンペプチド",
+        "WPIホエイプロテインアイソレート",
+        "ヒアルロン酸",
+        "アミノ酸20種",
+        "乳酸菌20種"
       ]
     }
   },
@@ -2486,40 +2486,40 @@
     },
     "supports": {
       "en": [
-        "Kyushu barley grass and 35 kinds of Japanese vegetables (including kale) — the green base that tops up the vegetables daily meals lack, with dietary fibre and the nutrients of green vegetables",
-        "Lactic acid bacteria and bifidobacteria — good bacteria that support a healthy balance in the intestines and regular bowel habits",
-        "Fermented plant powder and extract — fermented plant nutrients that support digestion and daily condition",
-        "Glucosamine — supports comfortable movement in the joints",
-        "Egg-shell calcium — provides calcium to support the bones",
-        "Honey — adds a mild natural sweetness, making the green juice easy to keep drinking",
-        "Added vitamins (C, niacin, E, pantothenic acid, B2, B1, B6, A, folic acid, D and B12) — top up the vitamins daily meals often lack, supporting skin, energy and bones"
+        "Kyushu barley grass and 35 kinds of Japanese vegetables (including kale)",
+        "Lactic acid bacteria and bifidobacteria",
+        "Fermented plant powder and extract",
+        "Glucosamine",
+        "Egg-shell calcium",
+        "Honey",
+        "Added vitamins (C, niacin, E, pantothenic acid, B2, B1, B6, A, folic acid, D and B12)"
       ],
       "zh-Hans": [
-        "九州产大麦若叶和35种日本国产蔬菜（含羽衣甘蓝）——青汁的绿色基础，补充日常饮食缺少的蔬菜，含膳食纤维和绿色蔬菜的营养",
-        "乳酸菌和双歧杆菌——帮助维持肠道环境平衡和规律排便的好菌",
-        "植物发酵粉末和提取物——发酵植物的营养，帮助消化和日常状态",
-        "氨基葡萄糖——帮助关节活动顺畅",
-        "蛋壳钙——补充钙质，帮助骨骼",
-        "蜂蜜——带来淡淡的天然甜味，让青汁更容易坚持喝",
-        "添加维生素（C、烟酸、E、泛酸、B2、B1、B6、A、叶酸、D、B12）——补充日常饮食容易缺少的维生素，帮助皮肤、元气和骨骼"
+        "九州产大麦若叶和35种日本国产蔬菜（含羽衣甘蓝）",
+        "乳酸菌和双歧杆菌",
+        "植物发酵粉末和提取物",
+        "氨基葡萄糖",
+        "蛋壳钙",
+        "蜂蜜",
+        "添加维生素（C、烟酸、E、泛酸、B2、B1、B6、A、叶酸、D、B12）"
       ],
       "zh-Hant": [
-        "九州產大麥若葉和35種日本國產蔬菜（含羽衣甘藍）——青汁的綠色基礎，補充日常飲食缺少的蔬菜，含膳食纖維和綠色蔬菜的營養",
-        "乳酸菌和雙歧桿菌——幫助維持腸道環境平衡和規律排便的好菌",
-        "植物發酵粉末和萃取物——發酵植物的營養，幫助消化和日常狀態",
-        "葡萄糖胺——幫助關節活動順暢",
-        "蛋殼鈣——補充鈣質，幫助骨骼",
-        "蜂蜜——帶來淡淡的天然甜味，讓青汁更容易堅持喝",
-        "添加維生素（C、菸鹼酸、E、泛酸、B2、B1、B6、A、葉酸、D、B12）——補充日常飲食容易缺少的維生素，幫助皮膚、元氣和骨骼"
+        "九州產大麥若葉和35種日本國產蔬菜（含羽衣甘藍）",
+        "乳酸菌和雙歧桿菌",
+        "植物發酵粉末和萃取物",
+        "葡萄糖胺",
+        "蛋殼鈣",
+        "蜂蜜",
+        "添加維生素（C、菸鹼酸、E、泛酸、B2、B1、B6、A、葉酸、D、B12）"
       ],
       "ja": [
-        "九州産大麦若葉と国産野菜35種（ケール含む） — 食事で不足しがちな野菜を補う青汁のベースで、食物繊維と緑黄色野菜の栄養が摂れます",
-        "乳酸菌・ビフィズス菌 — 腸内の環境のバランスと、毎日のお通じのリズムを支える善玉菌です",
-        "植物発酵粉末・発酵エキス — 発酵した植物の栄養で、消化と毎日のコンディションを支えます",
-        "グルコサミン — 関節のスムーズな動きを支えます",
-        "卵殻カルシウム — 骨を支えるカルシウムを補います",
-        "蜂蜜 — ほのかな自然の甘さで、青汁を飲みやすくします",
-        "添加ビタミン（C、ナイアシン、E、パントテン酸、B2、B1、B6、A、葉酸、D、B12） — 食事で不足しがちなビタミンを補い、肌・元気・骨を支えます"
+        "九州産大麦若葉と国産野菜35種（ケール含む）",
+        "乳酸菌・ビフィズス菌",
+        "植物発酵粉末・発酵エキス",
+        "グルコサミン",
+        "卵殻カルシウム",
+        "蜂蜜",
+        "添加ビタミン（C、ナイアシン、E、パントテン酸、B2、B1、B6、A、葉酸、D、B12）"
       ]
     }
   },
@@ -2601,26 +2601,26 @@
       "en": [
         "Liposomal zinc — zinc in liposome form; zinc is needed to keep taste normal, helps maintain healthy skin and mucous membranes, and is involved in protein and nucleic acid metabolism (the official nutrient-function claim)",
         "Copper — included to balance the zinc, because too much zinc can hinder copper absorption",
-        "Chromium and selenium — trace minerals that support the body's normal metabolism and health; selenium also has antioxidant action",
-        "Japanese enzyme maca — maca prepared with enzymes, supporting vitality and stamina"
+        "Chromium and selenium",
+        "Japanese enzyme maca"
       ],
       "zh-Hans": [
         "脂质体锌——脂质体形式的锌。锌是维持正常味觉所必需的营养素，有助于维持皮肤和黏膜健康，并参与蛋白质和核酸的代谢（官方营养功能标示）",
         "铜——为平衡锌而配合，因为锌摄入过量会妨碍铜的吸收",
-        "铬和硒——帮助身体正常代谢和健康的微量矿物质，硒还具有抗氧化作用",
-        "国产酵素玛卡——经酵素处理的玛卡，帮助活力和耐力"
+        "铬和硒",
+        "国产酵素玛卡"
       ],
       "zh-Hant": [
         "脂質體鋅——脂質體形式的鋅。鋅是維持正常味覺所必需的營養素，有助於維持皮膚和黏膜健康，並參與蛋白質和核酸的代謝（官方營養功能標示）",
         "銅——為平衡鋅而配合，因為鋅攝入過量會妨礙銅的吸收",
-        "鉻和硒——幫助身體正常代謝和健康的微量礦物質，硒還具有抗氧化作用",
-        "國產酵素瑪卡——經酵素處理的瑪卡，幫助活力和耐力"
+        "鉻和硒",
+        "國產酵素瑪卡"
       ],
       "ja": [
         "リポソーム型亜鉛 — リポソームの形にした亜鉛です。亜鉛は味覚を正常に保つのに必要な栄養素で、皮膚や粘膜の健康維持を助け、たんぱく質・核酸の代謝に関与します（公式の栄養機能表示）",
         "銅 — 亜鉛を摂り過ぎると銅の吸収が妨げられるため、そのバランスを取るために配合されています",
-        "クロム・セレン — 体の正常な代謝と健康を支える微量ミネラルで、セレンには抗酸化作用もあります",
-        "国産酵素マカ — 酵素処理したマカで、活力とスタミナを支えます"
+        "クロム・セレン",
+        "国産酵素マカ"
       ]
     }
   },
@@ -2635,7 +2635,7 @@
     "text": {
       "en": {
         "name": "S SELECT Liposomal Retinol + (30 capsules)",
-        "what": "A “drinkable retinol” for inner beauty: retinol (vitamin A) sealed in liposomes — tiny phospholipid capsules designed with absorption in mind — to support moisture- and firmness-conscious skin from inside, for glow and clarity from within. It is a supplement you take by mouth, not a cream for the skin.",
+        "what": "A “drinkable retinol” for your beauty routine: retinol (vitamin A) sealed in liposomes — tiny phospholipid capsules. It is a supplement you take by mouth, not a cream for the skin.",
         "why": "Sugi's own brand S SELECT, supervised by a registered dietitian and made in Japan. The retinol is in liposomal form — sealed inside phospholipid capsules — and the formula adds placenta extract, plant-derived ceramide and two fruit polyphenols (maker's description).",
         "features": [
           "Liposomal retinol — vitamin A sealed in phospholipid capsules designed for absorption",
@@ -2644,14 +2644,14 @@
           "Supervised by a registered dietitian; made in Japan",
           "Supplement food — not a nutrient function food, and not a medicine"
         ],
-        "best": "For people who want glow and clarity from inside; who want to start full-scale care they can actually feel; who want to rethink their adult beauty routine.",
+        "best": "For people who want to add a supplement to their beauty routine, or rethink their adult beauty routine.",
         "limits": "Keep to 1 capsule a day. This is a food, not a medicine — taking more does not cure disease. Not for infants or children. Pregnant, or hoping to conceive? Please ask the pharmacist or a registered seller first — this product contains vitamin A (retinol).",
-        "say": "“This is Sugi's own ‘drinkable retinol’ — a beauty supplement you take by mouth, one capsule a day, for glow and clarity from inside. It is a food supplement, not a medicine and not a skin cream.”",
+        "say": "“This is Sugi's own ‘drinkable retinol’ — a beauty supplement you take by mouth, one capsule a day. It is a food supplement, not a medicine and not a skin cream.”",
         "dose": "Take 1 capsule a day with water. (One pouch is about 30 days.)"
       },
       "zh-Hans": {
         "name": "S SELECT 脂质体视黄醇＋（30粒）",
-        "what": "可以“喝”的视黄醇，内在美容新习惯：将视黄醇（维生素A）封入以吸收为设计理念的脂质体中，从内侧呵护在意水润与紧致的肌肤，带来由内而外的光泽与透亮感。这是口服补充剂，不是涂抹在皮肤上的面霜。",
+        "what": "可以“喝”的视黄醇，美容新习惯：将视黄醇（维生素A）封入脂质体（磷脂胶囊）中。这是口服补充剂，不是涂抹在皮肤上的面霜。",
         "why": "杉药局自有品牌S SELECT，由注册营养师监修、日本制造。视黄醇采用脂质体形式——封入磷脂胶囊中；配方还加入了胎盘素提取物、植物源神经酰胺和两种水果多酚（厂家说明）。",
         "features": [
           "脂质体视黄醇——将维生素A封入以吸收为设计理念的磷脂胶囊",
@@ -2660,14 +2660,14 @@
           "注册营养师监修／日本制造",
           "营养辅助食品——不是营养功能食品，也不是药品"
         ],
-        "best": "适合想由内而外拥有光泽与透亮感的人、想开始认真且能感受到的护理的人、想重新审视成人美容习惯的人。",
+        "best": "适合想在美容习惯中加入补充剂、想重新审视成人美容习惯的人。",
         "limits": "请遵守每日1粒。本品是食品，不是药品，多吃并不能治愈疾病。婴幼儿请勿食用。怀孕中或希望怀孕？请先咨询药剂师或登录贩卖者——本品含有维生素A（视黄醇）。",
-        "say": "“这是杉药局自有品牌的‘可以喝的视黄醇’，是口服的美容补充剂，每天1粒，由内而外带来光泽与透亮。它是食品，不是药品，也不是面霜。”",
+        "say": "“这是杉药局自有品牌的‘可以喝的视黄醇’，是口服的美容补充剂，每天1粒。它是食品，不是药品，也不是面霜。”",
         "dose": "每日1粒，用水送服。（一袋约30天量。）"
       },
       "zh-Hant": {
         "name": "S SELECT 脂質體視黃醇＋（30粒）",
-        "what": "可以「喝」的視黃醇，內在美容新習慣：將視黃醇（維生素A）封入以吸收為設計理念的脂質體中，從內側呵護在意水潤與緊緻的肌膚，帶來由內而外的光澤與透亮感。這是口服補充劑，不是塗抹在皮膚上的面霜。",
+        "what": "可以「喝」的視黃醇，美容新習慣：將視黃醇（維生素A）封入脂質體（磷脂膠囊）中。這是口服補充劑，不是塗抹在皮膚上的面霜。",
         "why": "杉藥局自有品牌S SELECT，由登錄營養師監修、日本製造。視黃醇採用脂質體形式——封入磷脂膠囊中；配方還加入了胎盤素萃取物、植物來源神經醯胺和兩種水果多酚（廠家說明）。",
         "features": [
           "脂質體視黃醇——將維生素A封入以吸收為設計理念的磷脂膠囊",
@@ -2676,14 +2676,14 @@
           "登錄營養師監修／日本製造",
           "營養輔助食品——不是營養功能食品，也不是藥品"
         ],
-        "best": "適合想由內而外擁有光澤與透亮感的人、想開始認真且能感受到的護理的人、想重新審視成人美容習慣的人。",
+        "best": "適合想在美容習慣中加入補充劑、想重新審視成人美容習慣的人。",
         "limits": "請遵守每日1粒。本品是食品，不是藥品，多吃並不能治癒疾病。嬰幼兒請勿食用。懷孕中或希望懷孕？請先諮詢藥劑師或登錄販賣者——本品含有維生素A（視黃醇）。",
-        "say": "“這是杉藥局自有品牌的‘可以喝的視黃醇’，是口服的美容補充劑，每天1粒，由內而外帶來光澤與透亮。它是食品，不是藥品，也不是面霜。”",
+        "say": "“這是杉藥局自有品牌的‘可以喝的視黃醇’，是口服的美容補充劑，每天1粒。它是食品，不是藥品，也不是面霜。”",
         "dose": "每日1粒，用水送服。（一袋約30天量。）"
       },
       "ja": {
         "name": "エスセレクト リポソーム型レチノール＋（30粒）",
-        "what": "「飲むレチノール」のインナービューティー習慣。レチノール（ビタミンA）を、吸収を意識して設計されたリポソーム（リン脂質のカプセル）に包み、うるおいとハリを意識する肌を内側から支え、内側からの輝きと透明感を目指します。肌に塗るクリームではなく、飲むサプリメントです。",
+        "what": "「飲むレチノール」のインナービューティー習慣。レチノール（ビタミンA）を、リン脂質のカプセル（リポソーム）に包んだサプリメントです。肌に塗るクリームではなく、飲むサプリメントです。",
         "why": "スギ薬局のプライベートブランド「エスセレクト」の商品で、管理栄養士監修・日本製です。レチノールはリン脂質のカプセルに包んだリポソーム型で、エクソソーム含有プラセンタ、植物由来セラミド、2種の果実ポリフェノールを配合しています（メーカー説明）。",
         "features": [
           "リポソーム型レチノール — 吸収を意識して設計されたリン脂質カプセルにビタミンAを封入",
@@ -2692,40 +2692,40 @@
           "管理栄養士監修／日本製",
           "栄養補助食品 — 栄養機能食品ではなく、医薬品でもありません"
         ],
-        "best": "内側から輝く透明感を手に入れたい方、実感できる本格的なケアを始めたい方、大人のための美容習慣を見直したい方に。",
+        "best": "美容習慣にサプリメントを取り入れたい方、大人のための美容習慣を見直したい方に。",
         "limits": "1日1粒を守ってください。本品は食品であり医薬品ではなく、多く摂っても疾病が治癒するものではありません。乳幼児・小児は摂取を避けてください。妊娠中、または妊娠を希望される方は、ビタミンA（レチノール）を含むため、購入前に薬剤師・登録販売者にご相談ください。",
-        "say": "「こちらはスギ薬局オリジナルの『飲むレチノール』です。塗るクリームではなく、1日1粒飲む美容サプリメントで、内側からの輝きと透明感を意識した商品です。医薬品ではなく食品です。」",
+        "say": "「こちらはスギ薬局オリジナルの『飲むレチノール』です。塗るクリームではなく、1日1粒飲む美容サプリメントです。医薬品ではなく食品です。」",
         "dose": "1日1粒を、水でお摂りください。（1袋で約30日分です。）"
       }
     },
     "supports": {
       "en": [
-        "Liposomal retinol — vitamin A sealed inside phospholipid capsules designed for absorption; the core ingredient for days when you want to care about moisture and firmness",
-        "Exosome-containing placenta extract — a beauty material long used by beauty-conscious people, included for daily beauty and condition",
-        "Plant-derived ceramide — ceramide is one of the important ingredients for keeping skin moist and healthy; supports moisture from the diet",
-        "Pomegranate extract — one of the formula's two fruit polyphenols, for inner beauty care",
-        "Apple extract — the second fruit polyphenol, for inner beauty care"
+        "Liposomal retinol",
+        "Exosome-containing placenta extract",
+        "Plant-derived ceramide",
+        "Pomegranate extract",
+        "Apple extract"
       ],
       "zh-Hans": [
-        "脂质体视黄醇——将维生素A封入以吸收为设计理念的磷脂胶囊中；是在意肌肤水润与紧致时的核心成分",
-        "含外泌体的胎盘素提取物——长期被注重美容的人群使用的美容素材，为日常美容与状态而配合",
-        "植物源神经酰胺——神经酰胺是保持肌肤水润健康的重要成分之一；从饮食中支持肌肤水分",
-        "石榴提取物——本配方两种水果多酚之一，用于内在美容护理",
-        "苹果提取物——第二种水果多酚，用于内在美容护理"
+        "脂质体视黄醇",
+        "含外泌体的胎盘素提取物",
+        "植物源神经酰胺",
+        "石榴提取物",
+        "苹果提取物"
       ],
       "zh-Hant": [
-        "脂質體視黃醇——將維生素A封入以吸收為設計理念的磷脂膠囊中；是在意肌膚水潤與緊緻時的核心成分",
-        "含外泌體的胎盤素萃取物——長期被注重美容的人群使用的美容素材，為日常美容與狀態而配合",
-        "植物來源神經醯胺——神經醯胺是保持肌膚水潤健康的重要成分之一；從飲食中支持肌膚水分",
-        "石榴萃取物——本配方兩種水果多酚之一，用於內在美容護理",
-        "蘋果萃取物——第二種水果多酚，用於內在美容護理"
+        "脂質體視黃醇",
+        "含外泌體的胎盤素萃取物",
+        "植物來源神經醯胺",
+        "石榴萃取物",
+        "蘋果萃取物"
       ],
       "ja": [
-        "リポソーム型レチノール — ビタミンAを、吸収を意識して設計されたリン脂質のカプセルに包んだもの。うるおいとハリを意識したい日の中心成分です",
-        "エクソソーム含有プラセンタ — 美容を意識する方々に長く使われてきた美容素材で、毎日の美容とコンディションのために配合されています",
-        "植物由来セラミド — セラミドは肌のうるおいと健康を保つ大切な成分のひとつ。食事からうるおいを支えます",
-        "ザクロエキス — 処方の2種の果実ポリフェノールのひとつで、インナービューティーケアに",
-        "リンゴ抽出物 — もうひとつの果実ポリフェノールで、インナービューティーケアに"
+        "リポソーム型レチノール",
+        "エクソソーム含有プラセンタ",
+        "植物由来セラミド",
+        "ザクロエキス",
+        "リンゴ抽出物"
       ]
     }
   },
@@ -2808,57 +2808,57 @@
         "Vitamin B1 — helps produce energy from carbohydrates and keep skin and mucous membranes healthy",
         "Vitamin B2 — helps keep skin and mucous membranes healthy",
         "Vitamin B6 — helps produce energy from protein and keep skin and mucous membranes healthy",
-        "Vitamin B12 — helps form red blood cells",
-        "Folic acid — helps form red blood cells and contributes to the normal development of the fetus",
-        "Vitamin A — helps maintain night vision and keep skin and mucous membranes healthy",
-        "Vitamin C — helps keep skin and mucous membranes healthy and has an antioxidant effect",
-        "Vitamin D — promotes calcium absorption in the intestine and helps form bones",
-        "Vitamin E — by its antioxidant effect, protects the body's lipids from oxidation and helps keep cells healthy",
-        "Niacin — helps keep skin and mucous membranes healthy",
-        "Pantothenic acid — helps keep skin and mucous membranes healthy",
-        "BioPerine® (black pepper extract) — included to support how efficiently the nutrients are used"
+        "Vitamin B12",
+        "Folic acid",
+        "Vitamin A",
+        "Vitamin C",
+        "Vitamin D",
+        "Vitamin E",
+        "Niacin",
+        "Pantothenic acid",
+        "BioPerine® (black pepper extract)"
       ],
       "zh-Hans": [
         "维生素B1——有助于从碳水化合物产生能量，并维持皮肤和黏膜健康",
         "维生素B2——有助于维持皮肤和黏膜健康",
         "维生素B6——有助于从蛋白质产生能量，并维持皮肤和黏膜健康",
-        "维生素B12——有助于红血球的形成",
-        "叶酸——有助于红血球的形成，并有助于胎儿的正常发育",
-        "维生素A——有助于维持夜间视力，并维持皮肤和黏膜健康",
-        "维生素C——有助于维持皮肤和黏膜健康，并具有抗氧化作用",
-        "维生素D——促进肠道对钙的吸收，有助于骨骼形成",
-        "维生素E——凭借其抗氧化作用，保护体内脂质免受氧化，有助于维持细胞健康",
-        "烟酸——有助于维持皮肤和黏膜健康",
-        "泛酸——有助于维持皮肤和黏膜健康",
-        "BioPerine®（黑胡椒提取物）——帮助提高营养素的利用效率"
+        "维生素B12",
+        "叶酸",
+        "维生素A",
+        "维生素C",
+        "维生素D",
+        "维生素E",
+        "烟酸",
+        "泛酸",
+        "BioPerine®（黑胡椒提取物）"
       ],
       "zh-Hant": [
         "維生素B1——有助於從碳水化合物產生能量，並維持皮膚和黏膜健康",
         "維生素B2——有助於維持皮膚和黏膜健康",
         "維生素B6——有助於從蛋白質產生能量，並維持皮膚和黏膜健康",
-        "維生素B12——有助於紅血球的形成",
-        "葉酸——有助於紅血球的形成，並有助於胎兒的正常發育",
-        "維生素A——有助於維持夜間視力，並維持皮膚和黏膜健康",
-        "維生素C——有助於維持皮膚和黏膜健康，並具有抗氧化作用",
-        "維生素D——促進腸道對鈣的吸收，有助於骨骼形成",
-        "維生素E——憑藉其抗氧化作用，保護體內脂質免受氧化，有助於維持細胞健康",
-        "菸鹼酸——有助於維持皮膚和黏膜健康",
-        "泛酸——有助於維持皮膚和黏膜健康",
-        "BioPerine®（黑胡椒萃取物）——幫助提高營養素的利用效率"
+        "維生素B12",
+        "葉酸",
+        "維生素A",
+        "維生素C",
+        "維生素D",
+        "維生素E",
+        "菸鹼酸",
+        "泛酸",
+        "BioPerine®（黑胡椒萃取物）"
       ],
       "ja": [
         "ビタミンB1 — ビタミンB1は、炭水化物からのエネルギー産生と皮膚や粘膜の健康維持を助ける栄養素です",
         "ビタミンB2 — ビタミンB2は、皮膚や粘膜の健康維持を助ける栄養素です",
         "ビタミンB6 — ビタミンB6は、たんぱく質からのエネルギーの産生と皮膚や粘膜の健康維持を助ける栄養素です",
-        "ビタミンB12 — 赤血球の形成を助けます",
-        "葉酸 — 赤血球の形成を助け、胎児の正常な発育に寄与します",
-        "ビタミンA — 夜間の視力の維持を助け、皮膚や粘膜の健康維持を助けます",
-        "ビタミンC — 皮膚や粘膜の健康維持を助け、抗酸化作用を持ちます",
-        "ビタミンD — 腸管でのカルシウムの吸収を促進し、骨の形成を助けます",
-        "ビタミンE — 抗酸化作用により、体内の脂質を酸化から守り、細胞の健康維持を助けます",
-        "ナイアシン — 皮膚や粘膜の健康維持を助けます",
-        "パントテン酸 — 皮膚や粘膜の健康維持を助けます",
-        "BioPerine®（黒コショウ抽出物）— 栄養素が効率よく使われるのを支えるために配合されています"
+        "ビタミンB12",
+        "葉酸",
+        "ビタミンA",
+        "ビタミンC",
+        "ビタミンD",
+        "ビタミンE",
+        "ナイアシン",
+        "パントテン酸",
+        "BioPerine®（黒コショウ抽出物）"
       ]
     }
   },
@@ -3250,19 +3250,19 @@
     "supports": {
       "en": [
         "Lutein — increases the macular pigment density of the eye, protecting the eyes from light stress such as blue light and improving contrast sensitivity (the filed function claim)",
-        "Zeaxanthin — works together with lutein in the macula of the eye, protecting the eyes from light stress such as blue light and supporting clear, high-contrast vision"
+        "Zeaxanthin"
       ],
       "zh-Hans": [
         "叶黄素——增加眼睛黄斑色素密度，保护眼睛免受蓝光等光线压力，并改善对比敏感度（已申报的功能标示）",
-        "玉米黄质——与叶黄素一起在眼睛的黄斑部位发挥作用，保护眼睛免受蓝光等光线压力，帮助视物清晰、对比分明"
+        "玉米黄质"
       ],
       "zh-Hant": [
         "葉黃素——增加眼睛黃斑色素密度，保護眼睛免受藍光等光線壓力，並改善對比敏感度（已申報的功能標示）",
-        "玉米黃質——與葉黃素一起在眼睛的黃斑部位發揮作用，保護眼睛免受藍光等光線壓力，幫助視物清晰、對比分明"
+        "玉米黃質"
       ],
       "ja": [
         "ルテイン — 眼の黄斑色素密度を増加させ、ブルーライト光などの光ストレスから眼を保護し、コントラスト感度を改善します（届出された機能性表示）",
-        "ゼアキサンチン — ルテインとともに眼の黄斑で働き、ブルーライトなどの光ストレスから眼を保護し、くっきり見る力を支えます"
+        "ゼアキサンチン"
       ]
     }
   },
@@ -3277,8 +3277,8 @@
     "text": {
       "en": {
         "name": "NIHONDO nu Lutein 100 & Kogiku (90 capsules)",
-        "what": "For eyes that work hard on screens all day: lutein is a pigment found in the eye, and this gives you 100mg a day. It is blended the Kampo way, with goji berry and chrysanthemum — plants long used in Asia for the eyes.",
-        "why": "A Kampo-style lutein from Yakunippondo — lutein plus traditional eye herbs in one simple routine.",
+        "what": "For screen-heavy days: lutein is a pigment found in the eye, and this gives you 100mg a day. It is blended the Kampo way, with goji berry and chrysanthemum — traditional Kampo ingredients.",
+        "why": "A Kampo-style lutein from Yakunippondo — lutein plus traditional Kampo herbs in one simple routine.",
         "features": [
           "3 capsules a day (about 30 days per box)",
           "Lutein 100mg a day",
@@ -3291,8 +3291,8 @@
       },
       "zh-Hans": {
         "name": "药日本堂 nu 叶黄素100＆杞菊（90粒）",
-        "what": "为每天长时间看屏幕的眼睛：叶黄素是存在于眼睛中的色素成分，本品每日提供100mg。并按汉方思路配合枸杞和菊花——这两种植物在亚洲自古就用于眼睛保养。",
-        "why": "药日本堂的汉方风格叶黄素——叶黄素加传统护眼草本，一次补齐。",
+        "what": "为每天长时间看屏幕的人：叶黄素是存在于眼睛中的色素成分，本品每日提供100mg。并按汉方思路配合枸杞和菊花这两种传统汉方素材。",
+        "why": "药日本堂的汉方风格叶黄素——叶黄素加传统汉方草本，一次补齐。",
         "features": [
           "每日3粒（一盒约30天量）",
           "每日叶黄素100mg",
@@ -3305,8 +3305,8 @@
       },
       "zh-Hant": {
         "name": "藥日本堂 nu 葉黃素100＆杞菊（90粒）",
-        "what": "為每天長時間看螢幕的眼睛：葉黃素是存在於眼睛中的色素成分，本品每日提供100mg。並按漢方思路配合枸杞和菊花——這兩種植物在亞洲自古就用於眼睛保養。",
-        "why": "藥日本堂的漢方風格葉黃素——葉黃素加傳統護眼草本，一次補齊。",
+        "what": "為每天長時間看螢幕的人：葉黃素是存在於眼睛中的色素成分，本品每日提供100mg。並按漢方思路配合枸杞和菊花這兩種傳統漢方素材。",
+        "why": "藥日本堂的漢方風格葉黃素——葉黃素加傳統漢方草本，一次補齊。",
         "features": [
           "每日3粒（一盒約30天量）",
           "每日葉黃素100mg",
@@ -3319,8 +3319,8 @@
       },
       "ja": {
         "name": "ルテイン100＆杞菊（NIHONDO nu・90粒）",
-        "what": "スマホやPCで目をよく使う毎日に。ルテインは目の中にもある色素成分で、1日100mgを摂れます。枸杞の実と菊花という、目によいとされてきた和漢素材を合わせた処方です。",
-        "why": "漢方専門店・薬日本堂のルテインです。ルテインに目の和漢素材を合わせています。",
+        "what": "スマホやPCで目をよく使う毎日に。ルテインは目の中にもある色素成分で、1日100mgを摂れます。枸杞の実と菊花という、昔から使われてきた和漢素材を合わせた処方です。",
+        "why": "漢方専門店・薬日本堂のルテインです。ルテインに和漢素材を合わせています。",
         "features": [
           "1日3粒目安（約30日分）",
           "ルテイン1日100mg",
@@ -3334,36 +3334,36 @@
     },
     "supports": {
       "en": [
-        "Zeaxanthin — a yellow pigment that works alongside lutein inside the eye, supporting eye comfort and clear vision",
-        "Bilberry — helps eyes that feel tired and strained from screens",
-        "Goji berry — nourishes the eyes and helps ease eye fatigue; used for eye care in Kampo for a very long time",
-        "Chrysanthemum flower — helps soothe strained, tired eyes",
-        "Abalone shell — used in Kampo to support clear vision and calm eye strain",
-        "Sharuenji (astragalus seed) — supports the eyes from within, for tired, blurry-feeling eyes"
+        "Zeaxanthin",
+        "Bilberry",
+        "Goji berry",
+        "Chrysanthemum flower",
+        "Abalone shell",
+        "Sharuenji (astragalus seed)"
       ],
       "zh-Hans": [
-        "玉米黄质——与叶黄素一起存在于眼睛中的黄色色素，帮助眼睛舒适、视物清晰",
-        "欧洲越橘——帮助缓解长时间看屏幕后眼睛的疲劳和酸胀感",
-        "枸杞——滋养眼睛，帮助缓解眼疲劳，汉方中自古用于眼睛养护",
-        "菊花——帮助舒缓眼睛的疲劳和酸胀感",
-        "石决明（鲍鱼壳）——汉方中用于帮助视物清晰、舒缓眼睛疲劳",
-        "沙苑子——从身体内部呵护眼睛，帮助疲劳、模糊的眼睛"
+        "玉米黄质",
+        "欧洲越橘",
+        "枸杞",
+        "菊花",
+        "石决明（鲍鱼壳）",
+        "沙苑子"
       ],
       "zh-Hant": [
-        "玉米黃質——與葉黃素一起存在於眼睛中的黃色色素，幫助眼睛舒適、視物清晰",
-        "歐洲越橘——幫助緩解長時間看螢幕後眼睛的疲勞和酸脹感",
-        "枸杞——滋養眼睛，幫助緩解眼疲勞，漢方中自古用於眼睛養護",
-        "菊花——幫助舒緩眼睛的疲勞和酸脹感",
-        "石決明（鮑魚殼）——漢方中用於幫助視物清晰、舒緩眼睛疲勞",
-        "沙苑子——從身體內部呵護眼睛，幫助疲勞、模糊的眼睛"
+        "玉米黃質",
+        "歐洲越橘",
+        "枸杞",
+        "菊花",
+        "石決明（鮑魚殼）",
+        "沙苑子"
       ],
       "ja": [
-        "ゼアキサンチン — ルテインと一緒に目の中に存在する黄色い色素で、目の快適さと見え方を支えます",
-        "ビルベリー — 画面を見る時間が長い方の、疲れた目を支えます",
-        "枸杞の実 — 目を滋養して疲れをやわらげ、漢方で古くから目のために使われてきた果実です",
-        "菊花 — 目の疲れや、しょぼしょぼした感じをやわらげる、伝統的な和漢素材です",
-        "石決明（アワビの殻）— 見え方をすっきり保ち、目の疲れを支えるために使われてきた和漢素材です",
-        "沙苑子（ツルレンゲ）— 内側から目を支え、疲れてかすむ目に使われてきた伝統的な種子です"
+        "ゼアキサンチン",
+        "ビルベリー",
+        "枸杞の実",
+        "菊花",
+        "石決明（アワビの殻）",
+        "沙苑子（ツルレンゲ）"
       ]
     }
   },
@@ -3378,93 +3378,93 @@
     "text": {
       "en": {
         "name": "NIHONDO nu Nattokinase 10000FU (90 capsules)",
-        "what": "For smooth circulation as part of your daily routine: nattokinase is the enzyme from natto, Japan's traditional fermented soybeans. You get 10,000FU a day in acid-resistant capsules — by the maker's count, about 6 packs of natto — without having to eat natto at all.",
+        "what": "For your daily routine: nattokinase is an enzyme from natto, Japan's traditional fermented soybeans. You get 10,000FU a day in acid-resistant capsules — by the maker's count, about 6 packs of natto — without having to eat natto at all.",
         "why": "Made with Japanese natto bacteria culture by Yakunippondo, a Kampo specialist shop — an easy capsule habit instead of daily natto.",
         "features": [
           "3 capsules a day (about 30 days per box)",
           "Nattokinase 10,000FU a day",
           "Acid-resistant capsules"
         ],
-        "best": "For people concerned about blood flow as they age, who eat rich food, sit in one position all day, or don't like eating natto.",
+        "best": "For people who don't like natto, or find it hard to eat natto every day.",
         "limits": "Important: if you take blood-thinning medicine, or any regular medication, consult a doctor or pharmacist before use. Contains soy. Also consult first if you are under treatment or pregnant/breastfeeding.",
-        "say": "“This is a nattokinase supplement from a Japanese Kampo shop — the natto enzyme in capsules, about six packs of natto per day by the maker's count. If you take blood-thinning medicine, please ask a doctor first.”",
+        "say": "“This is a nattokinase supplement from a Japanese Kampo shop — the natto enzyme in capsules, about six packs of natto per day by the maker's count. If you take anticoagulant (blood-thinning) medicine, please ask a doctor or pharmacist first.”",
         "dose": "3 capsules a day with water — one box is about 30 days."
       },
       "zh-Hans": {
         "name": "药日本堂 nu 纳豆激酶10000FU（90粒）",
-        "what": "为日常的顺畅循环习惯：纳豆激酶来自日本传统发酵食品纳豆。采用耐酸胶囊，每日10,000FU（厂家换算约相当于6盒纳豆），不用吃纳豆也能补充。",
+        "what": "日常健康习惯之选：纳豆激酶是来自日本传统发酵食品纳豆的酶。采用耐酸胶囊，每日10,000FU（厂家换算约相当于6盒纳豆），不用吃纳豆也能补充。",
         "why": "使用国产纳豆菌培养物，汉方专卖店药日本堂出品，用胶囊轻松代替每天吃纳豆。",
         "features": [
           "每日3粒（一盒约30天量）",
           "每日纳豆激酶10,000FU",
           "耐酸胶囊"
         ],
-        "best": "适合随着年龄增长开始在意血液循环、饮食偏油腻、整天久坐，或不喜欢吃纳豆的人。",
+        "best": "适合不喜欢吃纳豆，或很难每天吃纳豆的人。",
         "limits": "重要：正在服用抗凝血药或任何长期药物的人，请先咨询医生或药剂师。含有大豆。正在接受治疗或怀孕、哺乳期的人也请先咨询。",
-        "say": "“这是日本汉方专卖店的纳豆激酶保健品，把纳豆的酶做成了胶囊，厂家说每天约相当于6盒纳豆。如果您在吃抗凝血药，请先咨询医生。”",
+        "say": "“这是日本汉方专卖店的纳豆激酶保健品，把纳豆的酶做成了胶囊，厂家说每天约相当于6盒纳豆。如果您在吃抗凝血药，请先咨询医生或药剂师。”",
         "dose": "每日3粒，用水送服 — 一盒约30天量。"
       },
       "zh-Hant": {
         "name": "藥日本堂 nu 納豆激酶10000FU（90粒）",
-        "what": "為日常的順暢循環習慣：納豆激酶來自日本傳統發酵食品納豆。採用耐酸膠囊，每日10,000FU（廠家換算約相當於6盒納豆），不用吃納豆也能補充。",
+        "what": "日常健康習慣之選：納豆激酶是來自日本傳統發酵食品納豆的酶。採用耐酸膠囊，每日10,000FU（廠家換算約相當於6盒納豆），不用吃納豆也能補充。",
         "why": "使用國產納豆菌培養物，漢方專賣店藥日本堂出品，用膠囊輕鬆代替每天吃納豆。",
         "features": [
           "每日3粒（一盒約30天量）",
           "每日納豆激酶10,000FU",
           "耐酸膠囊"
         ],
-        "best": "適合隨著年齡增長開始在意血液循環、飲食偏油膩、整天久坐，或不喜歡吃納豆的人。",
+        "best": "適合不喜歡吃納豆，或很難每天吃納豆的人。",
         "limits": "重要：正在服用抗凝血藥或任何長期藥物的人，請先諮詢醫生或藥劑師。含有大豆。正在接受治療或懷孕、哺乳期的人也請先諮詢。",
-        "say": "“這是日本漢方專賣店的納豆激酶保健品，把納豆的酶做成了膠囊，廠家說每天約相當於6盒納豆。如果您在吃抗凝血藥，請先諮詢醫生。”",
+        "say": "“這是日本漢方專賣店的納豆激酶保健品，把納豆的酶做成了膠囊，廠家說每天約相當於6盒納豆。如果您在吃抗凝血藥，請先諮詢醫生或藥劑師。”",
         "dose": "每日3粒，用水送服 — 一盒約30天量。"
       },
       "ja": {
         "name": "納豆キナーゼ10000FU（NIHONDO nu・90粒）",
-        "what": "毎日のサラサラ習慣に。納豆キナーゼは、日本の伝統食・納豆の酵素です。耐酸性カプセルで1日10,000FU（メーカー換算で納豆約6パック分）を、納豆を食べずに摂れます。",
+        "what": "毎日の健康習慣に。納豆キナーゼは、日本の伝統食・納豆由来の酵素です。耐酸性カプセルで1日10,000FU（メーカー換算で納豆約6パック分）を、納豆を食べずに摂れます。",
         "why": "国産の納豆菌培養エキスを使った、漢方専門店・薬日本堂のカプセルです。毎日の納豆代わりに手軽に続けられます。",
         "features": [
           "1日3粒目安（約30日分）",
           "納豆キナーゼ1日10,000FU",
           "耐酸性カプセル"
         ],
-        "best": "年齢とともに血のめぐりが気になる方、脂っこい食事が多い方、一日同じ姿勢で過ごす方、納豆が苦手な方に。",
+        "best": "納豆が苦手な方、毎日納豆を食べるのが難しい方に。",
         "limits": "大切な注意：血液をサラサラにする薬など、薬を服用中の方は、使う前に医師・薬剤師に相談してください。大豆を含みます。治療中・妊娠中・授乳中の方も事前に相談してください。",
-        "say": "「こちらは漢方専門店の納豆キナーゼサプリです。納豆の酵素をカプセルにし、メーカー換算で1日あたり納豆約6パック分です。血液をサラサラにする薬を飲んでいる方は、先に医師にご相談ください。」",
+        "say": "「こちらは漢方専門店の納豆キナーゼサプリです。納豆の酵素をカプセルにし、メーカー換算で1日あたり納豆約6パック分です。抗凝固薬など、血を固まりにくくする薬を飲んでいる方は、先に医師・薬剤師にご相談ください。」",
         "dose": "1日3粒を水または白湯で（1箱で約30日分）。"
       }
     },
     "supports": {
       "en": [
-        "Cordyceps — supports stamina and vitality, helping you keep going through the day",
-        "Hawthorn — supports smooth blood flow, and helps digestion after rich, heavy meals",
-        "Inulin — feeds the good bacteria in your gut and supports regular bowel movements",
-        "Cinnamon — supports smooth blood flow and helps warm the body, including cold hands and feet",
-        "Hatomugi (Job's tears) — supports smooth, clear skin and a healthy water balance",
-        "Hyuga toki — a Japanese herb that supports smooth blood flow"
+        "Cordyceps",
+        "Hawthorn",
+        "Inulin",
+        "Cinnamon",
+        "Hatomugi (Job's tears)",
+        "Hyuga toki"
       ],
       "zh-Hans": [
-        "冬虫夏草（菌丝体）——帮助耐力和活力，让您一整天都有干劲",
-        "山楂——帮助血液顺畅流动，也帮助油腻大餐后的消化",
-        "菊粉——喂养肠道中的有益菌，帮助规律排便",
-        "肉桂——帮助血液顺畅流动，也帮助温暖身体和冰冷的手脚",
-        "薏苡仁（薏米）——帮助肌肤光滑清爽，维持身体的水分平衡",
-        "日向当归——日本草本，帮助血液顺畅流动"
+        "冬虫夏草（菌丝体）",
+        "山楂",
+        "菊粉",
+        "肉桂",
+        "薏苡仁（薏米）",
+        "日向当归"
       ],
       "zh-Hant": [
-        "冬蟲夏草（菌絲體）——幫助耐力和活力，讓您一整天都有幹勁",
-        "山楂——幫助血液順暢流動，也幫助油膩大餐後的消化",
-        "菊粉——餵養腸道中的有益菌，幫助規律排便",
-        "肉桂——幫助血液順暢流動，也幫助溫暖身體和冰冷的手腳",
-        "薏苡仁（薏米）——幫助肌膚光滑清爽，維持身體的水分平衡",
-        "日向當歸——日本草本，幫助血液順暢流動"
+        "冬蟲夏草（菌絲體）",
+        "山楂",
+        "菊粉",
+        "肉桂",
+        "薏苡仁（薏米）",
+        "日向當歸"
       ],
       "ja": [
-        "冬虫夏草（菌糸体）— スタミナと活力を支え、一日元気に過ごすサポートをします",
-        "サンザシ — 血のめぐりを支え、脂っこい食事のあとの消化も助けます",
-        "イヌリン — 腸内の善玉菌のエサになり、毎日のお通じのリズムを支えます",
-        "ケイヒ — 血のめぐりを支え、手足の冷えが気になる体を温めます",
-        "ハトムギ — なめらかで健やかな肌と、水分のバランスを支えます",
-        "ヒュウガトウキ — 血のめぐりを支える日本のハーブです"
+        "冬虫夏草（菌糸体）",
+        "サンザシ",
+        "イヌリン",
+        "ケイヒ",
+        "ハトムギ",
+        "ヒュウガトウキ"
       ]
     }
   },
@@ -3479,56 +3479,56 @@
     "text": {
       "en": {
         "name": "NIHONDO nu Crocetin & Nemunoki (60 capsules)",
-        "what": "For a proper rest at night: GABA and crocetin help you switch from “on” to “off” at the end of the day, blended with silk tree (nemunoki) — the Kampo herb long used for calm evenings. It is a gentle food supplement, not a sleeping medicine.",
+        "what": "For your evening relaxation time: GABA and crocetin with silk tree (nemunoki), a traditional Kampo ingredient. It is a food supplement, not a medicine.",
         "why": "A night-time blend from Yakunippondo's Kampo-style “nu” series — made for your evening wind-down routine.",
         "features": [
           "2 capsules a day (about 30 days per box)",
           "With GABA and crocetin",
           "For your evening wind-down"
         ],
-        "best": "For people who don't sleep deeply, or whose head stays busy at night and find it hard to switch off.",
+        "best": "For people who value a slow, relaxed evening routine.",
         "limits": "If you are under treatment for illness or pregnant, consult a doctor or pharmacist before use. Please check the ingredients if you have allergies.",
-        "say": "“This is a night-time supplement from a Japanese Kampo shop, with GABA and crocetin, made for rest time. Two capsules a day. It is a food supplement, not a sleeping medicine.”",
+        "say": "“This is a night-time supplement from a Japanese Kampo shop, with GABA and crocetin, for your evening routine. Two capsules a day. It is a food supplement, not a medicine.”",
         "dose": "2 capsules a day — one box is about 30 days."
       },
       "zh-Hans": {
         "name": "药日本堂 nu 藏红花素＆合欢（60粒）",
-        "what": "为夜晚好好休息：GABA和藏红花素帮助你在一天结束时从“开”切换到“关”，并配合自古用于安神的汉方素材合欢。是温和的保健食品，不是安眠药。",
+        "what": "夜晚放松时光之选：GABA和藏红花素，配合汉方素材合欢。是保健食品，不是药品。",
         "why": "药日本堂汉方风格“nu”系列的夜间配方，为睡前放松习惯而设。",
         "features": [
           "每日2粒（一盒约30天量）",
           "含GABA和藏红花素",
           "睡前放松习惯用"
         ],
-        "best": "适合睡眠不深、夜里脑子停不下来、难以放松入睡的人。",
+        "best": "适合重视夜晚放松时光的人。",
         "limits": "正在接受疾病治疗或怀孕的人，请先咨询医生或药剂师。对成分过敏的人请勿食用。",
-        "say": "“这是日本汉方专卖店的夜间保健品，含GABA和藏红花素，为休息时间设计。每天2粒。它是保健食品，不是安眠药。”",
+        "say": "“这是日本汉方专卖店的夜间保健品，含GABA和藏红花素，适合睡前的习惯。每天2粒。它是保健食品，不是药品。”",
         "dose": "每日2粒 — 一盒约30天量。"
       },
       "zh-Hant": {
         "name": "藥日本堂 nu 藏紅花素＆合歡（60粒）",
-        "what": "為夜晚好好休息：GABA和藏紅花素幫助你在一天結束時從「開」切換到「關」，並配合自古用於安神的漢方素材合歡。是溫和的保健食品，不是安眠藥。",
+        "what": "夜晚放鬆時光之選：GABA和藏紅花素，配合漢方素材合歡。是保健食品，不是藥品。",
         "why": "藥日本堂漢方風格「nu」系列的夜間配方，為睡前放鬆習慣而設。",
         "features": [
           "每日2粒（一盒約30天量）",
           "含GABA和藏紅花素",
           "睡前放鬆習慣用"
         ],
-        "best": "適合睡眠不深、夜裡腦子停不下來、難以放鬆入睡的人。",
+        "best": "適合重視夜晚放鬆時光的人。",
         "limits": "正在接受疾病治療或懷孕的人，請先諮詢醫生或藥劑師。對成分過敏的人請勿食用。",
-        "say": "“這是日本漢方專賣店的夜間保健品，含GABA和藏紅花素，為休息時間設計。每天2粒。它是保健食品，不是安眠藥。”",
+        "say": "“這是日本漢方專賣店的夜間保健品，含GABA和藏紅花素，適合睡前的習慣。每天2粒。它是保健食品，不是藥品。”",
         "dose": "每日2粒 — 一盒約30天量。"
       },
       "ja": {
         "name": "クロセチン＆ネムノキ（NIHONDO nu・60粒）",
-        "what": "夜、しっかり休むために。GABAとクロセチンで一日の「オン」から「オフ」へ切り替える習慣に、昔から夜の休息に使われてきた合歓木（ネムノキ）を合わせました。睡眠薬ではなく、食品のサプリメントです。",
+        "what": "夜のリラックスタイムに。GABAとクロセチンに、和漢素材の合歓木（ネムノキ）を合わせたサプリメントです。医薬品ではなく食品です。",
         "why": "漢方専門店・薬日本堂「nu」シリーズの夜向け処方です。お休み前の習慣に。",
         "features": [
           "1日2粒目安（約30日分）",
           "GABA・クロセチン配合",
           "お休み前の習慣に"
         ],
-        "best": "眠りが浅い方、夜になっても頭が休まらず、切り替えが苦手な方に。",
+        "best": "夜、ゆっくり過ごす時間を大切にしたい方に。",
         "limits": "疾病の治療中・妊娠中の方は、医師・薬剤師に相談してからお使いください。原材料にアレルギーのある方は避けてください。",
         "say": "「こちらは漢方専門店の夜向けサプリです。GABAとクロセチン配合で、お休み前の習慣に。1日2粒目安です。睡眠薬ではなく食品です。」",
         "dose": "1日2粒が目安です（1箱で約30日分）。"
@@ -3536,36 +3536,36 @@
     },
     "supports": {
       "en": [
-        "Nemunoki (silk tree) — helps calm a busy mind in the evening, for a proper night's rest",
-        "Daylily flower — helps you unwind and let go of the day's tension before sleep",
-        "Rafuma leaf — supports a calm, settled feeling in the evening",
-        "Oyster shell — helps settle a restless feeling at night, supporting rest",
-        "Citrus peel — helps ease tension and supports a relaxed, comfortable feeling",
-        "American ginseng — gently supports recovery from the day's tiredness while you rest"
+        "Nemunoki (silk tree)",
+        "Daylily flower",
+        "Rafuma leaf",
+        "Oyster shell",
+        "Citrus peel",
+        "American ginseng"
       ],
       "zh-Hans": [
-        "合欢木——帮助夜晚平静心情，好好休息",
-        "金针菜——帮助放松身心，放下一天的紧张，好入睡",
-        "罗布麻叶——帮助夜晚平静、安定的感觉",
-        "牡蛎壳——帮助安抚夜晚的不安感，支持安稳休息",
-        "橘皮——帮助缓解紧张，让身心放松舒适",
-        "西洋参——温和地帮助缓解一天的疲劳"
+        "合欢木",
+        "金针菜",
+        "罗布麻叶",
+        "牡蛎壳",
+        "橘皮",
+        "西洋参"
       ],
       "zh-Hant": [
-        "合歡木——幫助夜晚平靜心情，好好休息",
-        "金針菜——幫助放鬆身心，放下一天的緊張，好入睡",
-        "羅布麻葉——幫助夜晚平靜、安定的感覺",
-        "牡蠣殼——幫助安撫夜晚的不安感，支持安穩休息",
-        "橘皮——幫助緩解緊張，讓身心放鬆舒適",
-        "西洋參——溫和地幫助緩解一天的疲勞"
+        "合歡木",
+        "金針菜",
+        "羅布麻葉",
+        "牡蠣殼",
+        "橘皮",
+        "西洋參"
       ],
       "ja": [
-        "ネムノキ（合歓木）— 夜に気持ちを穏やかにし、しっかりした休息を支えます",
-        "金針菜 — 一日の緊張をほどいて、眠りにつく前のリラックスを支えます",
-        "羅布麻葉 — 夜の穏やかで落ち着いた気分を支えるハーブです",
-        "牡蠣殻末 — 夜のそわそわした感じを落ち着かせ、休息を支えます",
-        "橘皮 — 緊張をほどき、リラックスした心地よさを支えます",
-        "西洋人参 — 一日の疲れからの回復をやさしく支えます"
+        "ネムノキ（合歓木）",
+        "金針菜",
+        "羅布麻葉",
+        "牡蠣殻末",
+        "橘皮",
+        "西洋人参"
       ]
     }
   },
@@ -3580,56 +3580,56 @@
     "text": {
       "en": {
         "name": "NIHONDO nu Kakkisei （活輝生） (60 tablets)",
-        "what": "The maker calls it “the driving force of every day”: a vitality blend for women, built on red ginseng — the classic Kampo energy ingredient — with fermented lactose from Caspian Sea yogurt culture and warming herbs like ginger and cinnamon.",
-        "why": "From Yakunippondo's “nu” Kissei series for women — the orange pouch is the vitality one. Kampo-style support for busy, active days.",
+        "what": "The maker calls it “the driving force of every day”: a Kampo-style blend for women, built on red ginseng, with fermented lactose from Caspian Sea yogurt culture and herbs like ginger and cinnamon.",
+        "why": "From Yakunippondo's “nu” Kissei series for women — the orange pouch is the one the maker calls the vitality type. A Kampo-style habit for busy days.",
         "features": [
           "2 tablets a day (about 30 days per box)",
           "With red ginseng and fermented lactose",
           "The orange pouch — the vitality one of the three"
         ],
-        "best": "For women who feel tired easily and want more energy for their day.",
+        "best": "For busy women who want to add a Kampo-style supplement to their day.",
         "limits": "Contains milk and soy — please check if you have allergies. If you are under medical treatment or pregnant/breastfeeding, consult a doctor before use.",
-        "say": "“This is a Kampo-style vitality supplement for women, with red ginseng and fermented lactose. Two tablets a day. It is a food supplement, not a medicine.”",
+        "say": "“This is a Kampo-style supplement for women, with red ginseng and fermented lactose. Two tablets a day. It is a food supplement, not a medicine.”",
         "dose": "2 tablets a day — one box is about 30 days."
       },
       "zh-Hans": {
         "name": "药日本堂 nu 活辉生 KAKKISEI（60粒）",
-        "what": "厂家称它为“每一天的原动力”：以汉方经典活力原料高丽红参为核心，配合里海酸奶菌发酵乳糖，以及生姜、肉桂等温和草本的女性活力配方。",
-        "why": "药日本堂“nu”辉生系列的女性产品——橙色包装是活力款。以汉方风格支持忙碌而充实的每一天。",
+        "what": "厂家称它为“每一天的原动力”：以高丽红参为核心，配合里海酸奶菌发酵乳糖，以及生姜、肉桂等草本的女性汉方风格配方。",
+        "why": "药日本堂“nu”辉生系列的女性产品——橙色包装是厂家所说的活力款。忙碌日常的汉方风格习惯。",
         "features": [
           "每日2粒（一盒约30天量）",
           "含高丽红参和发酵乳糖",
           "橙色包装——三款中的活力款"
         ],
-        "best": "适合容易感到疲劳、想让每天更有活力的女性。",
+        "best": "适合想在忙碌日常中加入汉方风格保健品的女性。",
         "limits": "含有牛奶和大豆，过敏的人请先确认。正在接受治疗或怀孕、哺乳期的人，请先咨询医生。",
-        "say": "“这是汉方风格的女性活力保健品，含红参和发酵乳糖。每天2粒。它是保健食品，不是药品。”",
+        "say": "“这是汉方风格的女性保健品，含红参和发酵乳糖。每天2粒。它是保健食品，不是药品。”",
         "dose": "每日2粒 — 一盒约30天量。"
       },
       "zh-Hant": {
         "name": "藥日本堂 nu 活輝生 KAKKISEI（60粒）",
-        "what": "廠家稱它為「每一天的原動力」：以漢方經典活力原料高麗紅參為核心，配合裏海優格菌發酵乳糖，以及生薑、肉桂等溫和草本的女性活力配方。",
-        "why": "藥日本堂「nu」輝生系列的女性產品——橙色包裝是活力款。以漢方風格支持忙碌而充實的每一天。",
+        "what": "廠家稱它為「每一天的原動力」：以高麗紅參為核心，配合裏海優格菌發酵乳糖，以及生薑、肉桂等草本的女性漢方風格配方。",
+        "why": "藥日本堂「nu」輝生系列的女性產品——橙色包裝是廠家所說的活力款。忙碌日常的漢方風格習慣。",
         "features": [
           "每日2粒（一盒約30天量）",
           "含高麗紅參和發酵乳糖",
           "橙色包裝——三款中的活力款"
         ],
-        "best": "適合容易感到疲勞、想讓每天更有活力的女性。",
+        "best": "適合想在忙碌日常中加入漢方風格保健品的女性。",
         "limits": "含有牛奶和大豆，過敏的人請先確認。正在接受治療或懷孕、哺乳期的人，請先諮詢醫生。",
-        "say": "“這是漢方風格的女性活力保健品，含紅參和發酵乳糖。每天2粒。它是保健食品，不是藥品。”",
+        "say": "“這是漢方風格的女性保健品，含紅參和發酵乳糖。每天2粒。它是保健食品，不是藥品。”",
         "dose": "每日2粒 — 一盒約30天量。"
       },
       "ja": {
         "name": "活輝生 KAKKISEI（NIHONDO nu・60粒）",
-        "what": "メーカーが「毎日の原動力」と位置づける、女性のための活力サプリです。活力の和漢素材・高麗紅参を中心に、カスピ海ヨーグルト菌の発酵乳糖、生姜やシナモンなどの素材を合わせています。",
-        "why": "薬日本堂「nu」輝生シリーズの一つで、オレンジ色のパウチが活力タイプです。忙しい毎日の活力サポートに。",
+        "what": "メーカーが「毎日の原動力」と位置づける、女性のための和漢サプリです。高麗紅参を中心に、カスピ海ヨーグルト菌の発酵乳糖、生姜やシナモンなどの素材を合わせています。",
+        "why": "薬日本堂「nu」輝生シリーズの一つで、オレンジ色のパウチが活力タイプです。忙しい毎日の習慣に。",
         "features": [
           "1日2粒目安（約30日分）",
           "高麗紅参・発酵乳糖配合",
           "オレンジ色のパウチ（3種のうちの活力タイプ）"
         ],
-        "best": "疲れやすく、毎日の活力を取り戻したい女性に。",
+        "best": "忙しい毎日に、和漢素材のサプリを取り入れたい女性に。",
         "limits": "乳成分・大豆を含みます。アレルギーの方はご確認ください。治療中・妊娠中・授乳中の方は、医師に相談してからお使いください。",
         "say": "「こちらは高麗紅参と発酵乳糖を配合した、女性向けの和漢サプリです。1日2粒目安です。医薬品ではなく食品です。」",
         "dose": "1日2粒が目安です（1箱で約30日分）。"
@@ -3637,44 +3637,44 @@
     },
     "supports": {
       "en": [
-        "Korean red ginseng — helps fight fatigue and supports daily energy and drive",
-        "Fermented lactose (Caspian Sea yogurt culture) — lactic-acid bacteria that support a balanced gut and regular bowel habits",
-        "Longan — nourishes a tired body and helps calm the mind, for restful sleep",
-        "Jujube — supports a calm feeling and restful sleep",
-        "Ginger — warms the body and supports smooth blood flow",
-        "Cinnamon — supports smooth blood flow and helps warm cold hands and feet",
-        "Goji berry — supports healthy-looking skin and eyes that tire easily",
-        "Soy isoflavone — supports women's balance as their hormones change with age"
+        "Korean red ginseng",
+        "Fermented lactose (Caspian Sea yogurt culture)",
+        "Longan",
+        "Jujube",
+        "Ginger",
+        "Cinnamon",
+        "Goji berry",
+        "Soy isoflavone"
       ],
       "zh-Hans": [
-        "高丽红参——帮助对抗疲劳，支持日常精力和干劲",
-        "乳糖发酵物（里海酸奶菌）——乳酸菌帮助肠道平衡，支持规律排便",
-        "龙眼——滋养疲惫的身体，帮助心情平静、睡眠安稳",
-        "大枣——帮助心情平静，支持安稳的睡眠",
-        "生姜——温暖身体，帮助血液顺畅流动",
-        "肉桂——帮助血液顺畅流动，温暖容易冰冷的手脚",
-        "枸杞——帮助肌肤健康有光泽，呵护容易疲劳的眼睛",
-        "大豆异黄酮——随着年龄增长激素变化，帮助维持女性的平衡"
+        "高丽红参",
+        "乳糖发酵物（里海酸奶菌）",
+        "龙眼",
+        "大枣",
+        "生姜",
+        "肉桂",
+        "枸杞",
+        "大豆异黄酮"
       ],
       "zh-Hant": [
-        "高麗紅參——幫助對抗疲勞，支持日常精力和幹勁",
-        "乳糖發酵物（裏海優格菌）——乳酸菌幫助腸道平衡，支持規律排便",
-        "龍眼——滋養疲憊的身體，幫助心情平靜、睡眠安穩",
-        "大棗——幫助心情平靜，支持安穩的睡眠",
-        "生薑——溫暖身體，幫助血液順暢流動",
-        "肉桂——幫助血液順暢流動，溫暖容易冰冷的手腳",
-        "枸杞——幫助肌膚健康有光澤，呵護容易疲勞的眼睛",
-        "大豆異黃酮——隨著年齡增長激素變化，幫助維持女性的平衡"
+        "高麗紅參",
+        "乳糖發酵物（裏海優格菌）",
+        "龍眼",
+        "大棗",
+        "生薑",
+        "肉桂",
+        "枸杞",
+        "大豆異黃酮"
       ],
       "ja": [
-        "高麗紅参 — 疲れに働きかけ、毎日の活力と原動力を支えます",
-        "ラクトビオン酸発酵乳糖（カスピ海ヨーグルト菌）— 乳酸菌の発酵素材で、おなかのバランスと毎日のお通じを支えます",
-        "竜眼 — 疲れた体を滋養し、穏やかな気持ちと休息を支えます",
-        "大棗 — 穏やかな気持ちと、夜の休息を支えます",
-        "生姜 — 体を温め、血のめぐりを支えます",
-        "シナモン — 血のめぐりを支え、手足の冷えをやわらげます",
-        "枸杞 — 健やかな肌と、疲れやすい目を支えます",
-        "大豆イソフラボン — 年齢とともに変化する女性のホルモンバランスに寄り添い、毎日の調子を支えます"
+        "高麗紅参",
+        "ラクトビオン酸発酵乳糖（カスピ海ヨーグルト菌）",
+        "竜眼",
+        "大棗",
+        "生姜",
+        "シナモン",
+        "枸杞",
+        "大豆イソフラボン"
       ]
     }
   },
@@ -3689,7 +3689,7 @@
     "text": {
       "en": {
         "name": "NIHONDO nu Rakkisei （楽輝生） (60 tablets)",
-        "what": "For calm, unhurried days: a Kampo-style blend for busy women, built around turmeric and botanicals chosen to support a relaxed daily rhythm and smooth circulation.",
+        "what": "For calm, unhurried days: a Kampo-style blend for busy women, built around turmeric and other botanicals.",
         "why": "From Yakunippondo's “nu” Kissei series — the blue pouch is the calm one, for slowing down and feeling settled.",
         "features": [
           "2 tablets a day (about 30 days per box)",
@@ -3703,7 +3703,7 @@
       },
       "zh-Hans": {
         "name": "药日本堂 nu 乐辉生 RAKKISEI（60粒）",
-        "what": "为从容平稳的每一天：以姜黄为核心，配合多种植物原料的汉方风格配方，支持忙碌女性放松的日常节奏和顺畅循环。",
+        "what": "为从容平稳的每一天：以姜黄为核心，配合多种植物原料、为忙碌女性设计的汉方风格配方。",
         "why": "药日本堂“nu”辉生系列之一——蓝色包装是平稳款，为放慢节奏、让身心安定而设。",
         "features": [
           "每日2粒（一盒约30天量）",
@@ -3717,7 +3717,7 @@
       },
       "zh-Hant": {
         "name": "藥日本堂 nu 樂輝生 RAKKISEI（60粒）",
-        "what": "為從容平穩的每一天：以薑黃為核心，配合多種植物原料的漢方風格配方，支持忙碌女性放鬆的日常節奏和順暢循環。",
+        "what": "為從容平穩的每一天：以薑黃為核心，配合多種植物原料、為忙碌女性設計的漢方風格配方。",
         "why": "藥日本堂「nu」輝生系列之一——藍色包裝是平穩款，為放慢節奏、讓身心安定而設。",
         "features": [
           "每日2粒（一盒約30天量）",
@@ -3731,7 +3731,7 @@
       },
       "ja": {
         "name": "楽輝生 RAKKISEI（NIHONDO nu・60粒）",
-        "what": "おだやかな毎日のために。ウコンを中心に和漢素材を合わせた、忙しい女性のためのサプリです。ゆったりしたリズムとめぐりのサポートに。",
+        "what": "おだやかな毎日のために。ウコンを中心に和漢素材を合わせた、忙しい女性のためのサプリです。",
         "why": "薬日本堂「nu」輝生シリーズの一つで、青いパウチがおだやかタイプです。気持ちを落ち着かせたい毎日に。",
         "features": [
           "1日2粒目安（約30日分）",
@@ -3746,44 +3746,44 @@
     },
     "supports": {
       "en": [
-        "Turmeric — supports the liver, especially after drinking alcohol",
-        "Soy isoflavone — supports women's balance as their hormones change with age",
-        "Chicken-blood vine — supports smooth blood flow",
-        "Toki leaf — supports smooth blood flow and women's balance through the month",
-        "Peppermint — supports comfortable digestion and a fresh, clear feeling",
-        "Mikan peel — supports digestion and helps a heavy, unsettled stomach feel comfortable",
-        "Lotus leaf — helps the body feel light after rich meals, supporting digestion",
-        "Gardenia colouring — added only to give the tablets their colour; it has no health effect"
+        "Turmeric",
+        "Soy isoflavone",
+        "Chicken-blood vine",
+        "Toki leaf",
+        "Peppermint",
+        "Mikan peel",
+        "Lotus leaf",
+        "Gardenia colouring"
       ],
       "zh-Hans": [
-        "姜黄——呵护肝脏，尤其是在饮酒之后",
-        "大豆异黄酮——随着年龄增长激素变化，帮助维持女性的平衡",
-        "鸡血藤——帮助血液顺畅流动",
-        "当归叶——帮助血液顺畅流动，支持女性每月的平衡",
-        "西洋薄荷——帮助消化舒适，带来清爽清新的感觉",
-        "蜜柑果皮——帮助消化，让吃多了的肠胃感觉舒适安定",
-        "荷叶——帮助身体在油腻饮食后感觉轻盈，支持消化",
-        "栀子色素——仅用于给片剂上色，没有健康作用"
+        "姜黄",
+        "大豆异黄酮",
+        "鸡血藤",
+        "当归叶",
+        "西洋薄荷",
+        "蜜柑果皮",
+        "荷叶",
+        "栀子色素"
       ],
       "zh-Hant": [
-        "薑黃——呵護肝臟，尤其是在飲酒之後",
-        "大豆異黃酮——隨著年齡增長激素變化，幫助維持女性的平衡",
-        "雞血藤——幫助血液順暢流動",
-        "當歸葉——幫助血液順暢流動，支持女性每月的平衡",
-        "西洋薄荷——幫助消化舒適，帶來清爽清新的感覺",
-        "蜜柑果皮——幫助消化，讓吃多了的腸胃感覺舒適安定",
-        "荷葉——幫助身體在油膩飲食後感覺輕盈，支持消化",
-        "梔子色素——僅用於給錠劑上色，沒有健康作用"
+        "薑黃",
+        "大豆異黃酮",
+        "雞血藤",
+        "當歸葉",
+        "西洋薄荷",
+        "蜜柑果皮",
+        "荷葉",
+        "梔子色素"
       ],
       "ja": [
-        "ウコン — お酒を飲んだ日の肝臓を支えます",
-        "大豆イソフラボン — 年齢とともに変化する女性のバランスを支えます",
-        "鶏血藤 — 血のめぐりを支えます",
-        "当帰葉 — 血のめぐりを支え、女性の毎月のバランスを整えます",
-        "西洋薄荷 — 消化を助け、すっきり爽やかな気分を支えます",
-        "みかん果皮 — 消化を助け、食べ過ぎた日のおなかを心地よく整えます",
-        "荷葉 — 脂っこい食事のあとも軽やかに過ごせるよう、消化を支えます",
-        "クチナシ色素 — 錠剤の色づけのためだけの色素で、健康への働きはありません"
+        "ウコン",
+        "大豆イソフラボン",
+        "鶏血藤",
+        "当帰葉",
+        "西洋薄荷",
+        "みかん果皮",
+        "荷葉",
+        "クチナシ色素"
       ]
     }
   },
@@ -3798,7 +3798,7 @@
     "text": {
       "en": {
         "name": "NIHONDO nu Hyakkisei （百輝生） (60 tablets)",
-        "what": "The foundation one: a base supplement for healthy everyday life, built on Japanese softshell turtle (suppon) — a prized traditional nourishment ingredient — with cistanche, goji and yam. The maker suggests it as the base to combine with your other supplements.",
+        "what": "The foundation one: a base supplement built on Japanese softshell turtle (suppon), a traditional ingredient, with cistanche, goji and yam. The maker suggests it as the base to combine with your other supplements.",
         "why": "From Yakunippondo's “nu” Kissei series — the gold pouch is the base one. Start here if you are building a daily supplement routine.",
         "features": [
           "2 tablets a day (about 30 days per box)",
@@ -3812,7 +3812,7 @@
       },
       "zh-Hans": {
         "name": "药日本堂 nu 百辉生 HYAKKISEI（60粒）",
-        "what": "打底的一款：以日本传统的滋养食材国产甲鱼为核心，配合肉苁蓉、枸杞和山药的日常健康基础保健品。厂家建议把它作为基础，与其他保健品搭配食用。",
+        "what": "打底的一款：以日本传统食材国产甲鱼为核心，配合肉苁蓉、枸杞和山药的日常基础保健品。厂家建议把它作为基础，与其他保健品搭配食用。",
         "why": "药日本堂“nu”辉生系列的基础款——金色包装。想开始日常保健习惯的人可以从这一款起步。",
         "features": [
           "每日2粒（一盒约30天量）",
@@ -3826,7 +3826,7 @@
       },
       "zh-Hant": {
         "name": "藥日本堂 nu 百輝生 HYAKKISEI（60粒）",
-        "what": "打底的一款：以日本傳統的滋養食材國產甲魚為核心，配合肉蓯蓉、枸杞和山藥的日常健康基礎保健品。廠家建議把它作為基礎，與其他保健品搭配食用。",
+        "what": "打底的一款：以日本傳統食材國產甲魚為核心，配合肉蓯蓉、枸杞和山藥的日常基礎保健品。廠家建議把它作為基礎，與其他保健品搭配食用。",
         "why": "藥日本堂「nu」輝生系列的基礎款——金色包裝。想開始日常保健習慣的人可以從這一款起步。",
         "features": [
           "每日2粒（一盒約30天量）",
@@ -3840,7 +3840,7 @@
       },
       "ja": {
         "name": "百輝生 HYAKKISEI（NIHONDO nu・60粒）",
-        "what": "毎日の健康の「土台」に。国産スッポンという伝統の滋養素材を中心に、肉蓯蓉・枸杞・山芋を合わせたベースサプリです。他のサプリメントと組み合わせる土台として、メーカーが提案しています。",
+        "what": "毎日の健康の「土台」に。国産スッポンという伝統素材を中心に、肉蓯蓉・枸杞・山芋を合わせたベースサプリです。他のサプリメントと組み合わせる土台として、メーカーが提案しています。",
         "why": "薬日本堂「nu」輝生シリーズのベースサプリで、金色のパウチが目印です。毎日のサプリ習慣の土台に。",
         "features": [
           "1日2粒目安（約30日分）",
@@ -3855,40 +3855,40 @@
     },
     "supports": {
       "en": [
-        "Suppon (Japanese softshell turtle) — a traditional stamina food that supports physical energy",
-        "Cistanche — supports physical energy and stamina as you age",
-        "Goji berry — supports healthy-looking skin and eyes that tire easily",
-        "Yam — a nourishing root that supports everyday energy and digestion",
-        "Hatomugi (Job's tears) — supports smooth, clear skin and a healthy water balance",
-        "Black soybean — plant protein that helps maintain muscle and strength",
-        "Chrysanthemum — supports eyes that tire easily and helps you feel calm"
+        "Suppon (Japanese softshell turtle)",
+        "Cistanche",
+        "Goji berry",
+        "Yam",
+        "Hatomugi (Job's tears)",
+        "Black soybean",
+        "Chrysanthemum"
       ],
       "zh-Hans": [
-        "国产甲鱼（鳖）——传统的滋补食材，帮助体力和耐力",
-        "肉苁蓉——随着年龄增长，帮助维持体力和耐力",
-        "枸杞——帮助肌肤健康有光泽，呵护容易疲劳的眼睛",
-        "山药——滋养的根茎，帮助日常精力和消化",
-        "薏苡仁——帮助肌肤光滑清爽，维持身体的水分平衡",
-        "黑豆——提供植物蛋白，帮助维持肌肉和力量",
-        "菊花——呵护容易疲劳的眼睛，帮助心情平静"
+        "国产甲鱼（鳖）",
+        "肉苁蓉",
+        "枸杞",
+        "山药",
+        "薏苡仁",
+        "黑豆",
+        "菊花"
       ],
       "zh-Hant": [
-        "國產甲魚（鱉）——傳統的滋補食材，幫助體力和耐力",
-        "肉蓯蓉——隨著年齡增長，幫助維持體力和耐力",
-        "枸杞——幫助肌膚健康有光澤，呵護容易疲勞的眼睛",
-        "山藥——滋養的根莖，幫助日常精力和消化",
-        "薏苡仁——幫助肌膚光滑清爽，維持身體的水分平衡",
-        "黑豆——提供植物蛋白，幫助維持肌肉和力量",
-        "菊花——呵護容易疲勞的眼睛，幫助心情平靜"
+        "國產甲魚（鱉）",
+        "肉蓯蓉",
+        "枸杞",
+        "山藥",
+        "薏苡仁",
+        "黑豆",
+        "菊花"
       ],
       "ja": [
-        "国産スッポン末 — 体力とスタミナを支える、伝統的な滋養素材です",
-        "肉蓯蓉（ニクジュヨウ）— 年齢とともに気になる体力とスタミナを支えます",
-        "枸杞 — 健やかな肌と、疲れやすい目を支えます",
-        "山芋 — 毎日の元気と消化を支える、滋養のある根菜です",
-        "ハト麦 — なめらかで健やかな肌と、水分のバランスを支えます",
-        "黒豆きな粉 — 植物性たんぱくで、筋肉と体力の維持を支えます",
-        "菊花エキス — 疲れやすい目を支え、穏やかな気分をサポートします"
+        "国産スッポン末",
+        "肉蓯蓉（ニクジュヨウ）",
+        "枸杞",
+        "山芋",
+        "ハト麦",
+        "黒豆きな粉",
+        "菊花エキス"
       ]
     }
   },
@@ -3964,44 +3964,44 @@
     },
     "supports": {
       "en": [
-        "Inulin itself — a gentle fibre that feeds the good bacteria in your gut and supports regular, comfortable bowel habits",
-        "Glucomannan — a plant fibre that absorbs water and swells, helping you feel full",
-        "Hawthorn — helps the stomach digest rich, heavy meals",
-        "Mulberry leaf — supports a healthy blood-sugar balance after eating",
-        "Akashouma — a traditional plant extract that supports comfortable, regular bowel habits",
-        "Ginger and black pepper — warming spices that warm the body and support digestion",
-        "L-carnitine — supports fat burning during activity, for an active daily life",
-        "Green tea extract — its catechins support the body's fat metabolism"
+        "Inulin itself",
+        "Glucomannan",
+        "Hawthorn",
+        "Mulberry leaf",
+        "Akashouma",
+        "Ginger and black pepper",
+        "L-carnitine",
+        "Green tea extract"
       ],
       "zh-Hans": [
-        "菊粉本身——温和的膳食纤维，喂养肠道中的有益菌，帮助规律、舒适的排便习惯",
-        "葡甘露聚糖——植物纤维，吸水膨胀，帮助饱腹感",
-        "山楂——帮助肠胃消化油腻厚重的食物",
-        "桑叶——帮助餐后血糖保持平稳",
-        "赤升麻提取物——传统植物提取物，帮助排便规律舒适",
-        "生姜与黑胡椒——温热的香料，温暖身体，帮助消化",
-        "L-肉碱——帮助活动时燃烧脂肪，支持积极的日常生活",
-        "绿茶提取物——其中的儿茶素帮助身体的脂肪代谢"
+        "菊粉本身",
+        "葡甘露聚糖",
+        "山楂",
+        "桑叶",
+        "赤升麻提取物",
+        "生姜与黑胡椒",
+        "L-肉碱",
+        "绿茶提取物"
       ],
       "zh-Hant": [
-        "菊粉本身——溫和的膳食纖維，餵養腸道中的有益菌，幫助規律、舒適的排便習慣",
-        "葡甘露聚糖——植物纖維，吸水膨脹，幫助飽腹感",
-        "山楂——幫助腸胃消化油膩厚重的食物",
-        "桑葉——幫助餐後血糖保持平穩",
-        "赤升麻萃取物——傳統植物萃取物，幫助排便規律舒適",
-        "生薑與黑胡椒——溫熱的香料，溫暖身體，幫助消化",
-        "L-肉鹼——幫助活動時燃燒脂肪，支持積極的日常生活",
-        "綠茶萃取物——其中的兒茶素幫助身體的脂肪代謝"
+        "菊粉本身",
+        "葡甘露聚糖",
+        "山楂",
+        "桑葉",
+        "赤升麻萃取物",
+        "生薑與黑胡椒",
+        "L-肉鹼",
+        "綠茶萃取物"
       ],
       "ja": [
-        "イヌリンそのもの — 腸内の善玉菌のエサになり、毎日のスッキリしたお通じのリズムを支える食物繊維です",
-        "グルコマンナン — 水分を吸ってふくらむ植物繊維で、満足感を支えます",
-        "サンザシ — 脂っこい食事のあとの消化を助けます",
-        "桑葉 — 食後の糖のバランスを支えます",
-        "アカショウマエキス — 毎日のお通じのリズムを支える伝統的な植物エキスです",
-        "生姜・黒胡椒エキス — 体を温め、消化を助ける香辛料です",
-        "L-カルニチン — 活動時の脂肪の燃焼を支え、アクティブな毎日をサポートします",
-        "緑茶エキス — カテキンが脂肪の代謝を支えます"
+        "イヌリンそのもの",
+        "グルコマンナン",
+        "サンザシ",
+        "桑葉",
+        "アカショウマエキス",
+        "生姜・黒胡椒エキス",
+        "L-カルニチン",
+        "緑茶エキス"
       ]
     }
   },
@@ -4710,7 +4710,7 @@
     "text": {
       "en": {
         "name": "NIHONDO nu N-Acetyl Glucosamine 50000 & MSM (600 tablets)",
-        "what": "For smooth, graceful movement as you age: a joint-and-movement support supplement built on the acetyl form of glucosamine, plus MSM and cartilage materials, with traditional Japanese Kampo herbs — made for keeping everyday movement smooth and graceful.",
+        "what": "A supplement built on the acetyl form of glucosamine, with MSM, cartilage-derived materials and traditional Japanese Kampo herbs.",
         "why": "From Yakunippondo's Kampo-style “nu” series — the acetyl form of glucosamine combined with MSM, cartilage materials and traditional herbs in one daily routine.",
         "features": [
           "10 tablets a day (about 60 days per box)",
@@ -4718,14 +4718,14 @@
           "With cartilage materials and Kampo herbs",
           "Made in Japan"
         ],
-        "best": "For people who feel their age in everyday movement — stairs, walking, standing — and want to keep moving gracefully.",
+        "best": "For people who want a daily glucosamine habit, or are looking for a Kampo-style supplement.",
         "limits": "If you are under treatment for an illness, or pregnant or breastfeeding, consult a doctor or pharmacist before use. Please check the ingredients if you have allergies, and stop use if it does not suit your constitution.",
-        "say": "“This is a joint-support supplement from a Japanese Kampo shop, with acetyl glucosamine and MSM. Ten tablets a day with water. It is a food supplement, not a medicine.”",
+        "say": "“This is a glucosamine supplement from a Japanese Kampo shop, with acetyl glucosamine and MSM. Ten tablets a day with water. It is a food supplement, not a medicine.”",
         "dose": "10 tablets a day with water or lukewarm water — one box is about 60 days."
       },
       "zh-Hans": {
         "name": "药日本堂 nu N-乙酰氨基葡萄糖50000＆MSM（600粒）",
-        "what": "为随着年龄增长依然行动顺畅、姿态优雅：以乙酰型氨基葡萄糖为核心，配合MSM和软骨素材，并加入传统和汉草本的关节与行动支持保健品，帮助日常动作保持顺畅从容。",
+        "what": "以乙酰型氨基葡萄糖为核心，配合MSM、软骨来源素材和传统和汉草本的保健品。",
         "why": "药日本堂汉方风格“nu”系列出品——乙酰型氨基葡萄糖与MSM、软骨素材和传统草本，一次到位的每日习惯。",
         "features": [
           "每日10粒（一盒约60天量）",
@@ -4733,14 +4733,14 @@
           "配合软骨素材与汉方草本",
           "日本制造"
         ],
-        "best": "适合在上下楼梯、走路、久站等日常动作中开始感觉到年龄、想保持行动从容的人。",
+        "best": "适合想养成每日补充氨基葡萄糖习惯，或在找汉方风格保健品的人。",
         "limits": "正在接受疾病治疗，或怀孕、哺乳期的人，请先咨询医生或药剂师。对成分过敏的人请先确认原材料；如感觉不适合自己的体质，请停止食用。",
-        "say": "“这是日本汉方专卖店的关节支持保健品，含乙酰型氨基葡萄糖和MSM。每天10粒，用水送服。它是保健食品，不是药品。”",
+        "say": "“这是日本汉方专卖店的氨基葡萄糖保健品，含乙酰型氨基葡萄糖和MSM。每天10粒，用水送服。它是保健食品，不是药品。”",
         "dose": "每日10粒，用水或温水送服 — 一盒约60天量。"
       },
       "zh-Hant": {
         "name": "藥日本堂 nu N-乙醯氨基葡萄糖50000＆MSM（600粒）",
-        "what": "為隨著年齡增長依然行動順暢、姿態優雅：以乙醯型氨基葡萄糖為核心，配合MSM和軟骨素材，並加入傳統和漢草本的關節與行動支持保健品，幫助日常動作保持順暢從容。",
+        "what": "以乙醯型氨基葡萄糖為核心，配合MSM、軟骨來源素材和傳統和漢草本的保健品。",
         "why": "藥日本堂漢方風格「nu」系列出品——乙醯型氨基葡萄糖與MSM、軟骨素材和傳統草本，一次到位的每日習慣。",
         "features": [
           "每日10粒（一盒約60天量）",
@@ -4748,14 +4748,14 @@
           "配合軟骨素材與漢方草本",
           "日本製造"
         ],
-        "best": "適合在上下樓梯、走路、久站等日常動作中開始感覺到年齡、想保持行動從容的人。",
+        "best": "適合想養成每日補充氨基葡萄糖習慣，或在找漢方風格保健品的人。",
         "limits": "正在接受疾病治療，或懷孕、哺乳期的人，請先諮詢醫生或藥劑師。對成分過敏的人請先確認原材料；如感覺不適合自己的體質，請停止食用。",
-        "say": "“這是日本漢方專賣店的關節支持保健品，含乙醯型氨基葡萄糖和MSM。每天10粒，用水送服。它是保健食品，不是藥品。”",
+        "say": "“這是日本漢方專賣店的氨基葡萄糖保健品，含乙醯型氨基葡萄糖和MSM。每天10粒，用水送服。它是保健食品，不是藥品。”",
         "dose": "每日10粒，用水或溫水送服 — 一盒約60天量。"
       },
       "ja": {
         "name": "N-アセチルグルコサミン50000＆MSM（NIHONDO nu・600粒）",
-        "what": "年齢とともに気になる毎日の動きを、しなやかに美しく。軟骨の材料となるアセチル型グルコサミンを中心に、MSMと軟骨素材、伝統的な和漢素材を合わせた、関節と動きのためのサプリメントです。",
+        "what": "アセチル型グルコサミンを中心に、MSMと軟骨由来素材、伝統的な和漢素材を合わせたサプリメントです。",
         "why": "漢方専門店・薬日本堂「nu」シリーズの商品です。アセチル型グルコサミンにMSM、軟骨素材と和漢素材を組み合わせました。",
         "features": [
           "1日10粒目安（約60日分）",
@@ -4763,56 +4763,56 @@
           "軟骨素材と和漢素材を配合",
           "日本製"
         ],
-        "best": "階段・歩行・立ち仕事など、年齢とともに日常の動きが気になり、しなやかに動きたい方に。",
+        "best": "グルコサミンを毎日の習慣にしたい方、和漢素材のサプリを探している方に。",
         "limits": "疾病の治療中の方、妊娠中・授乳中の方は、医師・薬剤師に相談してからお使いください。食物アレルギーのある方は原材料をご確認ください。体質に合わない場合は使用を中止してください。",
-        "say": "「こちらは漢方専門店の関節サポートサプリです。アセチル型グルコサミンとMSM配合で、1日10粒を水でお摂りください。医薬品ではなく食品です。」",
+        "say": "「こちらは漢方専門店のグルコサミンサプリです。アセチル型グルコサミンとMSM配合で、1日10粒を水でお摂りください。医薬品ではなく食品です。」",
         "dose": "1日10粒を水または白湯で（1箱で約60日分）。"
       }
     },
     "supports": {
       "en": [
-        "N-acetyl glucosamine — a building block of cartilage, in the acetyl form the body can use with fewer conversion steps; supports smooth joint movement",
-        "MSM — an organic sulfur material, a component of cartilage and protein; supports comfortable movement",
-        "Ray cartilage extract (chondroitin source) — chondroitin is the cushioning component of cartilage, helping it hold water and stay springy",
-        "Salmon nasal cartilage extract (proteoglycan & type II collagen) — cartilage components that support the cushion and elasticity of joints",
-        "Boswellia serrata extract — a traditional resin long used to support comfortable, easy movement",
-        "White willow extract — a traditional herb used for everyday comfort",
-        "Sanchi ginseng powder — a traditional root supporting smooth circulation",
-        "Japanese cornel powder — a traditional Kampo fruit supporting the lower body and daily steadiness",
-        "Corn silk extract — a traditional herb supporting the body's smooth water flow"
+        "N-acetyl glucosamine",
+        "MSM",
+        "Ray cartilage extract (chondroitin source)",
+        "Salmon nasal cartilage extract (proteoglycan & type II collagen)",
+        "Boswellia serrata extract",
+        "White willow extract",
+        "Sanchi ginseng powder",
+        "Japanese cornel powder",
+        "Corn silk extract"
       ],
       "zh-Hans": [
-        "N-乙酰氨基葡萄糖——软骨的构成材料，采用身体能以更少转换步骤利用的乙酰型，帮助关节活动顺畅",
-        "MSM——有机硫素材，是软骨和蛋白质的组成成分，帮助行动舒适",
-        "鳐鱼软骨提取物（软骨素来源）——软骨素是软骨的缓冲成分，帮助软骨保持水分和弹性",
-        "鲑鱼鼻软骨提取物（蛋白聚糖与II型胶原蛋白）——软骨的组成成分，帮助关节的缓冲和弹性",
-        "乳香（齿叶乳香树）提取物——自古用于帮助行动舒适从容的传统树脂",
-        "白柳提取物——用于日常舒适的传统草本",
-        "田七人参粉——帮助血液顺畅循环的传统根茎",
-        "山茱萸粉——帮助下半身和日常稳定感的传统和汉果实",
-        "玉米须提取物——帮助身体水分顺畅流动的传统草本"
+        "N-乙酰氨基葡萄糖",
+        "MSM",
+        "鳐鱼软骨提取物（软骨素来源）",
+        "鲑鱼鼻软骨提取物（蛋白聚糖与II型胶原蛋白）",
+        "乳香（齿叶乳香树）提取物",
+        "白柳提取物",
+        "田七人参粉",
+        "山茱萸粉",
+        "玉米须提取物"
       ],
       "zh-Hant": [
-        "N-乙醯氨基葡萄糖——軟骨的構成材料，採用身體能以更少轉換步驟利用的乙醯型，幫助關節活動順暢",
-        "MSM——有機硫素材，是軟骨和蛋白質的組成成分，幫助行動舒適",
-        "鰩魚軟骨萃取物（軟骨素來源）——軟骨素是軟骨的緩衝成分，幫助軟骨保持水分和彈性",
-        "鮭魚鼻軟骨萃取物（蛋白聚醣與II型膠原蛋白）——軟骨的組成成分，幫助關節的緩衝和彈性",
-        "乳香（齒葉乳香樹）萃取物——自古用於幫助行動舒適從容的傳統樹脂",
-        "白柳萃取物——用於日常舒適的傳統草本",
-        "田七人參粉——幫助血液順暢循環的傳統根莖",
-        "山茱萸粉——幫助下半身和日常穩定感的傳統和漢果實",
-        "玉米鬚萃取物——幫助身體水分順暢流動的傳統草本"
+        "N-乙醯氨基葡萄糖",
+        "MSM",
+        "鰩魚軟骨萃取物（軟骨素來源）",
+        "鮭魚鼻軟骨萃取物（蛋白聚醣與II型膠原蛋白）",
+        "乳香（齒葉乳香樹）萃取物",
+        "白柳萃取物",
+        "田七人參粉",
+        "山茱萸粉",
+        "玉米鬚萃取物"
       ],
       "ja": [
-        "N-アセチルグルコサミン — 軟骨の材料となる成分で、体内で変換の手間が少ないアセチル型。関節のスムーズな動きを支えます",
-        "MSM — 軟骨やたんぱく質の構成に関わる有機イオウ素材で、心地よい動きを支えます",
-        "エイ軟骨抽出物（コンドロイチンの供給源）— コンドロイチンは軟骨のクッション成分で、水分を保ち弾力を支えます",
-        "サケ鼻軟骨抽出物（プロテオグリカン・Ⅱ型コラーゲン）— 関節のクッションと弾力を支える軟骨成分です",
-        "ボスウェリアセラータエキス（乳香）— 楽な動きを支えるために古くから使われてきた樹脂です",
-        "西洋ヤナギ抽出物 — 毎日の心地よさに使われてきた伝統的なハーブです",
-        "田七人参末 — 血のめぐりのスムーズさを支える伝統的な根です",
-        "山茱萸末 — 下半身と毎日の安定感を支える伝統的な和漢の果実です",
-        "コーンシルクエキス（南蛮毛）— 体の水分のめぐりを支える伝統的なハーブです"
+        "N-アセチルグルコサミン",
+        "MSM",
+        "エイ軟骨抽出物（コンドロイチンの供給源）",
+        "サケ鼻軟骨抽出物（プロテオグリカン・Ⅱ型コラーゲン）",
+        "ボスウェリアセラータエキス（乳香）",
+        "西洋ヤナギ抽出物",
+        "田七人参末",
+        "山茱萸末",
+        "コーンシルクエキス（南蛮毛）"
       ]
     }
   },
@@ -4827,105 +4827,105 @@
     "text": {
       "en": {
         "name": "NIHONDO nu Fermented Plant Enzyme 234 & Lactic Acid Bacteria (30 sachets)",
-        "what": "A daily fermented-food habit in a paste: 234 kinds of plant materials — vegetables, fruits and Kampo plants — fermented and matured, plus support for the gut. Made for people who feel sluggish and “accumulated”, it supports a healthy daily rhythm and beauty from inside, with a gentle prune sweetness.",
+        "what": "A daily fermented-food habit in a paste: 234 kinds of plant materials — vegetables, fruits and Kampo plants — fermented and matured, plus lactic acid bacteria, with a gentle prune sweetness.",
         "why": "From Yakunippondo's Kampo-style “nu” series — over half of the 234 fermented materials are Kampo plants, in an easy stick paste you eat straight from the sachet.",
         "features": [
           "1–2 sachets a day, eaten straight from the sachet",
           "Paste type with a gentle prune sweetness",
-          "Fermented plants plus gut support"
+          "Fermented plants plus lactic acid bacteria"
         ],
-        "best": "For busy people who feel “accumulated” and sluggish, eat irregularly, and want an easy fermented-food and gut-care habit.",
+        "best": "For busy people with irregular eating habits who want an easy fermented-food habit.",
         "limits": "If you are under treatment for an illness, or pregnant or breastfeeding, consult a doctor or pharmacist first. Contains egg, milk, wheat, apple, soy, banana, yam, kiwi, orange, sesame and cashew — please check if you have allergies. Stop use if it does not suit you.",
-        "say": "“This is a fermented plant paste from a Japanese Kampo shop — 234 kinds of fermented plants with lactic acid bacteria for your gut. One or two sachets a day, eaten straight. It is a food, not a medicine.”",
+        "say": "“This is a fermented plant paste from a Japanese Kampo shop — 234 kinds of fermented plants with lactic acid bacteria. One or two sachets a day, eaten straight. It is a food, not a medicine.”",
         "dose": "1–2 sachets a day, straight from the sachet. Eat soon after opening — an opened sachet cannot be stored."
       },
       "zh-Hans": {
         "name": "药日本堂 nu 和汉植物酵素234＆乳酸菌（30包）",
-        "what": "把发酵食品变成每日习惯的膏状产品：234种植物素材——蔬菜、水果与和汉植物——经发酵熟成，再加上对肠道的呵护。适合总觉得身体“积攒”、沉重的人，帮助维持健康的日常节奏和由内而外的美丽，带淡淡的西梅甜味。",
+        "what": "把发酵食品变成每日习惯的膏状产品：234种植物素材——蔬菜、水果与和汉植物——经发酵熟成，再加入乳酸菌，带淡淡的西梅甜味。",
         "why": "药日本堂汉方风格“nu”系列出品——234种发酵素材中一半以上是和汉植物，做成方便的条状膏体，开袋即食。",
         "features": [
           "每日1〜2包，开袋直接食用",
           "膏状，西梅的淡淡甜味",
-          "发酵植物＋肠道呵护"
+          "发酵植物＋乳酸菌"
         ],
-        "best": "适合总觉得“积攒”、身体沉重、饮食不规律，想轻松养成发酵食品和肠道护理习惯的忙碌人士。",
+        "best": "适合饮食不规律、想轻松养成吃发酵食品习惯的忙碌人士。",
         "limits": "正在接受疾病治疗，或怀孕、哺乳期的人，请先咨询医生或药剂师。含有蛋、乳、小麦、苹果、大豆、香蕉、山药、猕猴桃、橙子、芝麻、腰果，过敏的人请勿食用。如感觉不适合，请停止食用。",
-        "say": "“这是日本汉方专卖店的发酵植物膏，234种发酵植物配合乳酸菌呵护肠道。每天1到2包，直接食用。它是食品，不是药品。”",
+        "say": "“这是日本汉方专卖店的发酵植物膏，234种发酵植物配合乳酸菌。每天1到2包，直接食用。它是食品，不是药品。”",
         "dose": "每日1〜2包，开袋直接食用。开封后请尽快吃完，开过的不能保存。"
       },
       "zh-Hant": {
         "name": "藥日本堂 nu 和漢植物酵素234＆乳酸菌（30包）",
-        "what": "把發酵食品變成每日習慣的膏狀產品：234種植物素材——蔬菜、水果與和漢植物——經發酵熟成，再加上對腸道的呵護。適合總覺得身體「積攢」、沉重的人，幫助維持健康的日常節奏和由內而外的美麗，帶淡淡的西梅甜味。",
+        "what": "把發酵食品變成每日習慣的膏狀產品：234種植物素材——蔬菜、水果與和漢植物——經發酵熟成，再加入乳酸菌，帶淡淡的西梅甜味。",
         "why": "藥日本堂漢方風格「nu」系列出品——234種發酵素材中一半以上是和漢植物，做成方便的條狀膏體，開袋即食。",
         "features": [
           "每日1〜2包，開袋直接食用",
           "膏狀，西梅的淡淡甜味",
-          "發酵植物＋腸道呵護"
+          "發酵植物＋乳酸菌"
         ],
-        "best": "適合總覺得「積攢」、身體沉重、飲食不規律，想輕鬆養成發酵食品和腸道護理習慣的忙碌人士。",
+        "best": "適合飲食不規律、想輕鬆養成吃發酵食品習慣的忙碌人士。",
         "limits": "正在接受疾病治療，或懷孕、哺乳期的人，請先諮詢醫生或藥劑師。含有蛋、乳、小麥、蘋果、大豆、香蕉、山藥、奇異果、橙子、芝麻、腰果，過敏的人請勿食用。如感覺不適合，請停止食用。",
-        "say": "“這是日本漢方專賣店的發酵植物膏，234種發酵植物配合乳酸菌呵護腸道。每天1到2包，直接食用。它是食品，不是藥品。”",
+        "say": "“這是日本漢方專賣店的發酵植物膏，234種發酵植物配合乳酸菌。每天1到2包，直接食用。它是食品，不是藥品。”",
         "dose": "每日1〜2包，開袋直接食用。開封後請盡快吃完，開過的不能保存。"
       },
       "ja": {
         "name": "和漢植物酵素234＆乳酸菌（NIHONDO nu・30包）",
-        "what": "発酵食品を毎日の習慣に。和漢植物・野菜・果物など234種類の素材を発酵・熟成させたペーストに、腸を支える素材を合わせました。ため込みがちで重く感じやすい方の、健やかな毎日のリズムと内側からの美しさを支えます。プルーン由来のやさしい甘みです。",
+        "what": "発酵食品を毎日の習慣に。和漢植物・野菜・果物など234種類の素材を発酵・熟成させたペーストに、乳酸菌を合わせました。プルーン由来のやさしい甘みです。",
         "why": "漢方専門店・薬日本堂「nu」シリーズの商品です。234種の発酵素材のうち半分以上が和漢植物で、スティック状のペーストをそのまま食べられます。",
         "features": [
           "1日1〜2包目安、そのまま食べるペーストタイプ",
           "プルーン由来のやさしい甘み",
-          "発酵植物＋腸を支える素材"
+          "発酵植物＋乳酸菌"
         ],
-        "best": "ため込みがちで重く感じやすい方、食生活が不規則な方、発酵食品と腸活の習慣を手軽に始めたい方に。",
+        "best": "発酵食品を手軽に毎日続けたい方、食生活が不規則になりがちな方に。",
         "limits": "疾病治療中の方、妊娠・授乳中の方は、医師・薬剤師に相談してからお使いください。卵・乳成分・小麦・りんご・大豆・バナナ・やまいも・キウイフルーツ・オレンジ・ごま・カシューナッツを含みます。アレルギーのある方は召し上がらないでください。体質に合わない場合は使用を中止してください。",
-        "say": "「こちらは漢方専門店の発酵植物ペーストです。234種の発酵植物に乳酸菌を合わせ、腸を支えます。1日1〜2包、そのままお召し上がりください。医薬品ではなく食品です。」",
+        "say": "「こちらは漢方専門店の発酵植物ペーストです。234種の発酵植物に乳酸菌を合わせています。1日1〜2包、そのままお召し上がりください。医薬品ではなく食品です。」",
         "dose": "1日1〜2包を目安に、そのままお召し上がりください。開封後は保存できないので、すぐにお召し上がりください。"
       }
     },
     "supports": {
       "en": [
-        "Fermented plant extract (234 kinds of materials) — vegetables, fruits and Kampo plants fermented and matured; the base that supports daily rhythm and inner balance",
-        "Fermented red ginseng extract (6-year-root Korean ginseng) — ginseng fermented to support daily energy and condition",
-        "Reishi — a traditional mushroom among the fermented Kampo plants, supporting daily condition",
-        "Lactic acid bacteria — good bacteria that support a balanced gut environment",
-        "Lactic acid bacteria metabolites — the substances good bacteria produce, including short-chain fatty acids, supporting the gut from inside",
-        "Fermented sake lees — its resistant protein feeds good gut bacteria",
-        "Galacto-oligosaccharide — a prebiotic sugar that feeds good bacteria in the gut",
-        "Prune extract — gives the paste its gentle sweetness and supports daily regularity",
-        "Hawthorn extract — a traditional fruit supporting digestion and circulation"
+        "Fermented plant extract (234 kinds of materials)",
+        "Fermented red ginseng extract (6-year-root Korean ginseng)",
+        "Reishi",
+        "Lactic acid bacteria",
+        "Lactic acid bacteria metabolites",
+        "Fermented sake lees",
+        "Galacto-oligosaccharide",
+        "Prune extract",
+        "Hawthorn extract"
       ],
       "zh-Hans": [
-        "植物发酵提取物（234种素材）——蔬菜、水果与和汉植物经发酵熟成，是帮助日常节奏和内在平衡的基础",
-        "发酵红参提取物（6年根高丽参）——经发酵的高丽参，帮助日常精力和状态",
-        "灵芝——发酵和汉植物中的传统菌菇，帮助维持日常状态",
-        "乳酸菌——帮助肠道环境平衡的好菌",
-        "乳酸菌生产物质——好菌产生的物质，包括短链脂肪酸，从内部呵护肠道",
-        "发酵酒粕——其中的抗性蛋白是肠道好菌的食物",
-        "低聚半乳糖——益生元糖类，是肠道好菌的食物",
-        "西梅提取物——带来膏体淡淡的甜味，也帮助每日排便规律",
-        "山楂提取物——帮助消化和循环的传统果实"
+        "植物发酵提取物（234种素材）",
+        "发酵红参提取物（6年根高丽参）",
+        "灵芝",
+        "乳酸菌",
+        "乳酸菌生产物质",
+        "发酵酒粕",
+        "低聚半乳糖",
+        "西梅提取物",
+        "山楂提取物"
       ],
       "zh-Hant": [
-        "植物發酵萃取物（234種素材）——蔬菜、水果與和漢植物經發酵熟成，是幫助日常節奏和內在平衡的基礎",
-        "發酵紅參萃取物（6年根高麗參）——經發酵的高麗參，幫助日常精力和狀態",
-        "靈芝——發酵和漢植物中的傳統菌菇，幫助維持日常狀態",
-        "乳酸菌——幫助腸道環境平衡的好菌",
-        "乳酸菌生產物質——好菌產生的物質，包括短鏈脂肪酸，從內部呵護腸道",
-        "發酵酒粕——其中的抗性蛋白是腸道好菌的食物",
-        "低聚半乳糖——益生元糖類，是腸道好菌的食物",
-        "西梅萃取物——帶來膏體淡淡的甜味，也幫助每日排便規律",
-        "山楂萃取物——幫助消化和循環的傳統果實"
+        "植物發酵萃取物（234種素材）",
+        "發酵紅參萃取物（6年根高麗參）",
+        "靈芝",
+        "乳酸菌",
+        "乳酸菌生產物質",
+        "發酵酒粕",
+        "低聚半乳糖",
+        "西梅萃取物",
+        "山楂萃取物"
       ],
       "ja": [
-        "植物発酵エキス（234種の素材）— 野菜・果物・和漢植物を発酵・熟成させたベースで、毎日のリズムと内側のバランスを支えます",
-        "発酵紅参エキス（6年根高麗人参）— 発酵させた高麗人参で、毎日の活力とコンディションを支えます",
-        "霊芝 — 発酵させる和漢植物の一つで、毎日のコンディションを支える伝統的なキノコです",
-        "乳酸菌 — 腸内環境のバランスを支える善玉菌です",
-        "乳酸菌生産物質 — 善玉菌が生み出す物質（短鎖脂肪酸など）で、腸を内側から支えます",
-        "酒粕発酵物 — レジスタントプロテインが腸内の善玉菌のエサになります",
-        "ガラクトオリゴ糖 — 腸内の善玉菌のエサになるプレバイオティクスの糖です",
-        "プルーンエキストラクト — ペーストのやさしい甘みのもとで、毎日のお通じのリズムも支えます",
-        "サンザシ抽出物 — 消化とめぐりを支える伝統的な果実です"
+        "植物発酵エキス（234種の素材）",
+        "発酵紅参エキス（6年根高麗人参）",
+        "霊芝",
+        "乳酸菌",
+        "乳酸菌生産物質",
+        "酒粕発酵物",
+        "ガラクトオリゴ糖",
+        "プルーンエキストラクト",
+        "サンザシ抽出物"
       ]
     }
   },
@@ -4940,56 +4940,56 @@
     "text": {
       "en": {
         "name": "NIHONDO nu Organic Sanchi Ginseng (Denshichi)",
-        "what": "Pure organic sanchi ginseng root and nothing else: a traditional root that supports smooth circulation, for lively, energetic days. The root takes 3–7 years to harvest and was historically called “worth more than gold”.",
+        "what": "Pure organic sanchi ginseng root and nothing else. The root takes 3–7 years to harvest and was historically called “worth more than gold”.",
         "why": "From Yakunippondo's Kampo-style “nu” series — a single-ingredient tablet of certified-organic sanchi ginseng root powder, with no additives at all.",
         "features": [
           "4–8 tablets a day with water",
           "Single ingredient — organic sanchi ginseng root only",
           "No additives; organic JAS certified material"
         ],
-        "best": "For busy people who want to support their circulation and stay lively and clear through the day.",
+        "best": "For people looking for a simple, additive-free Kampo ingredient supplement.",
         "limits": "If you are under treatment, hospitalised, pregnant or breastfeeding, consult a doctor or pharmacist before use. Stop use if it does not suit you, and keep it away from infants and children.",
         "say": "“This is pure organic sanchi ginseng from a Japanese Kampo shop — nothing added. Four to eight tablets a day with water. It is a food supplement, not a medicine.”",
         "dose": "4–8 tablets a day with water or lukewarm water."
       },
       "zh-Hans": {
         "name": "药日本堂 nu 有机田七人参",
-        "what": "只有纯有机田七人参根，别无其他：帮助血液顺畅循环的传统根茎，让忙碌的每一天充满活力。田七人参需要3到7年才能收获，古时被称为“金不换”。",
+        "what": "只有纯有机田七人参根，别无其他。田七人参需要3到7年才能收获，古时被称为“金不换”。",
         "why": "药日本堂汉方风格“nu”系列出品——单一成分，只有经有机JAS认证的田七人参根粉压成的片剂，完全不添加其他物质。",
         "features": [
           "每日4〜8粒，用水送服",
           "单一成分——只有有机田七人参根",
           "无添加；有机JAS认证原料"
         ],
-        "best": "适合想呵护血液循环、在忙碌中保持活力和清爽状态的人。",
+        "best": "适合在找无添加、成分简单的汉方素材保健品的人。",
         "limits": "正在就医、住院，或怀孕、哺乳期的人，请先咨询医生或药剂师。如感觉不适合，请停止食用。请放在婴幼儿接触不到的地方。",
         "say": "“这是日本汉方专卖店的纯有机田七人参，不添加任何其他成分。每天4到8粒，用水送服。它是保健食品，不是药品。”",
         "dose": "每日4〜8粒，用水或温水送服。"
       },
       "zh-Hant": {
         "name": "藥日本堂 nu 有機田七人參",
-        "what": "只有純有機田七人參根，別無其他：幫助血液順暢循環的傳統根莖，讓忙碌的每一天充滿活力。田七人參需要3到7年才能收穫，古時被稱為「金不換」。",
+        "what": "只有純有機田七人參根，別無其他。田七人參需要3到7年才能收穫，古時被稱為「金不換」。",
         "why": "藥日本堂漢方風格「nu」系列出品——單一成分，只有經有機JAS認證的田七人參根粉壓成的錠劑，完全不添加其他物質。",
         "features": [
           "每日4〜8粒，用水送服",
           "單一成分——只有有機田七人參根",
           "無添加；有機JAS認證原料"
         ],
-        "best": "適合想呵護血液循環、在忙碌中保持活力和清爽狀態的人。",
+        "best": "適合在找無添加、成分簡單的漢方素材保健品的人。",
         "limits": "正在就醫、住院，或懷孕、哺乳期的人，請先諮詢醫生或藥劑師。如感覺不適合，請停止食用。請放在嬰幼兒接觸不到的地方。",
         "say": "“這是日本漢方專賣店的純有機田七人參，不添加任何其他成分。每天4到8粒，用水送服。它是保健食品，不是藥品。”",
         "dose": "每日4〜8粒，用水或溫水送服。"
       },
       "ja": {
         "name": "有機 田七人参（NIHONDO nu）",
-        "what": "有機の田七人参の根だけ、それ以外は何も入っていません。めぐりを支える伝統の根で、忙しい毎日をいきいきと。収穫まで3〜7年かかる根で、古くは「金不換」と呼ばれました。",
+        "what": "有機の田七人参の根だけ、それ以外は何も入っていません。収穫まで3〜7年かかる根で、古くは「金不換」と呼ばれました。",
         "why": "漢方専門店・薬日本堂「nu」シリーズの商品です。有機JAS認証の田七人参末だけを錠剤にし、添加物は一切使っていません。",
         "features": [
           "1日4〜8粒目安、水または白湯で",
           "原材料は有機田七人参末のみ",
           "添加物不使用・有機JAS認証原料"
         ],
-        "best": "めぐりを支え、忙しい毎日をはつらつと過ごしたい方に。",
+        "best": "添加物のない、シンプルな和漢素材のサプリを探している方に。",
         "limits": "通院・入院中の方、妊娠・授乳中の方は、医師・薬剤師に相談してからお使いください。体質に合わない場合は使用を中止してください。乳幼児の手の届かないところに保管してください。",
         "say": "「こちらは漢方専門店の有機田七人参です。田七人参の粉末だけで、添加物は入っていません。1日4〜8粒を目安にお摂りください。医薬品ではなく食品です。」",
         "dose": "1日4〜8粒を、水または白湯でお召し上がりください。"
@@ -4997,16 +4997,16 @@
     },
     "supports": {
       "en": [
-        "Organic sanchi ginseng root powder — a saponin-rich traditional root supporting smooth circulation and daily vitality; organically grown, with no additives"
+        "Organic sanchi ginseng root powder"
       ],
       "zh-Hans": [
-        "有机田七人参根粉——富含皂苷的传统根茎，帮助血液顺畅循环和日常活力；有机种植，无添加"
+        "有机田七人参根粉"
       ],
       "zh-Hant": [
-        "有機田七人參根粉——富含皂苷的傳統根莖，幫助血液順暢循環和日常活力；有機種植，無添加"
+        "有機田七人參根粉"
       ],
       "ja": [
-        "有機田七人参末 — サポニンを含む伝統的な根で、スムーズなめぐりと毎日の活力を支えます。有機栽培で、添加物は使っていません"
+        "有機田七人参末"
       ]
     }
   },
@@ -5021,56 +5021,56 @@
     "text": {
       "en": {
         "name": "NIHONDO nu GEN-SEI-JU — Ginseng Type (Reishi & Ginseng)",
-        "what": "A reishi-based traditional health food with ginseng: Nihondo's best-known formula, sold since 1981, for supporting your everyday condition and the strength to keep going on days when you feel you cannot push yourself.",
+        "what": "A reishi-based traditional health food with ginseng: Nihondo's best-known formula, sold since 1981.",
         "why": "The ginseng type of Yakunippondo's long-selling GEN-SEI-JU — reishi as the base, with otane ginseng and goji. It comes as a liquid or as granules.",
         "features": [
           "Two forms: a daily liquid, or granule tablets",
           "Reishi-based, with ginseng and goji",
           "Nihondo's long-seller since 1981"
         ],
-        "best": "For people whose everyday condition concerns them, who feel they cannot give their best.",
+        "best": "For people who want to try a long-selling Kampo-style health food.",
         "limits": "Please check the ingredients if you have allergies. If you have an illness, consult a doctor; if you take medicine, consult a doctor, pharmacist or registered seller before use. Stop and consult if you feel unwell. Keep away from infants and children. For the liquid: shake well — sediment is normal — and refrigerate after opening.",
         "say": "“This is GEN-SEI-JU, a reishi health food from a Japanese Kampo shop, sold since 1981. This is the ginseng type. It comes as a liquid or as granules. It is a food, not a medicine.”",
         "dose": "Liquid: 10mL a day, diluted in at least twice as much water or hot water. Granules: 6–12 tablets a day."
       },
       "zh-Hans": {
         "name": "药日本堂 nu 源生寿（人参型）",
-        "what": "以灵芝为基础、配合人参的传统健康食品：药日本堂自1981年以来最知名的配方，帮助维持日常状态，在觉得使不上劲的日子里给您坚持下去的力量。",
+        "what": "以灵芝为基础、配合人参的传统健康食品：药日本堂自1981年以来最知名的配方。",
         "why": "药日本堂长销产品“源生寿”的人参型——以灵芝为基础，配合御种人参和枸杞。有液体型和颗粒型两种。",
         "features": [
           "两种形态：每日液体型，或颗粒片剂型",
           "以灵芝为基础，配合人参和枸杞",
           "药日本堂自1981年的长销产品"
         ],
-        "best": "适合对自己的日常状态没有信心、想努力却使不上劲的人。",
+        "best": "适合想尝试长销的汉方风格健康食品的人。",
         "limits": "对成分过敏的人请先确认原材料。患有疾病的人请咨询医生；正在服药的人请先咨询医生、药剂师或登录贩卖者。如感觉身体不适，请停止食用并咨询。请放在婴幼儿接触不到的地方。液体型：请摇匀后使用（有沉淀是正常的），开封后冷藏。",
         "say": "“这是源生寿，日本汉方专卖店自1981年销售的灵芝健康食品。这一款是人参型，有液体型和颗粒型。它是食品，不是药品。”",
         "dose": "液体型：每日10mL，用2倍以上的水或热水稀释后饮用。颗粒型：每日6〜12粒。"
       },
       "zh-Hant": {
         "name": "藥日本堂 nu 源生壽（人參型）",
-        "what": "以靈芝為基礎、配合人參的傳統健康食品：藥日本堂自1981年以來最知名的配方，幫助維持日常狀態，在覺得使不上勁的日子裡給您堅持下去的力量。",
+        "what": "以靈芝為基礎、配合人參的傳統健康食品：藥日本堂自1981年以來最知名的配方。",
         "why": "藥日本堂長銷產品「源生壽」的人參型——以靈芝為基礎，配合御種人參和枸杞。有液體型和顆粒型兩種。",
         "features": [
           "兩種形態：每日液體型，或顆粒錠劑型",
           "以靈芝為基礎，配合人參和枸杞",
           "藥日本堂自1981年的長銷產品"
         ],
-        "best": "適合對自己的日常狀態沒有信心、想努力卻使不上勁的人。",
+        "best": "適合想嘗試長銷的漢方風格健康食品的人。",
         "limits": "對成分過敏的人請先確認原材料。患有疾病的人請諮詢醫生；正在服藥的人請先諮詢醫生、藥劑師或登錄販賣者。如感覺身體不適，請停止食用並諮詢。請放在嬰幼兒接觸不到的地方。液體型：請搖勻後使用（有沉澱是正常的），開封後冷藏。",
         "say": "“這是源生壽，日本漢方專賣店自1981年銷售的靈芝健康食品。這一款是人參型，有液體型和顆粒型。它是食品，不是藥品。”",
         "dose": "液體型：每日10mL，用2倍以上的水或熱水稀釋後飲用。顆粒型：每日6〜12粒。"
       },
       "ja": {
         "name": "源生寿（人参タイプ）（NIHONDO nu）",
-        "what": "霊芝をベースに人参を合わせた伝統の健康食品です。1981年から続く薬日本堂の代表作で、毎日のコンディションを支え、「頑張れない」と感じる日に踏ん張る力をサポートします。",
+        "what": "霊芝をベースに人参を合わせた伝統の健康食品です。1981年から続く薬日本堂の代表作です。",
         "why": "薬日本堂のロングセラー「源生寿」の人参タイプです。霊芝をベースに、おたね人参とクコを合わせています。液体タイプと粒タイプがあります。",
         "features": [
           "液体タイプと粒タイプの2形態",
           "霊芝ベース＋人参・クコ",
           "1981年からのロングセラー"
         ],
-        "best": "毎日のコンディションに自信がなく、頑張りたいのに頑張れないと感じる方に。",
+        "best": "長く愛されている和漢の健康食品を試したい方に。",
         "limits": "原材料にアレルギーのある方はご確認ください。疾病のある方は医師に、薬を服用中の方は医師・薬剤師・登録販売者に相談してからお使いください。体調に異変を感じたら使用を中止して相談してください。乳幼児の手の届かないところに保管してください。液体タイプはよく振ってお使いください（沈殿は正常です）。開封後は冷蔵してください。",
         "say": "「こちらは源生寿です。1981年から続く、漢方専門店の霊芝の健康食品で、こちらは人参タイプです。液体と粒の2タイプがあります。医薬品ではなく食品です。」",
         "dose": "液体タイプ：1日10mLを、2倍以上の水またはお湯で薄めて。粒タイプ：1日6〜12粒が目安です。"
@@ -5078,24 +5078,24 @@
     },
     "supports": {
       "en": [
-        "Reishi — the base mushroom of this formula, traditionally used to support daily condition and resilience",
-        "Otane ginseng — ginseng supporting stamina and energy for days when you feel you cannot push yourself",
-        "Goji — a traditional berry supporting daily vitality and eye care in Kampo tradition"
+        "Reishi",
+        "Otane ginseng",
+        "Goji"
       ],
       "zh-Hans": [
-        "灵芝——本配方的基础菌菇，传统上用于帮助日常状态和韧性",
-        "御种人参——帮助耐力和精力，在使不上劲的日子里给您支持",
-        "枸杞——传统浆果，在汉方传统中帮助日常活力和眼睛养护"
+        "灵芝",
+        "御种人参",
+        "枸杞"
       ],
       "zh-Hant": [
-        "靈芝——本配方的基礎菌菇，傳統上用於幫助日常狀態和韌性",
-        "御種人參——幫助耐力和精力，在使不上勁的日子裡給您支持",
-        "枸杞——傳統漿果，在漢方傳統中幫助日常活力和眼睛養護"
+        "靈芝",
+        "御種人參",
+        "枸杞"
       ],
       "ja": [
-        "霊芝 — この処方のベースとなるキノコで、毎日のコンディションと粘り強さを支えるために伝統的に使われてきました",
-        "おたね人参 — 「頑張れない」と感じる日の、スタミナと活力を支える人参です",
-        "クコ — 和漢の伝統で、毎日の活力と目のケアを支えてきた果実です"
+        "霊芝",
+        "おたね人参",
+        "クコ"
       ]
     }
   },
@@ -5167,20 +5167,20 @@
     },
     "supports": {
       "en": [
-        "Reishi — the base mushroom of this formula, traditionally used to support daily condition and resilience",
-        "Kumazasa — a traditional bamboo leaf used in Kampo tradition to support daily freshness and condition"
+        "Reishi",
+        "Kumazasa"
       ],
       "zh-Hans": [
-        "灵芝——本配方的基础菌菇，传统上用于帮助日常状态和韧性",
-        "熊笹——和汉传统中使用的竹叶，帮助日常的清爽感和状态"
+        "灵芝",
+        "熊笹"
       ],
       "zh-Hant": [
-        "靈芝——本配方的基礎菌菇，傳統上用於幫助日常狀態和韌性",
-        "熊笹——和漢傳統中使用的竹葉，幫助日常的清爽感和狀態"
+        "靈芝",
+        "熊笹"
       ],
       "ja": [
-        "霊芝 — この処方のベースとなるキノコで、毎日のコンディションと粘り強さを支えるために伝統的に使われてきました",
-        "クマ笹 — 毎日の爽やかさとコンディションを支えるために、和漢の伝統で使われてきた笹の葉です"
+        "霊芝",
+        "クマ笹"
       ]
     }
   },
@@ -5195,56 +5195,56 @@
     "text": {
       "en": {
         "name": "Yakunippondo NMN 88800 (320 capsules)",
-        "what": "A high-content NMN age-care supplement reinforced with PQQ, 5-ALA and traditional Kampo ingredients — for youthful, energetic daily vitality as you age.",
+        "what": "A high-content NMN supplement with PQQ, 5-ALA and traditional Kampo ingredients.",
         "why": "Yakunippondo's NMN in its largest presentation, with PQQ, 5-ALA, domestic red reishi and fermented Korean ginseng alongside the NMN.",
         "features": [
           "2 capsules a day",
           "With PQQ, 5-ALA and Kampo ingredients",
           "Made in Japan"
         ],
-        "best": "For people who want a full-strength NMN habit for age care, energy and beauty from inside.",
+        "best": "For people who want NMN together with PQQ and 5-ALA as a daily habit.",
         "limits": "Details are being confirmed from the package; if you are pregnant, breastfeeding or taking medicine, check with a pharmacist or registered seller before use.",
         "say": "“This is Yakunippondo's NMN supplement, with PQQ, 5-ALA and Kampo ingredients like red reishi and fermented ginseng. Two capsules a day. It is a food supplement, not a medicine.”",
         "dose": "2 capsules a day (guide amount printed on the box)."
       },
       "zh-Hans": {
         "name": "药日本堂 NMN 88800（320粒）",
-        "what": "高含量NMN年龄保养保健品，配合PQQ、5-ALA和传统和汉素材——为随着年龄增长依然保持年轻、充满活力的每一天。",
+        "what": "高含量NMN保健品，配合PQQ、5-ALA和传统和汉素材。",
         "why": "药日本堂大规格的NMN产品，在NMN之外还配合了PQQ、5-ALA、国产赤灵芝和发酵高丽参。",
         "features": [
           "每日2粒胶囊",
           "配合PQQ、5-ALA与和汉素材",
           "日本制造"
         ],
-        "best": "适合想认真养成NMN习惯、为年龄保养、活力和由内而外的美丽努力的人。",
+        "best": "适合想把NMN与PQQ、5-ALA一起作为每日习惯的人。",
         "limits": "详细内容正在向包装确认中；怀孕、哺乳期或正在服药的人，请先向药剂师或登录贩卖者咨询后再使用。",
         "say": "“这是药日本堂的NMN保健品，配合PQQ、5-ALA，以及赤灵芝、发酵人参等和汉素材。每天2粒胶囊。它是保健食品，不是药品。”",
         "dose": "每日2粒胶囊（包装上标注的参考量）。"
       },
       "zh-Hant": {
         "name": "藥日本堂 NMN 88800（320粒）",
-        "what": "高含量NMN年齡保養保健品，配合PQQ、5-ALA和傳統和漢素材——為隨著年齡增長依然保持年輕、充滿活力的每一天。",
+        "what": "高含量NMN保健品，配合PQQ、5-ALA和傳統和漢素材。",
         "why": "藥日本堂大規格的NMN產品，在NMN之外還配合了PQQ、5-ALA、國產赤靈芝和發酵高麗參。",
         "features": [
           "每日2粒膠囊",
           "配合PQQ、5-ALA與和漢素材",
           "日本製造"
         ],
-        "best": "適合想認真養成NMN習慣、為年齡保養、活力和由內而外的美麗努力的人。",
+        "best": "適合想把NMN與PQQ、5-ALA一起作為每日習慣的人。",
         "limits": "詳細內容正在向包裝確認中；懷孕、哺乳期或正在服藥的人，請先向藥劑師或登錄販賣者諮詢後再使用。",
         "say": "“這是藥日本堂的NMN保健品，配合PQQ、5-ALA，以及赤靈芝、發酵人參等和漢素材。每天2粒膠囊。它是保健食品，不是藥品。”",
         "dose": "每日2粒膠囊（包裝上標註的參考量）。"
       },
       "ja": {
         "name": "薬日本堂 NMN 88800（320粒）",
-        "what": "高含有のNMNエイジングケアサプリメントに、PQQ、5-ALAと伝統的な和漢素材を合わせました。年齢を重ねても、若々しく活力のある毎日のために。",
+        "what": "高含有のNMNに、PQQ、5-ALAと伝統的な和漢素材を合わせたサプリメントです。",
         "why": "薬日本堂のNMNの大容量タイプです。NMNに加えて、PQQ、5-ALA、国産赤霊芝、発酵高麗人参を合わせています。",
         "features": [
           "1日2カプセル目安",
           "PQQ・5-ALA・和漢素材を配合",
           "日本製"
         ],
-        "best": "エイジングケアと活力、内側からの美しさのために、NMNの習慣をしっかり取り入れたい方に。",
+        "best": "NMNにPQQや5-ALAも合わせて、毎日の習慣にしたい方に。",
         "limits": "詳細はパッケージで確認中です。妊娠中・授乳中の方、服薬中の方は、薬剤師・登録販売者に確認してからお使いください。",
         "say": "「こちらは薬日本堂のNMNサプリメントです。PQQや5-ALA、赤霊芝や発酵高麗人参などの和漢素材も入っています。1日2カプセル目安です。医薬品ではなく食品です。」",
         "dose": "1日2カプセルが目安です（箱表面の表示）。"
@@ -5252,48 +5252,48 @@
     },
     "supports": {
       "en": [
-        "NMN — the core age-care ingredient, supporting youthful daily vitality",
-        "PQQ — supports the body's energy production",
-        "5-ALA — supports daily energy production",
-        "Domestic red reishi — a traditional mushroom supporting daily condition",
-        "Fermented Korean ginseng, 6-year root — fermented ginseng supporting stamina against fatigue",
-        "Edible bird's nest — a traditional beauty ingredient supporting beauty care from inside",
-        "Citrus unshiu peel — a traditional Kampo peel supporting stomach comfort and circulation",
-        "Cistanche — the “desert ginseng”, a traditional stamina ingredient",
-        "Passionfruit seeds — a seed ingredient known for piceatannol, supporting beauty and antioxidant care"
+        "NMN",
+        "PQQ",
+        "5-ALA",
+        "Domestic red reishi",
+        "Fermented Korean ginseng, 6-year root",
+        "Edible bird's nest",
+        "Citrus unshiu peel",
+        "Cistanche",
+        "Passionfruit seeds"
       ],
       "zh-Hans": [
-        "NMN——核心的年龄保养成分，帮助保持年轻的日常活力",
-        "PQQ——帮助身体产生能量",
-        "5-ALA——帮助日常能量生成",
-        "国产赤灵芝——帮助日常状态的传统菌菇",
-        "6年根发酵高丽参——经发酵的人参，帮助对抗疲劳、维持耐力",
-        "燕窝——传统的美容素材，从内部呵护美丽",
-        "橘皮——传统和汉果皮，帮助肠胃舒适和血液循环",
-        "肉苁蓉——被称为“沙漠人参”的传统耐力素材",
-        "百香果种子——以白皮杉醇为人知的种子素材，帮助美丽和抗氧化护理"
+        "NMN",
+        "PQQ",
+        "5-ALA",
+        "国产赤灵芝",
+        "6年根发酵高丽参",
+        "燕窝",
+        "橘皮",
+        "肉苁蓉",
+        "百香果种子"
       ],
       "zh-Hant": [
-        "NMN——核心的年齡保養成分，幫助保持年輕的日常活力",
-        "PQQ——幫助身體產生能量",
-        "5-ALA——幫助日常能量生成",
-        "國產赤靈芝——幫助日常狀態的傳統菌菇",
-        "6年根發酵高麗參——經發酵的人參，幫助對抗疲勞、維持耐力",
-        "燕窩——傳統的美容素材，從內部呵護美麗",
-        "橘皮——傳統和漢果皮，幫助腸胃舒適和血液循環",
-        "肉蓯蓉——被稱為「沙漠人參」的傳統耐力素材",
-        "百香果種子——以白皮杉醇為人知的種子素材，幫助美麗和抗氧化護理"
+        "NMN",
+        "PQQ",
+        "5-ALA",
+        "國產赤靈芝",
+        "6年根發酵高麗參",
+        "燕窩",
+        "橘皮",
+        "肉蓯蓉",
+        "百香果種子"
       ],
       "ja": [
-        "NMN — エイジングケアの中心成分で、若々しい毎日の活力を支えます",
-        "PQQ — 体のエネルギーづくりを支えます",
-        "5-ALA — 毎日のエネルギーづくりを支えます",
-        "国産赤霊芝 — 毎日のコンディションを支える伝統的なキノコです",
-        "6年根発酵高麗人参 — 発酵させた高麗人参で、疲れに負けないスタミナを支えます",
-        "燕窩 — 内側からの美しさを支える、伝統的な美容素材です",
-        "橘皮 — おなかの心地よさとめぐりを支える、伝統的な和漢の果皮です",
-        "肉蓯蓉 — 「砂漠の人参」と呼ばれる、伝統的なスタミナ素材です",
-        "百香果種子 — ピセアタンノールで知られる種子素材で、美しさと抗酸化ケアを支えます"
+        "NMN",
+        "PQQ",
+        "5-ALA",
+        "国産赤霊芝",
+        "6年根発酵高麗人参",
+        "燕窩",
+        "橘皮",
+        "肉蓯蓉",
+        "百香果種子"
       ]
     }
   },

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { findBlockedClaims, isClaimCheckedField } from '@/domain/customer-info/customer-info';
 import { buildImportRows, classificationFor, importStamp, type ProductSpaceRecord } from '@/domain/customer-info/product-space';
 
 const load = (path: string) => JSON.parse(readFileSync(join(process.cwd(), path), 'utf8'));
@@ -36,6 +37,16 @@ describe('Product Space import rows', () => {
     expect(classificationFor(quasi)).toEqual({ product_type: 'other', risk_class: 'quasi_drug' });
     expect(classificationFor(byId('elixir-serum-aa'))).toEqual({ product_type: 'other', risk_class: 'quasi_drug' });
     expect(classificationFor(byId('ppt-shampoo'))).toEqual({ product_type: 'other', risk_class: null });
+  });
+
+  it('ships supplement text that the claim check would publish', () => {
+    const flagged = records
+      .filter((record) => classificationFor(record).product_type === 'supplement')
+      .flatMap((record) => buildImportRows(record)
+        .filter((row) => isClaimCheckedField(row.field_key))
+        .map((row) => ({ item: record.id, language: row.language, field: row.field_key, words: findBlockedClaims(row.body) })))
+      .filter((hit) => hit.words.length > 0);
+    expect(flagged).toEqual([]);
   });
 
   it('stamps what it wrote with a short body hash', () => {
