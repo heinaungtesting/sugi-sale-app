@@ -53,4 +53,11 @@ describe('removing an unsent tap from IndexedDB', () => {
     const store = await import('../infrastructure/queue/indexeddb-sale-queue-store');
     await expect(store.removeUnsentQueueRecord('tap', 1, Date.now())).resolves.toBe('removed');
   });
+
+  it('reports a tap another worker already saved, so the page can refresh', async () => {
+    fakeIndexedDb.records.set('tap', { idempotencyKey: 'tap', ownerUserId: 1, status: 'synced', sale: { id: 3 } });
+    const store = await import('../infrastructure/queue/indexeddb-sale-queue-store');
+    await expect(store.removeUnsentQueueRecord('tap', 1, Date.now())).resolves.toBe('synced');
+    expect(fakeIndexedDb.records.has('tap')).toBe(true);
+  });
 });

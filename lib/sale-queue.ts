@@ -450,7 +450,7 @@ async function sendEntry(entry: QueueEntry): Promise<void> {
   } finally {
     claimingKeys.delete(entry.idempotencyKey);
   }
-  if (!entries.includes(entry)) {
+  if (!entries.some((e) => e.idempotencyKey === entry.idempotencyKey)) {
     // Undone while the claim ran: never send it.
     emit();
     return;
@@ -787,6 +787,12 @@ export async function cancelUnsentEntry(idempotencyKey: string): Promise<CancelR
   if (claimingKeys.has(idempotencyKey) || (entry.status !== 'pending' && entry.status !== 'failed')) return 'in-flight';
   if (storageBackend !== 'memory') {
     const removal = await removeUnsentQueueRecord(idempotencyKey, entry.ownerUserId, Date.now());
+    if (removal === 'synced') {
+      // Another worker (the service worker or another tab) already saved it; its
+      // notice may come later, so pick the saved state up from storage now.
+      await hydratePersistedQueue();
+      return 'in-flight';
+    }
     if (removal === 'in-flight' || removal === 'unavailable') return 'in-flight';
   }
   if (claimingKeys.has(idempotencyKey)) return 'in-flight';

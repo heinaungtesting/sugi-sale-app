@@ -83,4 +83,26 @@ describe('undoQueuedTap takes back exactly one tap', () => {
       cancelUnsentEntry.mockImplementation(async (key: string) => (removeEntry(key) ? 'cancelled' : 'missing'));
     }
   });
+
+  it('keeps waiting while a background worker sends the tap, then takes back the saved sale', async () => {
+    vi.useFakeTimers();
+    try {
+      state.entries = [{ idempotencyKey: 'a', status: 'pending' }];
+      let calls = 0;
+      cancelUnsentEntry.mockImplementation(async () => {
+        calls += 1;
+        // The worker's send lands after about 3 seconds.
+        if (calls >= 6) state.entries = [{ idempotencyKey: 'a', status: 'synced', sale: { id: 4, quantity: 1 } }];
+        return 'in-flight';
+      });
+      csrfFetch.mockResolvedValue({ ok: true, status: 200 });
+      const result = undoQueuedTap('a', 1);
+      await vi.runAllTimersAsync();
+      await expect(result).resolves.toEqual({ ok: true, action: 'deleted', saleId: 4 });
+      expect(csrfFetch).toHaveBeenCalledWith('/api/sales/4', { method: 'DELETE' });
+    } finally {
+      vi.useRealTimers();
+      cancelUnsentEntry.mockImplementation(async (key: string) => (removeEntry(key) ? 'cancelled' : 'missing'));
+    }
+  });
 });
