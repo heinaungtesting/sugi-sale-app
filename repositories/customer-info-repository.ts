@@ -132,6 +132,22 @@ export async function getItemCards(itemKey: string): Promise<ItemCards | null> {
   return { product_id: source.product_id, product_name: source.product_name, cards };
 }
 
+/**
+ * Which shared product each catalogue photo belongs to, read from the published
+ * customer-info rows (the same link the product detail page uses). Returns
+ * product id → catalogue item id, keeping the lowest item id per product.
+ */
+export async function listPhotoItemKeysByProduct(): Promise<Array<{ product_id: number; item_key: string }>> {
+  const rows = await query<{ product_id: string; item_key: string }>(
+    `SELECT DISTINCT ON (pci.product_id) pci.product_id, pci.item_key
+     FROM product_customer_info pci
+     JOIN products p ON p.id = pci.product_id
+     WHERE pci.item_key <> '' AND pci.status = 'published' AND ${CARD_PRODUCT_FILTER}
+     ORDER BY pci.product_id, pci.item_key`,
+  );
+  return rows.map((row) => ({ product_id: Number(row.product_id), item_key: row.item_key }));
+}
+
 export type CustomerInfoBundle = {
   version: number;
   products: Array<{ product_id: number; cards: Partial<Record<CustomerLanguage, CustomerInfoCard[]>> }>;

@@ -33,14 +33,14 @@ export function NavigationChangePopup({ initialOpen }: Props) {
       <section className="feedback-popup navigation-change-popup" role="dialog" aria-modal="true" aria-labelledby="navigation-change-title">
         <span className="feedback-popup-kicker">新しい操作方法</span>
         <h2 id="navigation-change-title">メニューを画面下に移動しました</h2>
-        <p>片手でも使いやすいように、ホーム・履歴・全記録・ご意見のメニューが画面下に固定されました。</p>
+        <p>片手でも使いやすいように、ホーム・履歴・商品・ご意見のメニューが画面下に固定されました。</p>
         <div className="navigation-change-preview" aria-label="新しい画面下メニュー">
           <span><i className="nav-pet dog" aria-hidden="true" />ホーム</span>
           <span><i className="nav-pet cat gray" aria-hidden="true" />履歴</span>
-          <span><i className="nav-pet dog gold" aria-hidden="true" />全記録</span>
+          <span><i className="nav-pet cat" aria-hidden="true" />商品</span>
           <span><i className="nav-pet cat orange" aria-hidden="true" />ご意見</span>
         </div>
-        <p className="navigation-change-tip">どの画面でも、下のメニューからすぐに移動できます。</p>
+        <p className="navigation-change-tip">月ごとの記録は「履歴」の「月のまとめ」、端末の管理は画面上の「端末」から開けます。</p>
         <div className="feedback-popup-actions navigation-change-actions">
           <button className="feedback-primary" type="button" disabled={busy} onClick={() => void finish()}>わかりました</button>
         </div>

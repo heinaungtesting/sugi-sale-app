@@ -25,7 +25,7 @@ describe('calendar add and full logbook contract', () => {
 
     expect(page).toContain("listSearchableProducts(user.id, '', 60)");
     expect(client).toContain("fetch(`/api/products?q=${encodeURIComponent(normalizedQuery)}`");
-    expect(client).toContain('setSearchProducts(data)');
+    expect(client).toContain('setSearchProducts([...data, ...localProducts])');
     expect(client).toContain('ADD_FAMILY_PAGE_SIZE = 12');
     expect(client).toContain('allAddFamilies');
     expect(client).toContain('setVisibleFamilyLimit');
@@ -73,14 +73,14 @@ describe('calendar add and full logbook contract', () => {
     expect(logsPage).toContain('<AppHeader');
     expect(logsPage).toContain('<PageCard');
     expect(logsPage).toContain('todaySaleDate().slice(0, 7)');
-    expect(logsPage).toContain('listSalesHistory(user.id, 500, currentMonth)');
+    expect(logsPage).toContain('listSalesHistory(user.id, 1000, month)');
     expect(logsPage).toContain('const logbookTotalPoints = logs.reduce');
     expect(logsPage).toContain('const logbookTotalItems = logs.reduce');
     expect(logsPage).toContain('const logbookCategoryTotals = categoryTotals(logs)');
     expect(logsPage).toContain('const dayCategoryTotals = categoryTotals(dayLogs)');
     expect(logsPage).toContain('totalPoints={logbookTotalPoints}');
     expect(logsPage).toContain('totalItems={logbookTotalItems}');
-    expect(logsPage).toContain('summaryLabel="今月の記録"');
+    expect(logsPage).toContain("summaryLabel={isCurrentMonth ? '今月の記録'");
     expect(logsPage).toContain('pointsScopeLabel="合計"');
     expect(logsPage).toContain('今月の商品記録');
     expect(logsPage).toContain('月合計（カテゴリ別）');

@@ -10,6 +10,7 @@ import { PageCard } from '@/components/PageCard';
 import { SearchProductLogger } from '@/components/SearchProductLogger';
 import type { SearchableProduct, TodaySale } from '@/lib/sugi-domain';
 import { mergeDisplayedSales } from '@/lib/sale-display';
+import { undoQueuedTap, type UndoResult } from '@/lib/tap-undo';
 import { csrfFetch } from '@/lib/csrf-client';
 import {
   entriesForSaleDate,
@@ -36,7 +37,17 @@ type Props = {
   };
   showFeedbackPrompt: boolean;
   showNavigationPrompt: boolean;
+  photoIds?: Readonly<Record<number, string>>;
 };
+
+type LastTap = {
+  queueKey: string;
+  productName: string;
+  points: number;
+  state: 'shown' | 'undoing' | 'undone' | 'undo-failed';
+};
+
+const LAST_TAP_VISIBLE_MS = 5000;
 
 type RecentRow = TodaySale & {
   _queueKey?: string;
@@ -67,6 +78,13 @@ const copy = {
     failedBadge: 'failed',
     retryAria: 'Retry',
     dismissAria: 'Dismiss',
+    logged: 'Logged',
+    undoTap: 'Undo',
+    undoing: 'Undoing…',
+    undone: 'Undone',
+    undoFailed: 'Could not undo. Fix it in Recent today below.',
+    editOffline: 'You are offline, so this change was not saved. Try again when the signal is back.',
+    editFailed: 'Could not save the change. Please try again.',
   },
   ja: {
     recentTitle: '今日の記録',
@@ -86,16 +104,25 @@ const copy = {
     failedBadge: '失敗',
     retryAria: '再送',
     dismissAria: '取り消し',
+    logged: '記録しました',
+    undoTap: '取消',
+    undoing: '取消中…',
+    undone: '取り消しました',
+    undoFailed: '取り消せませんでした。下の「今日の記録」から修正してください。',
+    editOffline: 'オフラインのため変更は保存されていません。電波が戻ってからもう一度押してください。',
+    editFailed: '変更を保存できませんでした。もう一度お試しください。',
   },
 } satisfies Record<Language, Record<string, string>>;
 
-export function HomeShiftLoggerClient({ user, products, todayDate, today, showFeedbackPrompt, showNavigationPrompt }: Props) {
+export function HomeShiftLoggerClient({ user, products, todayDate, today, showFeedbackPrompt, showNavigationPrompt, photoIds }: Props) {
   const router = useRouter();
   const [language, setLanguage] = useState<Language>('ja');
   const [serverToday, setServerToday] = useState(today);
   const [queueSnapshot, setQueueSnapshot] = useState<QueueSnapshot>(() => getSnapshot());
   const [pointEdits, setPointEdits] = useState<Record<number, string>>({});
   const [pointError, setPointError] = useState<string | null>(null);
+  const [busySaleId, setBusySaleId] = useState<number | null>(null);
+  const [lastTap, setLastTap] = useState<LastTap | null>(null);
   const [showLinlinWelcome, setShowLinlinWelcome] = useState(false);
   const t = copy[language];
   const seenQueueKeys = useRef<Set<string>>(new Set());
@@ -226,6 +253,43 @@ export function HomeShiftLoggerClient({ user, products, todayDate, today, showFe
     setTodaySummary(sale, queueKey);
   }, [setTodaySummary]);
 
+  const handleLogged = useCallback((entry: QueueEntry) => {
+    setLastTap({ queueKey: entry.idempotencyKey, productName: entry.productName, points: entry.pointValue, state: 'shown' });
+  }, []);
+
+  useEffect(() => {
+    if (!lastTap || lastTap.state === 'undoing') return;
+    const timer = window.setTimeout(() => setLastTap(null), lastTap.state === 'undo-failed' ? 7000 : LAST_TAP_VISIBLE_MS);
+    return () => window.clearTimeout(timer);
+  }, [lastTap]);
+
+  function findSaleIdForTap(queueKey: string): number | undefined {
+    const entry = queueSnapshot.entries.find((item) => item.idempotencyKey === queueKey);
+    return entry?.sale ? Number(entry.sale.id) : undefined;
+  }
+
+  async function handleUndoTap() {
+    if (!lastTap || lastTap.state !== 'shown') return;
+    const key = lastTap.queueKey;
+    setLastTap({ ...lastTap, state: 'undoing' });
+    const saleId = findSaleIdForTap(key);
+    const row = saleId ? displayedRecent.find((item) => item.id === saleId) : undefined;
+    const result = await undoQueuedTap(key, row?.quantity).catch((): UndoResult => ({ ok: false, reason: 'failed' }));
+    if (result.ok && result.action === 'deleted' && result.saleId) {
+      const removedId = result.saleId;
+      setServerToday((current) => {
+        const removed = current.recent.find((item) => item.id === removedId);
+        return {
+          total_points: Math.max(0, current.total_points - Number(removed?.total_points ?? 0)),
+          total_items: Math.max(0, current.total_items - Number(removed?.quantity ?? 0)),
+          recent: current.recent.filter((item) => item.id !== removedId),
+        };
+      });
+    }
+    if (result.ok && result.action !== 'dropped') router.refresh();
+    setLastTap((current) => (current && current.queueKey === key ? { ...current, state: result.ok ? 'undone' : 'undo-failed' } : current));
+  }
+
   function handleRetry(key: string) {
     retryEntry(key);
   }
@@ -234,30 +298,58 @@ export function HomeShiftLoggerClient({ user, products, todayDate, today, showFe
     removeEntry(key);
   }
 
-  async function changeRecentQty(id: number, delta: number) {
-    const res = await csrfFetch(`/api/sales/${id}`, {
+  // Edits to saved rows go straight to the server, so a failure must be said out loud.
+  async function sendSaleEdit(id: number, init: RequestInit): Promise<Response | null> {
+    if (busySaleId === id) return null;
+    setPointError(null);
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setPointError(t.editOffline);
+      return null;
+    }
+    setBusySaleId(id);
+    try {
+      return await csrfFetch(`/api/sales/${id}`, init);
+    } catch {
+      setPointError(t.editOffline);
+      return null;
+    } finally {
+      setBusySaleId((current) => (current === id ? null : current));
+    }
+  }
+
+  async function changeRecentQty(id: number, delta: number): Promise<boolean> {
+    const res = await sendSaleEdit(id, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ delta }),
     });
-    if (res.ok) router.refresh();
+    if (!res) return false;
+    if (!res.ok) {
+      setPointError(t.editFailed);
+      return false;
+    }
+    router.refresh();
+    return true;
   }
 
-  async function deleteRecentSale(id: number, queueKey?: string) {
-    setPointError(null);
-    const res = await csrfFetch(`/api/sales/${id}`, { method: 'DELETE' });
-    if (res.ok || res.status === 404) {
-      setServerToday((current) => {
-        const removed = current.recent.find((item) => item.id === id);
-        return {
-          total_points: Math.max(0, current.total_points - Number(removed?.total_points ?? 0)),
-          total_items: Math.max(0, current.total_items - Number(removed?.quantity ?? 0)),
-          recent: current.recent.filter((item) => item.id !== id),
-        };
-      });
-      if (queueKey) removeEntry(queueKey);
-      router.refresh();
+  async function deleteRecentSale(id: number, queueKey?: string): Promise<boolean> {
+    const res = await sendSaleEdit(id, { method: 'DELETE' });
+    if (!res) return false;
+    if (!res.ok && res.status !== 404) {
+      setPointError(t.editFailed);
+      return false;
     }
+    setServerToday((current) => {
+      const removed = current.recent.find((item) => item.id === id);
+      return {
+        total_points: Math.max(0, current.total_points - Number(removed?.total_points ?? 0)),
+        total_items: Math.max(0, current.total_items - Number(removed?.quantity ?? 0)),
+        recent: current.recent.filter((item) => item.id !== id),
+      };
+    });
+    if (queueKey) removeEntry(queueKey);
+    router.refresh();
+    return true;
   }
 
   async function saveSalePoints(id: number, fallbackPoints: number) {
@@ -268,11 +360,12 @@ export function HomeShiftLoggerClient({ user, products, todayDate, today, showFe
       setPointError(t.pointFixError);
       return;
     }
-    const res = await csrfFetch(`/api/sales/${id}`, {
+    const res = await sendSaleEdit(id, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ point_value: nextPoints }),
     });
+    if (!res) return;
     if (!res.ok) {
       setPointError(t.pointFixError);
       return;
@@ -307,7 +400,30 @@ export function HomeShiftLoggerClient({ user, products, todayDate, today, showFe
         onLanguageChange={changeLanguage}
         activePage="home"
       />
-      <SearchProductLogger userId={user.id} products={products} language={language} setTodaySummary={setTodaySummary} onQuickAddCreated={onQuickAddCreated} />
+      <SearchProductLogger
+        userId={user.id}
+        products={products}
+        language={language}
+        setTodaySummary={setTodaySummary}
+        onQuickAddCreated={onQuickAddCreated}
+        onLogged={handleLogged}
+        photoIds={photoIds}
+      />
+      {lastTap && (
+        <div className={`tap-confirm-bar tap-confirm-${lastTap.state}`} role="status" aria-live="polite">
+          <span className="tap-confirm-text">
+            {lastTap.state === 'undone' ? t.undone : lastTap.state === 'undo-failed' ? t.undoFailed : t.logged}
+            {lastTap.state === 'shown' || lastTap.state === 'undoing' ? (
+              <strong>{lastTap.productName} ×1 · {lastTap.points}pt</strong>
+            ) : null}
+          </span>
+          {lastTap.state === 'shown' || lastTap.state === 'undoing' ? (
+            <button type="button" onClick={handleUndoTap} disabled={lastTap.state === 'undoing'}>
+              {lastTap.state === 'undoing' ? t.undoing : t.undoTap}
+            </button>
+          ) : null}
+        </div>
+      )}
       <PageCard
         title={t.recentTitle}
         description={t.recentDescription}
@@ -316,7 +432,7 @@ export function HomeShiftLoggerClient({ user, products, todayDate, today, showFe
         aria-label={t.aria}
       >
         <div className="recent-list">
-          {pointError && <div className="error">{pointError}</div>}
+          {pointError && <div className="error" role="alert">{pointError}</div>}
           {displayedRecent.length === 0 ? (
             <div className="recent-empty-state cute-empty-state">
               <span className="empty-paw empty-paw-left" aria-hidden="true" />
@@ -367,9 +483,9 @@ export function HomeShiftLoggerClient({ user, products, todayDate, today, showFe
                     </>
                   ) : !queueStatus ? (
                     <>
-                      <button aria-label={`${t.decrease} ${sale.product_name}`} onClick={() => changeRecentQty(sale.id, -1)}>−</button>
-                      <button aria-label={`${t.increase} ${sale.product_name}`} onClick={() => changeRecentQty(sale.id, 1)}>+</button>
-                      <button className="danger-soft" onClick={() => deleteRecentSale(sale.id, sale._queueKey)}>{t.remove}</button>
+                      <button aria-label={`${t.decrease} ${sale.product_name}`} disabled={busySaleId === sale.id} onClick={() => changeRecentQty(sale.id, -1)}>−</button>
+                      <button aria-label={`${t.increase} ${sale.product_name}`} disabled={busySaleId === sale.id} onClick={() => changeRecentQty(sale.id, 1)}>+</button>
+                      <button className="danger-soft" disabled={busySaleId === sale.id} onClick={() => deleteRecentSale(sale.id, sale._queueKey)}>{t.remove}</button>
                     </>
                   ) : (
                     <span className="muted" aria-hidden="true">↻</span>

@@ -4,6 +4,7 @@ import { AppHeader } from '@/components/AppHeader';
 import { AppShell } from '@/components/AppShell';
 import { PageCard } from '@/components/PageCard';
 import { ProductDetailClient } from '@/components/ProductDetailClient';
+import { ProductLogButtons } from '@/components/ProductLogButtons';
 import { currentUser } from '@/lib/auth';
 import { categoryLabel, fullSrc, getGalleryProduct } from '@/lib/product-gallery';
 import { getItemCards } from '@/repositories/customer-info-repository';
@@ -39,6 +40,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           {product.nameEn && <p lang="en">{product.nameEn}</p>}
           {product.size && <p className="product-detail-size">内容量: {product.size}</p>}
         </header>
+        {info?.product_id ? <ProductLogButtons userId={user.id} productId={info.product_id} /> : null}
         <ProductDetailClient cards={info?.cards ?? {}} />
       </PageCard>
     </AppShell>

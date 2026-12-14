@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { ConnectivityIndicator } from './ConnectivityIndicator';
 
 import { csrfFetch } from '@/lib/csrf-client';
+import { clearCatalogCache } from '@/lib/product-catalog-cache';
 const pawIcon = <span className="paw-icon" aria-hidden="true" />;
 
 type Language = 'en' | 'ja';
@@ -78,6 +79,7 @@ export function AppHeader({ user, totalPoints, totalItems, backHref, language, o
   }
 
   async function logout() {
+    await clearCatalogCache();
     await csrfFetch('/api/auth/logout', { method: 'POST' });
     router.replace('/login');
   }
@@ -101,6 +103,7 @@ export function AppHeader({ user, totalPoints, totalItems, backHref, language, o
               <button className={activeLanguage === 'en' ? 'active' : ''} onClick={() => switchLanguage('en')} type="button">English</button>
               <button className={activeLanguage === 'ja' ? 'active' : ''} onClick={() => switchLanguage('ja')} type="button">日本語</button>
             </div>
+            <Link className="header-devices-link" href="/sessions" aria-current={activePage === 'sessions' ? 'page' : undefined}>{t.sessions}</Link>
             <button className="logout" onClick={logout}><span aria-hidden="true" className="logout-pup" />{t.logout}</button>
           </div>
         </div>
@@ -113,11 +116,10 @@ export function AppHeader({ user, totalPoints, totalItems, backHref, language, o
       </header>
       <nav className="nav bottom-nav" aria-label="Main navigation">
         <Link href="/" aria-current={activePage === 'home' ? 'page' : undefined}><span className="nav-pet dog" aria-hidden="true" />{t.home}</Link>
-        <Link href="/sales" aria-current={activePage === 'sales' ? 'page' : undefined}><span className="nav-pet cat gray" aria-hidden="true" />{t.calendar}</Link>
-        <Link href="/logs" aria-current={activePage === 'logs' ? 'page' : undefined}><span className="nav-pet dog gold" aria-hidden="true" />{t.logs}</Link>
+        {/* 履歴 covers the calendar (/sales) and the monthly summary (/logs); 端末 sits in the header. */}
+        <Link href="/sales" aria-current={activePage === 'sales' || activePage === 'logs' ? 'page' : undefined}><span className="nav-pet cat gray" aria-hidden="true" />{t.calendar}</Link>
         <Link href="/products" aria-current={activePage === 'products' ? 'page' : undefined}><span className="nav-pet cat" aria-hidden="true" />{t.products}</Link>
         <Link href="/feedback" aria-current={activePage === 'feedback' ? 'page' : undefined}><span className="nav-pet cat orange" aria-hidden="true" />{t.feedback}</Link>
-        <Link href="/sessions" aria-current={activePage === 'sessions' ? 'page' : undefined}><span className="nav-pet cat gray" aria-hidden="true" />{t.sessions}</Link>
         {user.role === 'admin' && <Link href="/admin" aria-current={activePage === 'admin' ? 'page' : undefined}><span className="nav-pet cat orange" aria-hidden="true" />{t.admin}</Link>}
       </nav>
     </>

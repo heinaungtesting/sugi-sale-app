@@ -5,17 +5,19 @@ import { currentUser } from '@/lib/auth';
 import { shouldShowFeedbackPrompt } from '@/lib/sugi-feedback';
 import { shouldShowNavigationPrompt } from '@/lib/sugi-navigation-notice';
 import { listSearchableProducts, todaySaleDate, todaySummary } from '@/lib/sugi-db';
+import { loadProductPhotoIds } from '@/lib/product-photo-map';
 
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
   const user = await currentUser();
   if (!user) redirect('/login');
-  const [products, today, showFeedbackPrompt, showNavigationPrompt] = await Promise.all([
+  const [products, today, showFeedbackPrompt, showNavigationPrompt, photoIds] = await Promise.all([
     listSearchableProducts(user.id, '', 60),
     todaySummary(user.id),
     shouldShowFeedbackPrompt(user.id),
     shouldShowNavigationPrompt(user.id),
+    loadProductPhotoIds(),
   ]);
 
   return (
@@ -27,6 +29,7 @@ export default async function HomePage() {
         today={today}
         showNavigationPrompt={showNavigationPrompt}
         showFeedbackPrompt={!showNavigationPrompt && showFeedbackPrompt}
+        photoIds={photoIds}
       />
     </AppShell>
   );

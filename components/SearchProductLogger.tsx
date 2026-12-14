@@ -7,6 +7,9 @@ import { csrfFetch } from '@/lib/csrf-client';
 import { triggerTapHaptic } from '@/lib/haptics';
 import { useCustomerInfoIndex } from '@/lib/customer-info-cache';
 import { CustomerInfoButton, CustomerInfoCard } from '@/components/CustomerInfoCard';
+import { invalidateCatalog, useProductCatalog } from '@/lib/product-catalog-cache';
+import { useOnlineStatus } from '@/lib/use-online-status';
+import { thumbSrc } from '@/lib/product-gallery';
 
 type Language = 'en' | 'ja';
 
@@ -16,6 +19,10 @@ type Props = {
   language: Language;
   setTodaySummary: (sale: LoggedSaleResponse, queueKey: string) => void;
   onQuickAddCreated?: (sale: LoggedSaleResponse, queueKey: string) => void;
+  /** Called after every tap that queued a sale, so the page can confirm it and offer undo. */
+  onLogged?: (entry: QueueEntry) => void;
+  /** Shared product id → product photo id, for a small photo on the family card. */
+  photoIds?: Readonly<Record<number, string>>;
 };
 
 type LoggedSaleResponse = {
@@ -52,6 +59,9 @@ const copy = {
     quickAddPoints: 'Points',
     quickAddButton: 'Create & log',
     quickAddError: 'Could not create product',
+    quickAddOffline: 'You are offline, so new products cannot be added. Try again when the signal is back.',
+    quickAddDone: 'Added and logged',
+    offlineSearch: 'Offline: searching the products saved on this phone.',
     resultCount: 'matches',
     searching: 'Searching...',
     error: 'Could not log product',
@@ -83,6 +93,9 @@ const copy = {
     quickAddPoints: '点数',
     quickAddButton: '追加して記録',
     quickAddError: '商品を追加できませんでした',
+    quickAddOffline: 'オフラインのため新しい商品は追加できません。電波が戻ってからもう一度お試しください。',
+    quickAddDone: '追加して記録しました',
+    offlineSearch: 'オフライン中：この端末に保存した商品から検索しています。',
     resultCount: '件',
     searching: '検索中...',
     error: '記録できませんでした',
@@ -125,11 +138,11 @@ function quickAddEnqueue(entry: QueueEntry, language: Language): { sale: LoggedS
   };
 }
 
-export function SearchProductLogger({ userId, products, language, setTodaySummary, onQuickAddCreated }: Props) {
+export function SearchProductLogger({ userId, products, language, setTodaySummary, onQuickAddCreated, onLogged, photoIds }: Props) {
   const [query, setQuery] = useState('');
   const [searchProducts, setSearchProducts] = useState<SearchableProduct[]>(products);
   const [isSearching, setIsSearching] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ text: string; tone: 'success' | 'error' } | null>(null);
   const [recentlyTapped, setRecentlyTapped] = useState<string | null>(null);
   const [quickAddName, setQuickAddName] = useState('');
   const [quickAddPoints, setQuickAddPoints] = useState('');
@@ -143,6 +156,9 @@ export function SearchProductLogger({ userId, products, language, setTodaySummar
   const [showPreviousPoints, setShowPreviousPoints] = useState(false);
   const [infoProduct, setInfoProduct] = useState<{ id: number; name: string } | null>(null);
   const cardedProductIds = useCustomerInfoIndex();
+  // Full catalog cached on the phone: results show instantly and search still works offline.
+  const catalog = useProductCatalog(userId);
+  const online = useOnlineStatus();
   const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const longPressTriggered = useRef(false);
   const t = copy[language];
@@ -156,14 +172,22 @@ export function SearchProductLogger({ userId, products, language, setTodaySummar
       return;
     }
 
+    // Rank the device catalog right away; the server search then adds its fuzzy matches.
+    const localProducts = catalog ?? products;
+    setSearchProducts(localProducts);
+    if (!online) {
+      setIsSearching(false);
+      return;
+    }
+
     const controller = new AbortController();
     setIsSearching(true);
     const timer = window.setTimeout(() => {
       fetch(`/api/products?q=${encodeURIComponent(normalizedQuery)}`, { signal: controller.signal })
         .then((res) => (res.ok ? res.json() : Promise.reject(new Error('search failed'))))
-        .then((data: SearchableProduct[]) => setSearchProducts(data))
+        .then((data: SearchableProduct[]) => setSearchProducts([...data, ...localProducts]))
         .catch((error) => {
-          if (error.name !== 'AbortError') setSearchProducts(products);
+          if (error.name !== 'AbortError') setSearchProducts(localProducts);
         })
         .finally(() => {
           if (!controller.signal.aborted) setIsSearching(false);
@@ -174,7 +198,7 @@ export function SearchProductLogger({ userId, products, language, setTodaySummar
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [hasQuery, normalizedQuery, products]);
+  }, [hasQuery, normalizedQuery, products, catalog, online]);
 
   useEffect(() => {
     setQuickAddName(normalizedQuery);
@@ -183,6 +207,12 @@ export function SearchProductLogger({ userId, products, language, setTodaySummar
   useEffect(() => () => {
     if (longPressTimer.current) clearTimeout(longPressTimer.current);
   }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), toast.tone === 'error' ? 5000 : 2500);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
 
   const families = useMemo(() => {
     if (!hasQuery) return [];
@@ -214,6 +244,24 @@ export function SearchProductLogger({ userId, products, language, setTodaySummar
         available={cardedProductIds.has(target.productId)}
         productName={family.name}
         onOpen={() => setInfoProduct({ id: target.productId, name: family.name })}
+      />
+    );
+  }
+
+  // A small package photo helps new staff pick the right product; it is not a button.
+  function familyPhoto(family: ProductFamily) {
+    if (!photoIds) return null;
+    const match = family.variants.find((variant) => variant.scope !== 'private' && photoIds[variant.productId]);
+    if (!match) return null;
+    return (
+      <img
+        className="family-card-photo"
+        src={thumbSrc(photoIds[match.productId])}
+        alt=""
+        width={36}
+        height={48}
+        loading="lazy"
+        decoding="async"
       />
     );
   }
@@ -286,8 +334,9 @@ export function SearchProductLogger({ userId, products, language, setTodaySummar
     longPressTriggered.current = false;
     setLogAfterPointSave(false);
     setEditingVariant(null);
+    invalidateCatalog(userId);
     if (shouldLog) log(savedVariant, points);
-    else setToast(t.pointEditSaved);
+    else setToast({ text: t.pointEditSaved, tone: 'success' });
   }
 
   function handleVariantClick(variant: ProductVariant) {
@@ -324,6 +373,7 @@ export function SearchProductLogger({ userId, products, language, setTodaySummar
     const { sale, queueKey } = quickAddEnqueue(entry, language);
     setTodaySummary(sale, queueKey);
     setToast(null);
+    onLogged?.(entry);
   }
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
@@ -338,7 +388,11 @@ export function SearchProductLogger({ userId, products, language, setTodaySummar
     const name = quickAddName.trim();
     const points = Number(quickAddPoints);
     if (!name || !Number.isFinite(points) || points <= 0) {
-      setToast(t.quickAddError);
+      setToast({ text: t.quickAddError, tone: 'error' });
+      return;
+    }
+    if (!online) {
+      setToast({ text: t.quickAddOffline, tone: 'error' });
       return;
     }
     setIsCreatingProduct(true);
@@ -349,18 +403,28 @@ export function SearchProductLogger({ userId, products, language, setTodaySummar
     // out of order. For now we resolve the product id first, then enqueue — this keeps
     // the optimistic sale data accurate and prevents a duplicate quick-add row from
     // racing the log.
-    const res = await csrfFetch('/api/products', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        product_name: name,
-        point_value: points,
-        log: true,
-      }),
-    });
-    setIsCreatingProduct(false);
+    let res: Response | null = null;
+    try {
+      res = await csrfFetch('/api/products', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          product_name: name,
+          point_value: points,
+          log: true,
+        }),
+      });
+    } catch {
+      res = null;
+    } finally {
+      setIsCreatingProduct(false);
+    }
+    if (!res) {
+      setToast({ text: t.quickAddOffline, tone: 'error' });
+      return;
+    }
     if (!res.ok) {
-      setToast(t.quickAddError);
+      setToast({ text: t.quickAddError, tone: 'error' });
       return;
     }
     const data = await res.json() as { product?: { id: number; product_name: string; point_value: number }; sale?: LoggedSaleResponse & { idempotent_replay?: boolean } };
@@ -370,9 +434,10 @@ export function SearchProductLogger({ userId, products, language, setTodaySummar
       // knows to merge it (and so a future prune by id works).
       onQuickAddCreated?.(data.sale, `qa-${data.sale.id}`);
     }
-    setToast(null);
+    setToast({ text: t.quickAddDone, tone: 'success' });
     setQuickAddPoints('');
     setQuery(name);
+    invalidateCatalog(userId);
     try {
       const refreshed = await fetch(`/api/products?q=${encodeURIComponent(name)}`);
       if (refreshed.ok) setSearchProducts(await refreshed.json());
@@ -403,6 +468,9 @@ export function SearchProductLogger({ userId, products, language, setTodaySummar
             <span className="search-peek-cat" aria-hidden="true" />
           </div>
         </form>
+        {!online && (
+          <p className="search-offline-note" role="status">{t.offlineSearch}</p>
+        )}
         {hasQuery && (
           <div className="search-helper-row">
             <span className="result-count-pill">{isSearching ? t.searching : `${families.length}${language === 'ja' ? t.resultCount : ` ${t.resultCount}`}`}</span>
@@ -422,6 +490,7 @@ export function SearchProductLogger({ userId, products, language, setTodaySummar
           <div className="family-list search-results">
             {families.map((family, index) => (
               <section key={family.name} className={`family-card cute-family-card ${index < 2 ? 'featured-family-card' : ''}`.trim()} aria-label={family.name}>
+                {familyPhoto(family)}
                 <h3>{family.name}</h3>
                 {infoButtonFor(family)}
                 <div className="variant-grid">
@@ -492,6 +561,7 @@ export function SearchProductLogger({ userId, products, language, setTodaySummar
           <div className="family-list mostly-used-list">
             {mostlyUsedFamilies.map((family, index) => (
               <section key={family.name} className={`family-card cute-family-card ${index < 2 ? 'featured-family-card' : ''}`.trim()} aria-label={family.name}>
+                {familyPhoto(family)}
                 <h3>{family.name}</h3>
                 {infoButtonFor(family)}
                 <div className="variant-grid">
@@ -561,8 +631,8 @@ export function SearchProductLogger({ userId, products, language, setTodaySummar
       )}
 
       {toast && (
-        <div className={`toast ${t.quickAddError === toast ? 'toast-error' : 'toast-success'}`}>
-          <div>{toast}</div>
+        <div className={`toast ${toast.tone === 'error' ? 'toast-error' : 'toast-success'}`} role={toast.tone === 'error' ? 'alert' : 'status'}>
+          <div>{toast.text}</div>
         </div>
       )}
     </section>
