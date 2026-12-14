@@ -1,9 +1,9 @@
 // Usage: npm run import:product-space -- [--dry-run] --reviewer <admin username>
-// Reads data/product-space/{products,matches}.json and imports them into
-// product_customer_info on DATABASE_URL. Safe to re-run: admin edits are kept.
-import { readFileSync } from 'node:fs';
+// Reads data/product-space/{products,matches,translations}.json and imports them
+// into product_customer_info on DATABASE_URL. Safe to re-run: admin edits are kept.
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { ProductSpaceRecord } from '../../domain/customer-info/product-space';
+import { withTranslations, type ProductSpaceRecord, type ProductSpaceTranslations } from '../../domain/customer-info/product-space';
 import type { ImportReport, ProductSpaceMatch } from '../../repositories/product-space-import-repository';
 
 function argument(name: string): string | undefined {
@@ -29,7 +29,12 @@ async function main() {
   const dryRun = process.argv.includes('--dry-run');
   if (!reviewer) throw new Error('usage: npm run import:product-space -- [--dry-run] --reviewer <admin username>');
   const dir = join(process.cwd(), 'data/product-space');
-  const records = JSON.parse(readFileSync(join(dir, 'products.json'), 'utf8')) as ProductSpaceRecord[];
+  const exported = JSON.parse(readFileSync(join(dir, 'products.json'), 'utf8')) as ProductSpaceRecord[];
+  const translationsFile = join(dir, 'translations.json');
+  const translations = existsSync(translationsFile)
+    ? JSON.parse(readFileSync(translationsFile, 'utf8')) as ProductSpaceTranslations
+    : {};
+  const records = withTranslations(exported, translations);
   const matches = JSON.parse(readFileSync(join(dir, 'matches.json'), 'utf8')) as Record<string, ProductSpaceMatch>;
   // Imported after argument checks so a usage error never needs DATABASE_URL.
   const { runProductSpaceImport } = await import('../../repositories/product-space-import-repository');

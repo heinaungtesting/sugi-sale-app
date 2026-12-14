@@ -9,6 +9,12 @@ export const IMPORT_SOURCE = 'product-space-v32';
 export const PRODUCT_SPACE_LANGS = ['en', 'zh-Hans', 'zh-Hant', 'ja'] as const;
 export type ProductSpaceLang = (typeof PRODUCT_SPACE_LANGS)[number];
 
+/** Languages added after the export, from data/product-space/translations.json. */
+export const TRANSLATION_LANGS = ['ko', 'th'] as const;
+export type TranslationLang = (typeof TRANSLATION_LANGS)[number];
+export const IMPORT_LANGS = [...PRODUCT_SPACE_LANGS, ...TRANSLATION_LANGS] as const;
+export type ImportLang = (typeof IMPORT_LANGS)[number];
+
 export type ProductSpaceText = {
   name: string;
   what: string;
@@ -28,9 +34,56 @@ export type ProductSpaceRecord = {
   cat: string;
   classification: string | null;
   quasi: boolean;
-  text: Record<ProductSpaceLang, ProductSpaceText>;
-  supports: Record<ProductSpaceLang, string[]>;
+  text: Record<ProductSpaceLang, ProductSpaceText> & Partial<Record<TranslationLang, ProductSpaceText>>;
+  supports: Record<ProductSpaceLang, string[]> & Partial<Record<TranslationLang, string[]>>;
 };
+
+export type ProductSpaceTranslation = { text: ProductSpaceText; supports: string[] };
+export type ProductSpaceTranslations = Record<string, Partial<Record<TranslationLang, ProductSpaceTranslation>>>;
+
+/**
+ * Adds the reviewed ko/th translations to the export records. A translation
+ * must mirror its English source: same fields filled, same number of list
+ * lines, so nothing is added or dropped in translation.
+ */
+export function withTranslations(records: ProductSpaceRecord[], translations: ProductSpaceTranslations): ProductSpaceRecord[] {
+  const ids = new Set(records.map((record) => record.id));
+  for (const id of Object.keys(translations)) {
+    if (!ids.has(id)) throw new Error(`translations: unknown product ${id}`);
+  }
+  return records.map((record) => {
+    const extra = translations[record.id];
+    if (!extra) return record;
+    const text = { ...record.text };
+    const supports = { ...record.supports };
+    for (const language of TRANSLATION_LANGS) {
+      const translation = extra[language];
+      if (!translation) continue;
+      const problem = translationProblem(record, translation);
+      if (problem) throw new Error(`translations: ${record.id} ${language}: ${problem}`);
+      text[language] = translation.text;
+      supports[language] = translation.supports;
+    }
+    return { ...record, text, supports };
+  });
+}
+
+function translationProblem(record: ProductSpaceRecord, translation: ProductSpaceTranslation): string | null {
+  const source = record.text.en;
+  for (const key of Object.keys(source) as Array<keyof ProductSpaceText>) {
+    const from = source[key];
+    const to = translation.text[key];
+    if (Array.isArray(from)) {
+      if (!Array.isArray(to) || to.length !== from.length || to.some((line) => !line.trim())) return `${key} must have ${from.length} lines`;
+    } else if (typeof to !== 'string' || Boolean(from.trim()) !== Boolean(to.trim())) {
+      return `${key} must be ${from.trim() ? 'filled' : 'empty'} like the English text`;
+    }
+  }
+  if (translation.supports.length !== record.supports.en.length || translation.supports.some((line) => !line.trim())) {
+    return `supports must have ${record.supports.en.length} lines`;
+  }
+  return null;
+}
 
 const EXPORT_LANG: Record<string, ProductSpaceLang> = { en: 'en', sc: 'zh-Hans', tc: 'zh-Hant', ja: 'ja' };
 
@@ -142,7 +195,7 @@ export function parseProductSpaceExport(markdown: string): ProductSpaceRecord[] 
 
 // ── Import mapping ───────────────────────────────────────────────────────────
 
-export type ImportRow = { language: ProductSpaceLang; field_key: FieldKey; body: string };
+export type ImportRow = { language: ImportLang; field_key: FieldKey; body: string };
 
 const TEXT_FIELDS: Array<[keyof ProductSpaceText, FieldKey]> = [
   ['name', 'display_name'],
@@ -158,14 +211,15 @@ const TEXT_FIELDS: Array<[keyof ProductSpaceText, FieldKey]> = [
 /** One row per language and field; lists become one line per bullet; empty fields are skipped. */
 export function buildImportRows(record: ProductSpaceRecord): ImportRow[] {
   const rows: ImportRow[] = [];
-  for (const language of PRODUCT_SPACE_LANGS) {
+  for (const language of IMPORT_LANGS) {
     const text = record.text[language];
+    if (!text) continue;
     for (const [source, field_key] of TEXT_FIELDS) {
       const value = text[source];
       const body = (Array.isArray(value) ? value.join('\n') : value).trim();
       if (body) rows.push({ language, field_key, body });
     }
-    const supports = record.supports[language].join('\n').trim();
+    const supports = (record.supports[language] ?? []).join('\n').trim();
     if (supports) rows.push({ language, field_key: 'supports', body: supports });
   }
   return rows;

@@ -2,12 +2,20 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { findBlockedClaims, isClaimCheckedField } from '@/domain/customer-info/customer-info';
-import { buildImportRows, classificationFor, importStamp, type ProductSpaceRecord } from '@/domain/customer-info/product-space';
+import {
+  buildImportRows,
+  classificationFor,
+  importStamp,
+  withTranslations,
+  type ProductSpaceRecord,
+  type ProductSpaceTranslations,
+} from '@/domain/customer-info/product-space';
 
 const load = (path: string) => JSON.parse(readFileSync(join(process.cwd(), path), 'utf8'));
 const records = load('data/product-space/products.json') as ProductSpaceRecord[];
 const matches = load('data/product-space/matches.json') as Record<string, { productId: number } | { create: true }>;
 const byId = (id: string) => records.find((record) => record.id === id)!;
+const translations = load('data/product-space/translations.json') as ProductSpaceTranslations;
 
 describe('Product Space import rows', () => {
   it('turns one product into nine fields in four languages', () => {
@@ -60,5 +68,46 @@ describe('Product Space import rows', () => {
     expect(matches['arouge-lip']).toEqual({ productId: 53 });
     expect(matches['arouge-liquid']).toEqual({ productId: 53 });
     expect(matches['prieclat-serum']).toEqual({ productId: 247 });
+  });
+});
+
+describe('Korean and Thai translations', () => {
+  const translated = withTranslations(records, translations);
+
+  it('covers every product in both languages', () => {
+    expect(Object.keys(translations).sort()).toEqual(records.map((record) => record.id).sort());
+    for (const id of Object.keys(translations)) {
+      expect(translations[id].ko, `${id} ko`).toBeTruthy();
+      expect(translations[id].th, `${id} th`).toBeTruthy();
+    }
+  });
+
+  it('adds ko and th rows through the same import path', () => {
+    const rows = buildImportRows(translated.find((record) => record.id === 'guard-kowa')!);
+    expect(rows).toHaveLength(54);
+    expect(rows.filter((row) => row.language === 'ko')).toHaveLength(9);
+    expect(rows.filter((row) => row.language === 'th')).toHaveLength(9);
+    const enFeatures = rows.find((row) => row.language === 'en' && row.field_key === 'features')!.body.split('\n');
+    const koFeatures = rows.find((row) => row.language === 'ko' && row.field_key === 'features')!.body.split('\n');
+    expect(koFeatures).toHaveLength(enFeatures.length);
+  });
+
+  it('keeps supplement guide text free of blocked effect words, so nothing is held as a draft', () => {
+    for (const record of translated.filter((item) => classificationFor(item).product_type === 'supplement')) {
+      for (const row of buildImportRows(record).filter((item) => item.language === 'ko' || item.language === 'th')) {
+        if (!isClaimCheckedField(row.field_key)) continue;
+        expect(findBlockedClaims(row.body), `${record.id} ${row.language} ${row.field_key}`).toEqual([]);
+      }
+    }
+  });
+
+  it('refuses unknown products and translations that drop lines', () => {
+    expect(() => withTranslations(records, { 'no-such-product': translations['guard-kowa'] })).toThrow(/unknown product/);
+    const short = structuredClone(translations['guard-kowa']);
+    short.ko!.text.features = short.ko!.text.features.slice(1);
+    expect(() => withTranslations(records, { 'guard-kowa': short })).toThrow(/features must have/);
+    const fewer = structuredClone(translations['guard-kowa']);
+    fewer.th!.supports = fewer.th!.supports.slice(1);
+    expect(() => withTranslations(records, { 'guard-kowa': fewer })).toThrow(/supports must have/);
   });
 });

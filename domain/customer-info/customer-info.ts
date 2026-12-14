@@ -1,8 +1,8 @@
 // Pure rules for customer-facing product info cards. No I/O here so the API,
 // repository, and client cache can share one definition of "a complete card".
 
-export const CUSTOMER_LANGUAGES = ['en', 'zh-Hans', 'zh-Hant', 'ja'] as const;
-export const CONTENT_LANGUAGES = ['ja', 'en', 'zh-Hans', 'zh-Hant'] as const;
+export const CUSTOMER_LANGUAGES = ['en', 'zh-Hans', 'zh-Hant', 'ko', 'th', 'ja'] as const;
+export const CONTENT_LANGUAGES = ['ja', 'en', 'zh-Hans', 'zh-Hant', 'ko', 'th'] as const;
 /** Hermes drafts classic cards from a Japanese source into these languages only. */
 export const HERMES_LANGUAGES = ['ja', 'en', 'zh-Hans'] as const;
 export const PRODUCT_TYPES = ['medicine', 'kampo', 'supplement', 'other'] as const;
@@ -206,6 +206,8 @@ export const EFFECT_CLAIM_BLOCKLIST = [
   '肝脏', '血液循环', '血液顺畅', '疲劳', '关节', '失眠', '入睡', '睡眠不', '睡眠质量', '睡眠質量', '浮肿', '燃烧',
   '血压', '胆固醇', '排便', '肠道环境', '耐力', '滋养', '激素',
   '肝臟', '血液循環', '血液順暢', '疲勞', '關節', '浮腫', '燃燒', '血壓', '膽固醇', '腸道環境', '體力',
+  '치료', '완치', '예방', '노화 방지', '안티에이징', '면역력 강화', '면역력 증진',
+  'รักษาโรค', 'รักษาอาการ', 'หายขาด', 'ป้องกันโรค', 'ชะลอวัย', 'ต่อต้านริ้วรอย', 'เสริมภูมิคุ้มกัน', 'เพิ่มภูมิคุ้มกัน',
 ] as const;
 
 export function findBlockedClaims(text: string): string[] {
@@ -413,6 +415,62 @@ export const CARD_COPY = {
     },
     supplementNote: '本品為食品，不是藥品。',
     disclaimer: '僅供參考。請閱讀說明書，如有疑問請洽詢店員。',
+  },
+  ko: {
+    toggle: '한국어',
+    close: '닫기',
+    back: '뒤로',
+    choose: '상품을 선택하세요',
+    sections: {
+      unique_features: '제품 특징',
+      purpose: '용도',
+      risks: '위험 및 주의사항',
+      ingredients: '성분',
+      kampo_formula: '처방',
+      claim: '등록된 기능 표시',
+      what: '어떤 제품인가요',
+      why: '추천 이유',
+      features: '주요 특징',
+      best_for: '이런 분께 추천',
+      limits: '주의사항',
+      dose: '사용 방법',
+      supports: '그 밖의 성분',
+      say: '고객에게 할 말',
+    },
+    productType: { medicine: '일반의약품', kampo: '한방약', supplement: '건강식품', other: '상품' },
+    riskClass: {
+      class2: '제2류', designated2: '지정 제2류', class3: '제3류', quasi_drug: '의약부외품', food: '식품',
+    },
+    supplementNote: '이 제품은 식품이며 의약품이 아닙니다.',
+    disclaimer: '참고용 정보입니다. 첨부 설명서를 읽고, 궁금한 점은 직원에게 문의하세요.',
+  },
+  th: {
+    toggle: 'ไทย',
+    close: 'ปิด',
+    back: 'กลับ',
+    choose: 'กรุณาเลือกสินค้า',
+    sections: {
+      unique_features: 'จุดเด่นของสินค้า',
+      purpose: 'ใช้สำหรับ',
+      risks: 'ความเสี่ยงและข้อควรระวัง',
+      ingredients: 'ส่วนประกอบ',
+      kampo_formula: 'ตำรับยา',
+      claim: 'ข้อความกล่าวอ้างที่จดแจ้ง',
+      what: 'สินค้านี้คืออะไร',
+      why: 'ทำไมจึงแนะนำ',
+      features: 'จุดเด่นหลัก',
+      best_for: 'เหมาะสำหรับ',
+      limits: 'ข้อควรระวัง',
+      dose: 'วิธีใช้',
+      supports: 'ส่วนประกอบอื่น ๆ',
+      say: 'สิ่งที่บอกลูกค้า',
+    },
+    productType: { medicine: 'ยาจำหน่ายในร้านยา', kampo: 'ยาคัมโป', supplement: 'อาหารเสริม', other: 'สินค้า' },
+    riskClass: {
+      class2: 'ประเภท 2', designated2: 'ประเภท 2 (กำหนดพิเศษ)', class3: 'ประเภท 3', quasi_drug: 'กึ่งยา (quasi-drug)', food: 'อาหาร',
+    },
+    supplementNote: 'สินค้านี้เป็นอาหาร ไม่ใช่ยา',
+    disclaimer: 'ข้อมูลเพื่อการอ้างอิงเท่านั้น กรุณาอ่านเอกสารกำกับยา และสอบถามพนักงานหากไม่แน่ใจ',
   },
   ja: {
     toggle: '日本語',

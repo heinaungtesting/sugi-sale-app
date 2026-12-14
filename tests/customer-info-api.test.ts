@@ -87,7 +87,7 @@ describe('GET /api/products/[id]/customer-info', () => {
       const other = await readCard(new Request(`http://localhost/api/products/12/customer-info?lang=${lang}`), params({ id: '12' }));
       expect(other.status).toBe(200);
     }
-    const bad = await readCard(new Request('http://localhost/api/products/12/customer-info?lang=ko'), params({ id: '12' }));
+    const bad = await readCard(new Request('http://localhost/api/products/12/customer-info?lang=fr'), params({ id: '12' }));
     expect(bad.status).toBe(400);
   });
 
