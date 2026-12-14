@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Pool } from 'pg';
-import type { ProductSpaceRecord } from '@/domain/customer-info/product-space';
+import { withTranslations, type ProductSpaceRecord, type ProductSpaceTranslations } from '@/domain/customer-info/product-space';
 
 // Runs against a disposable PostgreSQL database with the migrations applied.
 // Uses its own variable (and database) because the suite TRUNCATEs products
@@ -10,7 +10,9 @@ import type { ProductSpaceRecord } from '@/domain/customer-info/product-space';
 const databaseUrl = process.env.PRODUCT_SPACE_TEST_DATABASE_URL;
 
 const all = JSON.parse(readFileSync(join(process.cwd(), 'data/product-space/products.json'), 'utf8')) as ProductSpaceRecord[];
+const translations = JSON.parse(readFileSync(join(process.cwd(), 'data/product-space/translations.json'), 'utf8')) as ProductSpaceTranslations;
 const record = (id: string) => structuredClone(all.find((candidate) => candidate.id === id)!);
+const translated = (id: string, review?: string) => withTranslations([record(id)], { [id]: { ...translations[id], review } })[0];
 
 describe.skipIf(!databaseUrl)('Product Space import (PostgreSQL)', () => {
   let pool: Pool;
@@ -39,11 +41,12 @@ describe.skipIf(!databaseUrl)('Product Space import (PostgreSQL)', () => {
     ids.supplement = await insert('テストサプリ');
     ids.privateProduct = await insert('私の商品', ids.reviewer);
 
-    const blocked = record('vc60000');
+    // A translation marked for review must land as ko/th drafts.
+    const blocked = translated('vc60000', 'wording under review');
     blocked.id = 'blocked-supp';
     blocked.text.ja.what = '病気が治るサプリです。';
     blocked.text.ja.limits = '治療中の方は医師に相談してください。';
-    records = [record('guard-kowa'), record('arouge-lip'), record('arouge-liquid'), record('kakkisei'), blocked];
+    records = [translated('guard-kowa'), record('arouge-lip'), record('arouge-liquid'), record('kakkisei'), blocked];
     matches = {
       'guard-kowa': { productId: ids.guard },
       'arouge-lip': { productId: ids.arouge },
@@ -102,6 +105,15 @@ describe.skipIf(!databaseUrl)('Product Space import (PostgreSQL)', () => {
       [ids.supplement],
     );
     expect(rows.rows).toEqual([{ field_key: 'limits', status: 'published' }, { field_key: 'what', status: 'draft' }]);
+  });
+
+  it('publishes Korean and Thai, but holds reviewed products as drafts', async () => {
+    const guardKo = await repo.getCustomerInfoCards(ids.guard, 'ko');
+    expect(guardKo).toMatchObject({ status: 'ok', items: [{ item_key: 'guard-kowa', layout: 'guide' }] });
+    expect(await count(`SELECT count(*) FROM product_customer_info WHERE product_id = $1 AND language = 'th' AND status = 'published'`, [ids.guard])).toBe(9);
+    expect(await count(`SELECT count(*) FROM product_customer_info WHERE product_id = $1 AND language IN ('ko', 'th') AND status <> 'draft'`, [ids.supplement])).toBe(0);
+    expect(await count(`SELECT count(*) FROM product_customer_info WHERE product_id = $1 AND language IN ('ko', 'th') AND status = 'draft'`, [ids.supplement])).toBeGreaterThan(0);
+    expect((await repo.getCustomerInfoCards(ids.supplement, 'ko')).status).not.toBe('ok');
   });
 
   it('re-run is idempotent and keeps admin edits', async () => {

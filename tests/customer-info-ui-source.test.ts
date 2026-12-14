@@ -72,6 +72,9 @@ describe('customer info UI contract', () => {
     const css = source('app/globals.css');
     expect(css).toMatch(/\[lang="zh-Hant"\][^{]*\{ font-family: "Noto Sans TC"/);
     expect(css).toContain('.customer-info-picker');
+    expect(css).toContain('"Noto Sans KR"');
+    expect(css).toContain('"Noto Sans Thai"');
+    expect(css).toMatch(/\.customer-info-toggle \{[^}]*flex-wrap: wrap/s);
     expect(css).toContain('.customer-info-say');
   });
 
@@ -96,6 +99,8 @@ describe('customer info UI contract', () => {
   it('admin review groups by item and labels guide fields', () => {
     const admin = source('components/AdminCustomerInfoClient.tsx');
     expect(admin).toContain("'zh-Hant': '繁體中文'");
+    expect(admin).toContain("ko: '한국어'");
+    expect(admin).toContain("th: 'ไทย'");
     expect(admin).toContain('接客フレーズ');
     expect(admin).toContain('isClaimCheckedField(row.field_key)');
     expect(admin).toMatch(/`\$\{row\.item_key\}:\$\{row\.language\}:\$\{row\.field_key\}`/);

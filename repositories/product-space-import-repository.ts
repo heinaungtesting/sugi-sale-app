@@ -135,6 +135,7 @@ export async function runProductSpaceImport(input: ImportInput): Promise<ImportR
         const words = importRequiresClaimBlocklist(productType) && isClaimCheckedField(row.field_key)
           ? findBlockedClaims(row.body)
           : [];
+        if (row.review) words.push(`held for review: ${row.review}`);
         const status = words.length > 0 ? 'draft' : 'published';
 
         const existing = await client.query<{ id: string; body: string; generated_by: string; prompt_version: string | null }>(

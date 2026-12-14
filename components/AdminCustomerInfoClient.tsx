@@ -56,7 +56,7 @@ const FIELD_LABELS: Record<FieldKey, string> = {
   say: '接客フレーズ',
 };
 
-const LANGUAGE_LABELS: Record<ContentLanguage, string> = { ja: '日本語', en: 'English', 'zh-Hans': '简体中文', 'zh-Hant': '繁體中文' };
+const LANGUAGE_LABELS: Record<ContentLanguage, string> = { ja: '日本語', en: 'English', 'zh-Hans': '简体中文', 'zh-Hant': '繁體中文', ko: '한국어', th: 'ไทย' };
 const STATUS_LABELS: Record<RowStatus, string> = { draft: '下書き', published: '公開中', rejected: '差し戻し', stale: '要再確認' };
 const ERROR_LABELS: Record<string, string> = {
   ja_not_published: '先に日本語の原文を承認してください。',

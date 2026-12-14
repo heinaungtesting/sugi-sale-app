@@ -103,7 +103,7 @@ describe('guide cards and items', () => {
   });
 
   it('every language has copy for every section', () => {
-    expect(CUSTOMER_LANGUAGES).toEqual(['en', 'zh-Hans', 'zh-Hant', 'ja']);
+    expect(CUSTOMER_LANGUAGES).toEqual(['en', 'zh-Hans', 'zh-Hant', 'ko', 'th', 'ja']);
     expect(GUIDE_SECTION_ORDER).toEqual(['what', 'why', 'features', 'best_for', 'limits', 'dose', 'supports', 'say']);
     for (const language of CUSTOMER_LANGUAGES) {
       for (const key of [...CARD_SECTION_ORDER, ...GUIDE_SECTION_ORDER]) {
@@ -113,6 +113,8 @@ describe('guide cards and items', () => {
       expect(CARD_COPY[language].choose).toBeTruthy();
     }
     expect(CARD_COPY['zh-Hant'].toggle).toBe('繁體');
+    expect(CARD_COPY.ko.toggle).toBe('한국어');
+    expect(CARD_COPY.th.toggle).toBe('ไทย');
     expect(badgeText({ language: 'ja', product_type: 'medicine', risk_class: 'class3' })).toContain('第3類');
   });
 });
@@ -197,6 +199,16 @@ describe('ingest validation', () => {
     expect(validateIngestPayload({ ...valid, rows: [{ ...valid.rows[0], language: 'ko' }] }).ok).toBe(false);
     expect(validateIngestPayload({ ...valid, rows: [{ ...valid.rows[1], ja_source_hash: undefined }] })).toEqual({ ok: false, error: 'translations require ja_source_hash' });
     expect(validateIngestPayload({ ...valid, rows: [valid.rows[0], valid.rows[0]] }).ok).toBe(false);
+  });
+  it('blocks Korean and Thai effect claims outside caution fields', () => {
+    expect(findBlockedClaims('면역력 강화에 좋아요')).not.toEqual([]);
+    expect(findBlockedClaims('ช่วยเสริมภูมิคุ้มกัน')).not.toEqual([]);
+    expect(findBlockedClaims('관절과 혈류를 위해')).toEqual(expect.arrayContaining(['관절', '혈류']));
+    expect(findBlockedClaims('ช่วยการนอนหลับและบำรุงตับ')).toEqual(expect.arrayContaining(['นอนหลับ', 'ตับ']));
+    expect(findBlockedClaims('눈의 피로가 신경 쓰이는 분')).not.toEqual([]);
+    expect(findBlockedClaims('피로인산철과 헴철')).toEqual([]);
+    expect(findBlockedClaims('시간을 들여 천천히')).toEqual([]);
+    expect(findBlockedClaims('เถาเลือดไก่และเปลือกส้ม')).toEqual([]);
   });
   it('Hermes ingest refuses guide fields and Traditional Chinese', () => {
     expect(validateIngestPayload({ ...valid, rows: [{ ...valid.rows[1], language: 'zh-Hant' }] })).toEqual({ ok: false, error: 'invalid language' });

@@ -55,3 +55,17 @@ describe('Product Space content migration', () => {
     expect(migration).not.toMatch(/^\s*(?:INSERT|DELETE)\b/im);
   });
 });
+
+describe('Korean and Thai content migration', () => {
+  it('only widens the language check to ko and th', () => {
+    const migration = readFileSync(
+      join(process.cwd(), 'prisma/migrations/20261214_customer_info_ko_th/migration.sql'),
+      'utf8',
+    );
+    expect(migration).toMatch(/^BEGIN;/m);
+    expect(migration).toMatch(/^COMMIT;/m);
+    expect(migration).toContain('DROP CONSTRAINT IF EXISTS "product_customer_info_language_check"');
+    expect(migration).toContain(`('ja', 'en', 'zh-Hans', 'zh-Hant', 'ko', 'th')`);
+    expect(migration).not.toMatch(/^\s*(?:INSERT|UPDATE|DELETE|DROP TABLE|TRUNCATE)\b/im);
+  });
+});

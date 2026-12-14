@@ -8,8 +8,8 @@ function withStored(value: string | null) {
 describe('remembered card language', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it('returns any of the four card languages', () => {
-    for (const language of ['en', 'zh-Hans', 'zh-Hant', 'ja']) {
+  it('returns any of the six card languages', () => {
+    for (const language of ['en', 'zh-Hans', 'zh-Hant', 'ko', 'th', 'ja']) {
       withStored(language);
       expect(readCardLanguage()).toBe(language);
     }
