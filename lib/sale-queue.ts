@@ -17,7 +17,7 @@
 // This module is client-only. It must never be imported by server code.
 
 import type { TodaySale } from './sugi-domain';
-import { claimQueueRecord, finalizeQueueRecord, loadLegacyQueueRecords, loadQueueRecords, queueStorageBackend, saveQueueRecords } from '../infrastructure/queue/indexeddb-sale-queue-store';
+import { claimQueueRecord, finalizeQueueRecord, removeUnsentQueueRecord, loadLegacyQueueRecords, loadQueueRecords, queueStorageBackend, saveQueueRecords } from '../infrastructure/queue/indexeddb-sale-queue-store';
 import { reportQueueTelemetry } from '../infrastructure/queue/queue-telemetry';
 import { csrfFetch } from './csrf-client';
 
@@ -430,18 +430,36 @@ async function finalizeEntry(entry: QueueEntry, heldPersistentLease: boolean): P
   emit();
 }
 
+/** Taps this page is claiming for sending right now (between the claim's start and its answer). */
+const claimingKeys = new Set<string>();
+
 async function sendEntry(entry: QueueEntry): Promise<void> {
   if (entry.status === 'synced') return;
   if (entry.ownerUserId !== activeUserId) return;
-  const claimed = await claimQueueRecord(
-    entry.idempotencyKey,
-    entry.ownerUserId,
-    PAGE_QUEUE_OWNER,
-    Date.now(),
-    QUEUE_LEASE_MS,
-  );
+  // Marked before the claim starts, so an undo can see the tap is about to be sent.
+  claimingKeys.add(entry.idempotencyKey);
+  let claimed: Awaited<ReturnType<typeof claimQueueRecord>>;
+  try {
+    claimed = await claimQueueRecord(
+      entry.idempotencyKey,
+      entry.ownerUserId,
+      PAGE_QUEUE_OWNER,
+      Date.now(),
+      QUEUE_LEASE_MS,
+    );
+  } finally {
+    claimingKeys.delete(entry.idempotencyKey);
+  }
+  if (!entries.includes(entry)) {
+    // Undone while the claim ran: never send it.
+    emit();
+    return;
+  }
   if (!claimed) {
-    if (storageBackend !== 'memory') return;
+    if (storageBackend !== 'memory') {
+      emit();
+      return;
+    }
     entry.status = 'sending';
   } else {
     Object.assign(entry, claimed);
@@ -752,6 +770,33 @@ export function retryEntry(idempotencyKey: string): boolean {
   return true;
 }
 
+/** True while this page is claiming the tap for sending. */
+export function isClaiming(idempotencyKey: string): boolean {
+  return claimingKeys.has(idempotencyKey);
+}
+
+export type CancelResult = 'cancelled' | 'in-flight' | 'missing';
+
+/**
+ * Take back a tap that has not been sent. Refuses while this page or another
+ * worker is sending it, so an undo can never race a send.
+ */
+export async function cancelUnsentEntry(idempotencyKey: string): Promise<CancelResult> {
+  const entry = entries.find((e) => e.idempotencyKey === idempotencyKey);
+  if (!entry) return 'missing';
+  if (claimingKeys.has(idempotencyKey) || (entry.status !== 'pending' && entry.status !== 'failed')) return 'in-flight';
+  if (storageBackend !== 'memory') {
+    const removal = await removeUnsentQueueRecord(idempotencyKey, entry.ownerUserId, Date.now());
+    if (removal === 'in-flight' || removal === 'unavailable') return 'in-flight';
+  }
+  if (claimingKeys.has(idempotencyKey)) return 'in-flight';
+  const current = entries.find((e) => e.idempotencyKey === idempotencyKey);
+  if (!current) return 'missing';
+  if (current.status !== 'pending' && current.status !== 'failed') return 'in-flight';
+  removeEntry(idempotencyKey);
+  return 'cancelled';
+}
+
 /** Remove an entry from the queue (e.g. user manually undoes it). */
 export function removeEntry(idempotencyKey: string): boolean {
   const before = entries.length;
@@ -785,6 +830,7 @@ export function pruneSyncedToServerIds(serverIds: ReadonlySet<number>): number {
 
 /** Test-only: reset module state. Not for production use. */
 export function __resetForTests(): void {
+  claimingKeys.clear();
   if (drainTimer) {
     clearTimeout(drainTimer);
     drainTimer = null;

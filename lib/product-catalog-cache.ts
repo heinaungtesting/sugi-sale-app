@@ -64,20 +64,34 @@ export async function readCachedCatalog(userId: number): Promise<CatalogRecord |
   return null;
 }
 
+/** Bumped by every invalidation, so a fetch that started before a change can't pass as fresh. */
+const generations = new Map<number, number>();
+/** Bumped on logout, so a fetch that was running then is never written back. */
+let cacheEpoch = 0;
+
 /** Downloads the catalog when it is missing or older than the sync interval. */
 export function syncCatalog(userId: number, options: { force?: boolean } = {}): Promise<SearchableProduct[] | null> {
   const running = inFlight.get(userId);
-  if (running) return running;
+  if (running) {
+    if (!options.force) return running;
+    // The running fetch may predate the change that forced this sync: fetch again once it ends.
+    return running.then(() => syncCatalog(userId, { force: true }));
+  }
   const task = (async () => {
     try {
       const cached = await readCachedCatalog(userId);
       if (!options.force && cached && Date.now() - cached.syncedAt < SYNC_INTERVAL_MS) return cached.products;
       if (typeof navigator !== 'undefined' && navigator.onLine === false) return cached?.products ?? null;
+      const generation = generations.get(userId) ?? 0;
+      const epoch = cacheEpoch;
       const response = await fetch(CATALOG_URL, { cache: 'no-store', credentials: 'same-origin' });
       if (!response.ok) return cached?.products ?? null;
       const products = await response.json() as SearchableProduct[];
       if (!Array.isArray(products)) return cached?.products ?? null;
-      const record: CatalogRecord = { user_id: userId, products, syncedAt: Date.now() };
+      if (epoch !== cacheEpoch) return null;
+      // A change made while this fetch ran leaves the result marked stale, so the next sync refetches.
+      const stale = (generations.get(userId) ?? 0) !== generation;
+      const record: CatalogRecord = { user_id: userId, products, syncedAt: stale ? 0 : Date.now() };
       memory.set(userId, record);
       try {
         await (await db()).put('catalogs', record);
@@ -98,6 +112,7 @@ export function syncCatalog(userId: number, options: { force?: boolean } = {}): 
 
 /** Call after a product's points change or a quick-add, so the next search sees it. */
 export function invalidateCatalog(userId: number): void {
+  generations.set(userId, (generations.get(userId) ?? 0) + 1);
   const cached = memory.get(userId);
   if (cached) memory.set(userId, { ...cached, syncedAt: 0 });
   void syncCatalog(userId, { force: true });
@@ -105,6 +120,7 @@ export function invalidateCatalog(userId: number): void {
 
 /** Removes every stored catalog; used on logout so the next account starts clean. */
 export async function clearCatalogCache(): Promise<void> {
+  cacheEpoch += 1;
   memory.clear();
   try {
     await (await db()).clear('catalogs');

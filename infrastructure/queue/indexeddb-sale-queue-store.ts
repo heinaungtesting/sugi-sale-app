@@ -158,6 +158,39 @@ export async function claimQueueRecord(
   }
 }
 
+export type UnsentRemoval = 'removed' | 'absent' | 'in-flight' | 'unavailable';
+
+/**
+ * Delete a tap that has not been sent, in the same kind of transaction a claim
+ * uses, so the two cannot interleave: once a sender holds a live lease the tap
+ * is left alone, and once it is deleted no sender can claim it.
+ */
+export async function removeUnsentQueueRecord(
+  idempotencyKey: string,
+  ownerUserId: number,
+  now: number,
+): Promise<UnsentRemoval> {
+  try {
+    const db = await openQueueDb();
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    const current = await tx.store.get(idempotencyKey);
+    if (!current || Number(current.ownerUserId) !== ownerUserId) {
+      await tx.done;
+      return 'absent';
+    }
+    const leased = Boolean(current.leaseOwner) && Number(current.leaseExpiresAt ?? 0) > now;
+    if (current.status === 'synced' || (current.status === 'sending' && leased)) {
+      await tx.done;
+      return 'in-flight';
+    }
+    await tx.store.delete(idempotencyKey);
+    await tx.done;
+    return 'removed';
+  } catch {
+    return 'unavailable';
+  }
+}
+
 /**
  * Persist a page worker's final result and release its lease in one transaction.
  * This avoids a stale `sending` record winning over the page's completed state.
