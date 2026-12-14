@@ -12,7 +12,7 @@ const databaseUrl = process.env.PRODUCT_SPACE_TEST_DATABASE_URL;
 const all = JSON.parse(readFileSync(join(process.cwd(), 'data/product-space/products.json'), 'utf8')) as ProductSpaceRecord[];
 const translations = JSON.parse(readFileSync(join(process.cwd(), 'data/product-space/translations.json'), 'utf8')) as ProductSpaceTranslations;
 const record = (id: string) => structuredClone(all.find((candidate) => candidate.id === id)!);
-const translated = (id: string) => withTranslations([record(id)], { [id]: translations[id] })[0];
+const translated = (id: string, review?: string) => withTranslations([record(id)], { [id]: { ...translations[id], review } })[0];
 
 describe.skipIf(!databaseUrl)('Product Space import (PostgreSQL)', () => {
   let pool: Pool;
@@ -41,8 +41,8 @@ describe.skipIf(!databaseUrl)('Product Space import (PostgreSQL)', () => {
     ids.supplement = await insert('テストサプリ');
     ids.privateProduct = await insert('私の商品', ids.reviewer);
 
-    // vc60000's ko/th is held for 薬機法 review, so those rows must land as drafts.
-    const blocked = translated('vc60000');
+    // A translation marked for review must land as ko/th drafts.
+    const blocked = translated('vc60000', 'wording under review');
     blocked.id = 'blocked-supp';
     blocked.text.ja.what = '病気が治るサプリです。';
     blocked.text.ja.limits = '治療中の方は医師に相談してください。';

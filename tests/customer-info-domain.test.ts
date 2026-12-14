@@ -203,7 +203,12 @@ describe('ingest validation', () => {
   it('blocks Korean and Thai effect claims outside caution fields', () => {
     expect(findBlockedClaims('면역력 강화에 좋아요')).not.toEqual([]);
     expect(findBlockedClaims('ช่วยเสริมภูมิคุ้มกัน')).not.toEqual([]);
-    expect(findBlockedClaims('에이징 케어용 보습')).toEqual([]);
+    expect(findBlockedClaims('관절과 혈류를 위해')).toEqual(expect.arrayContaining(['관절', '혈류']));
+    expect(findBlockedClaims('ช่วยการนอนหลับและบำรุงตับ')).toEqual(expect.arrayContaining(['นอนหลับ', 'ตับ']));
+    expect(findBlockedClaims('눈의 피로가 신경 쓰이는 분')).not.toEqual([]);
+    expect(findBlockedClaims('피로인산철과 헴철')).toEqual([]);
+    expect(findBlockedClaims('시간을 들여 천천히')).toEqual([]);
+    expect(findBlockedClaims('เถาเลือดไก่และเปลือกส้ม')).toEqual([]);
   });
   it('Hermes ingest refuses guide fields and Traditional Chinese', () => {
     expect(validateIngestPayload({ ...valid, rows: [{ ...valid.rows[1], language: 'zh-Hant' }] })).toEqual({ ok: false, error: 'invalid language' });

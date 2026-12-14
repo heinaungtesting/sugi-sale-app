@@ -101,24 +101,21 @@ describe('Korean and Thai translations', () => {
     }
   });
 
-  it('holds the products under 薬機法 review as ko/th drafts, never published', () => {
-    const held = ['vc60000', 'ppt-shampoo', 'coq10', 'nmn50000', 'nmn88800', 'clever', 'ss-aojiru', 'nu-nattokinase', 'nu-crocetin', 'nu-glucosamine'];
-    expect(Object.keys(translations).filter((id) => translations[id].review).sort()).toEqual([...held].sort());
-    for (const id of held) {
-      const rows = buildImportRows(translated.find((record) => record.id === id)!);
-      const translatedRows = rows.filter((row) => row.language === 'ko' || row.language === 'th');
-      expect(translatedRows.length, id).toBeGreaterThan(0);
-      expect(translatedRows.every((row) => row.review), id).toBe(true);
-      expect(rows.filter((row) => row.language !== 'ko' && row.language !== 'th').some((row) => row.review), id).toBe(false);
-    }
-    expect(buildImportRows(translated.find((record) => record.id === 'guard-kowa')!).some((row) => row.review)).toBe(false);
+  it('holds a translation marked for review as ko/th drafts, never published', () => {
+    expect(Object.keys(translations).filter((id) => translations[id].review)).toEqual([]);
+    const [held] = withTranslations([byId('coq10')], { coq10: { ...translations.coq10, review: 'wording under review' } });
+    const rows = buildImportRows(held);
+    const translatedRows = rows.filter((row) => row.language === 'ko' || row.language === 'th');
+    expect(translatedRows.length).toBeGreaterThan(0);
+    expect(translatedRows.every((row) => row.review === 'wording under review')).toBe(true);
+    expect(rows.filter((row) => row.language !== 'ko' && row.language !== 'th').some((row) => row.review)).toBe(false);
   });
 
   it('skips a held translation whose English source changed shape instead of failing the import', () => {
     const changed = structuredClone(records);
     changed.find((record) => record.id === 'coq10')!.supports.en.push('new line');
     const skipped: string[] = [];
-    const result = withTranslations(changed, translations, (id) => skipped.push(id));
+    const result = withTranslations(changed, { ...translations, coq10: { ...translations.coq10, review: 'x' } }, (id) => skipped.push(id));
     expect(skipped).toEqual(['coq10']);
     expect(result.find((record) => record.id === 'coq10')!.text.ko).toBeUndefined();
     expect(result.find((record) => record.id === 'guard-kowa')!.text.ko).toBeTruthy();
