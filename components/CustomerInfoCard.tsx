@@ -29,7 +29,7 @@ async function fetchCards(productId: number): Promise<Cards> {
   return cards;
 }
 
-function Section({ field, card }: { field: Exclude<FieldKey, 'display_name'>; card: Card }) {
+export function CustomerInfoSection({ field, card }: { field: Exclude<FieldKey, 'display_name'>; card: Card }) {
   const body = card.fields[field];
   if (!body) return null;
   const copy = CARD_COPY[card.language];
@@ -158,7 +158,7 @@ export function CustomerInfoCard({ productId, productName, onClose }: { productI
               <p className="customer-info-badge">{badgeText(card)}</p>
             </header>
             {(card.layout === 'guide' ? GUIDE_SECTION_ORDER : CARD_SECTION_ORDER).map((field) => (
-              <Section key={field} field={field} card={card} />
+              <CustomerInfoSection key={field} field={field} card={card} />
             ))}
             {card.product_type === 'supplement' && <p className="customer-info-note">{copy.supplementNote}</p>}
             <footer className="customer-info-disclaimer">{copy.disclaimer}</footer>

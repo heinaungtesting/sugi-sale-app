@@ -98,6 +98,40 @@ export async function getCustomerInfoCards(productId: number, language: Customer
   return { status: 'ok', items };
 }
 
+export type ItemCards = {
+  product_id: number;
+  product_name: string;
+  /** The item's published card per language; a language without one is left out. */
+  cards: Partial<Record<CustomerLanguage, CustomerInfoCard>>;
+};
+
+/**
+ * The published cards for one catalogue item (Product Space export id), for
+ * the product gallery. Same filters as the ⓘ card: active shared products and
+ * published rows only, so drafts held for review never show here.
+ */
+export async function getItemCards(itemKey: string): Promise<ItemCards | null> {
+  const owner = await queryOne<{ product_id: string }>(
+    `SELECT pci.product_id
+     FROM product_customer_info pci
+     JOIN products p ON p.id = pci.product_id
+     WHERE pci.item_key = $1 AND pci.status = 'published' AND ${CARD_PRODUCT_FILTER}
+     ORDER BY pci.product_id
+     LIMIT 1`,
+    [itemKey],
+  );
+  if (!owner) return null;
+  const [source] = await loadCardSources([Number(owner.product_id)]);
+  if (!source) return null;
+  const byLanguage = buildCards(source);
+  const cards: Partial<Record<CustomerLanguage, CustomerInfoCard>> = {};
+  for (const [language, items] of Object.entries(byLanguage) as [CustomerLanguage, CustomerInfoCard[]][]) {
+    const card = items.find((item) => item.item_key === itemKey);
+    if (card) cards[language] = card;
+  }
+  return { product_id: source.product_id, product_name: source.product_name, cards };
+}
+
 export type CustomerInfoBundle = {
   version: number;
   products: Array<{ product_id: number; cards: Partial<Record<CustomerLanguage, CustomerInfoCard[]>> }>;
