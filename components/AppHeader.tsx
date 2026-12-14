@@ -9,7 +9,7 @@ import { csrfFetch } from '@/lib/csrf-client';
 const pawIcon = <span className="paw-icon" aria-hidden="true" />;
 
 type Language = 'en' | 'ja';
-type ActivePage = 'home' | 'sales' | 'logs' | 'feedback' | 'sessions' | 'admin';
+type ActivePage = 'home' | 'sales' | 'logs' | 'products' | 'feedback' | 'sessions' | 'admin';
 
 type Props = {
   user: { id: number; displayName: string; role?: string };
@@ -32,6 +32,7 @@ const copy = {
     home: 'Home',
     calendar: 'Calendar',
     logs: 'All logs',
+    products: 'Products',
     feedback: 'Feedback',
     sessions: 'Devices',
     admin: 'Admin',
@@ -48,6 +49,7 @@ const copy = {
     home: 'ホーム',
     calendar: '履歴',
     logs: '全記録',
+    products: '商品',
     feedback: 'ご意見',
     sessions: '端末',
     admin: '管理',
@@ -113,6 +115,7 @@ export function AppHeader({ user, totalPoints, totalItems, backHref, language, o
         <Link href="/" aria-current={activePage === 'home' ? 'page' : undefined}><span className="nav-pet dog" aria-hidden="true" />{t.home}</Link>
         <Link href="/sales" aria-current={activePage === 'sales' ? 'page' : undefined}><span className="nav-pet cat gray" aria-hidden="true" />{t.calendar}</Link>
         <Link href="/logs" aria-current={activePage === 'logs' ? 'page' : undefined}><span className="nav-pet dog gold" aria-hidden="true" />{t.logs}</Link>
+        <Link href="/products" aria-current={activePage === 'products' ? 'page' : undefined}><span className="nav-pet cat" aria-hidden="true" />{t.products}</Link>
         <Link href="/feedback" aria-current={activePage === 'feedback' ? 'page' : undefined}><span className="nav-pet cat orange" aria-hidden="true" />{t.feedback}</Link>
         <Link href="/sessions" aria-current={activePage === 'sessions' ? 'page' : undefined}><span className="nav-pet cat gray" aria-hidden="true" />{t.sessions}</Link>
         {user.role === 'admin' && <Link href="/admin" aria-current={activePage === 'admin' ? 'page' : undefined}><span className="nav-pet cat orange" aria-hidden="true" />{t.admin}</Link>}
