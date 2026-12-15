@@ -3723,6 +3723,8 @@ button:active { transform: scale(.97); }
 .customer-info-note { font-weight: 700; }
 .customer-info-section ul { margin: 0; padding-left: 1.2em; }
 .customer-info-section li + li { margin-top: 6px; }
+.customer-info-sources a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
+.customer-info-sources li { font-size: .9em; }
 .customer-info-limits { border-left: 4px solid #b45309; padding-left: 12px; }
 .customer-info-say-quote {
   margin: 0;

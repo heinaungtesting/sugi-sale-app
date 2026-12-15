@@ -18,9 +18,9 @@ const byId = (id: string) => records.find((record) => record.id === id)!;
 const translations = load('data/product-space/translations.json') as ProductSpaceTranslations;
 
 describe('Product Space import rows', () => {
-  it('turns one product into nine fields in four languages', () => {
+  it('turns one product into ten fields in four languages', () => {
     const rows = buildImportRows(byId('guard-kowa'));
-    expect(rows).toHaveLength(36);
+    expect(rows).toHaveLength(40);
     const features = rows.find((row) => row.language === 'en' && row.field_key === 'features')!;
     expect(features.body.split('\n')).toHaveLength(12);
     expect(rows.find((row) => row.language === 'zh-Hant' && row.field_key === 'display_name')?.body).toBe('The Guard Kowa 整腸片 α³+');
@@ -84,9 +84,9 @@ describe('Korean and Thai translations', () => {
 
   it('adds ko and th rows through the same import path', () => {
     const rows = buildImportRows(translated.find((record) => record.id === 'guard-kowa')!);
-    expect(rows).toHaveLength(54);
-    expect(rows.filter((row) => row.language === 'ko')).toHaveLength(9);
-    expect(rows.filter((row) => row.language === 'th')).toHaveLength(9);
+    expect(rows).toHaveLength(60);
+    expect(rows.filter((row) => row.language === 'ko')).toHaveLength(10);
+    expect(rows.filter((row) => row.language === 'th')).toHaveLength(10);
     const enFeatures = rows.find((row) => row.language === 'en' && row.field_key === 'features')!.body.split('\n');
     const koFeatures = rows.find((row) => row.language === 'ko' && row.field_key === 'features')!.body.split('\n');
     expect(koFeatures).toHaveLength(enFeatures.length);

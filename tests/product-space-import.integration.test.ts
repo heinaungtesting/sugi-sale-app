@@ -115,7 +115,7 @@ const ADMIN = { medicineDetail: true };
   it('publishes Korean and Thai, but holds reviewed products as drafts', async () => {
     const guardKo = await repo.getCustomerInfoCards(ids.guard, 'ko', ADMIN);
     expect(guardKo).toMatchObject({ status: 'ok', items: [{ item_key: 'guard-kowa', layout: 'guide' }] });
-    expect(await count(`SELECT count(*) FROM product_customer_info WHERE product_id = $1 AND language = 'th' AND status = 'published'`, [ids.guard])).toBe(9);
+    expect(await count(`SELECT count(*) FROM product_customer_info WHERE product_id = $1 AND language = 'th' AND status = 'published'`, [ids.guard])).toBe(10);
     expect(await count(`SELECT count(*) FROM product_customer_info WHERE product_id = $1 AND language IN ('ko', 'th') AND status <> 'draft'`, [ids.supplement])).toBe(0);
     expect(await count(`SELECT count(*) FROM product_customer_info WHERE product_id = $1 AND language IN ('ko', 'th') AND status = 'draft'`, [ids.supplement])).toBeGreaterThan(0);
     expect((await repo.getCustomerInfoCards(ids.supplement, 'ko', ADMIN)).status).not.toBe('ok');

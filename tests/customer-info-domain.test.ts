@@ -104,7 +104,7 @@ describe('guide cards and items', () => {
 
   it('every language has copy for every section', () => {
     expect(CUSTOMER_LANGUAGES).toEqual(['en', 'zh-Hans', 'zh-Hant', 'ko', 'th', 'ja']);
-    expect(GUIDE_SECTION_ORDER).toEqual(['what', 'why', 'features', 'best_for', 'limits', 'dose', 'supports', 'say']);
+    expect(GUIDE_SECTION_ORDER).toEqual(['what', 'why', 'features', 'best_for', 'limits', 'dose', 'supports', 'say', 'sources']);
     for (const language of CUSTOMER_LANGUAGES) {
       for (const key of [...CARD_SECTION_ORDER, ...GUIDE_SECTION_ORDER]) {
         expect(CARD_COPY[language].sections[key], `${language} ${key}`).toBeTruthy();
@@ -127,6 +127,7 @@ describe('effect-claim blocklist', () => {
     expect(isClaimCheckedField('claim')).toBe(false);
     expect(isClaimCheckedField('what')).toBe(true);
     expect(isClaimCheckedField('supports')).toBe(true);
+    expect(isClaimCheckedField('sources')).toBe(false);
   });
 
   it('flags Traditional Chinese effect words', () => {

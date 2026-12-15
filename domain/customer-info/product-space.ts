@@ -2,7 +2,7 @@
 // parser, the import and the tests share one reading of the export.
 // Server/script only (uses node:crypto); the client never imports it.
 import { createHash } from 'node:crypto';
-import type { FieldKey, ProductType, RiskClass } from './customer-info';
+import { safeSourceUrl, type FieldKey, type ProductType, type RiskClass } from './customer-info';
 
 export const IMPORT_SOURCE = 'product-space-v32';
 
@@ -38,7 +38,24 @@ export type ProductSpaceRecord = {
   supports: Record<ProductSpaceLang, string[]> & Partial<Record<TranslationLang, string[]>>;
   /** Why this record's ko/th rows wait as drafts for an admin instead of going live. */
   translationReview?: string;
+  /** Official Japanese pages the text was checked against (PMDA, 消費者庁, the maker); best first. */
+  sources?: ProductSpaceSource[];
 };
+
+export const SOURCE_KINDS = ['pmda', 'caa', 'maker'] as const;
+export type ProductSpaceSource = { title: string; url: string; kind: (typeof SOURCE_KINDS)[number] };
+
+/** One `title | url` line per source; throws on anything that is not an official https page. */
+export function sourceLines(record: Pick<ProductSpaceRecord, 'id' | 'sources'>): string {
+  return (record.sources ?? []).map((source) => {
+    const title = source.title.trim();
+    const url = safeSourceUrl(source.url);
+    if (!url || url !== source.url) throw new Error(`${record.id}: source url must be an absolute https link: ${source.url}`);
+    if (!title || /[\n\r]| \| /.test(title)) throw new Error(`${record.id}: source title must be one line without " | ": ${source.title}`);
+    if (!(SOURCE_KINDS as readonly string[]).includes(source.kind)) throw new Error(`${record.id}: unknown source kind ${source.kind}`);
+    return `${title} | ${url}`;
+  }).join('\n');
+}
 
 export type ProductSpaceTranslation = { text: ProductSpaceText; supports: string[] };
 export type ProductSpaceTranslationEntry = Partial<Record<TranslationLang, ProductSpaceTranslation>> & {
@@ -229,6 +246,7 @@ const TEXT_FIELDS: Array<[keyof ProductSpaceText, FieldKey]> = [
 /** One row per language and field; lists become one line per bullet; empty fields are skipped. */
 export function buildImportRows(record: ProductSpaceRecord): ImportRow[] {
   const rows: ImportRow[] = [];
+  const sources = sourceLines(record);
   for (const language of IMPORT_LANGS) {
     const text = record.text[language];
     if (!text) continue;
@@ -239,6 +257,8 @@ export function buildImportRows(record: ProductSpaceRecord): ImportRow[] {
     }
     const supports = (record.supports[language] ?? []).join('\n').trim();
     if (supports) rows.push(withReview(record, { language, field_key: 'supports', body: supports }));
+    // The official pages are Japanese, so every language shows the same lines.
+    if (sources) rows.push(withReview(record, { language, field_key: 'sources', body: sources }));
   }
   return rows;
 }

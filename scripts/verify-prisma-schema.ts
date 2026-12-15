@@ -90,7 +90,7 @@ export const expectedSchemaSemantics = {
     { name: 'products_product_type_check', definitionIncludes: ['product_type', 'medicine', 'kampo', 'supplement', 'other'] },
     { name: 'products_risk_class_check', definitionIncludes: ['risk_class', 'class2', 'designated2', 'class3', 'quasi_drug', 'food'] },
     { name: 'product_customer_info_language_check', definitionIncludes: ['language', 'ja', 'en', 'zh-hans', 'zh-hant'] },
-    { name: 'product_customer_info_field_key_check', definitionIncludes: ['field_key', 'unique_features', 'purpose', 'risks', 'ingredients', 'what', 'best_for', 'supports', 'say'] },
+    { name: 'product_customer_info_field_key_check', definitionIncludes: ['field_key', 'unique_features', 'purpose', 'risks', 'ingredients', 'what', 'best_for', 'supports', 'say', 'sources'] },
     { name: 'product_customer_info_item_key_check', definitionIncludes: ['item_key'] },
     { name: 'product_customer_info_status_check', definitionIncludes: ['status', 'draft', 'published', 'rejected', 'stale'] },
     { name: 'product_customer_info_published_reviewed', definitionIncludes: ['published', 'reviewed_by is not null', 'reviewed_at is not null'] },
