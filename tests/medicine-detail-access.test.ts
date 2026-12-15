@@ -186,4 +186,11 @@ describe('pages and device cache (source checks)', () => {
     expect(cache).toContain('if (keep.has(product.product_id)) await cards.put(product);');
     expect(cache).toContain('restricted_product_ids');
   });
+
+  it('replaces the offline app shell so phones reload into the new cache code', () => {
+    // A new worker deletes the old page and script caches and reloads open windows.
+    const worker = source('public/sw.js');
+    expect(worker).toContain("const CACHE_VERSION = 'sugi-pwa-v25';");
+    expect(worker).toContain('client.navigate(client.url)');
+  });
 });
