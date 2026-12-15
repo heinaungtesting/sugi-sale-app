@@ -54,6 +54,7 @@ const FIELD_LABELS: Record<FieldKey, string> = {
   dose: '用法',
   supports: 'その他の成分',
   say: '接客フレーズ',
+  sources: '公式情報（確認元）',
 };
 
 const LANGUAGE_LABELS: Record<ContentLanguage, string> = { ja: '日本語', en: 'English', 'zh-Hans': '简体中文', 'zh-Hant': '繁體中文', ko: '한국어', th: 'ไทย' };
