@@ -4,8 +4,10 @@ import { pool, query, queryOne } from '@/lib/db';
 import {
   buildCards,
   findBlockedClaims,
+  isMedicineClassification,
   isClaimCheckedField,
   requiresClaimBlocklist,
+  type CardAccess,
   type ContentLanguage,
   type CustomerInfoCard,
   type CustomerInfoRow,
@@ -19,6 +21,7 @@ import {
   type RowStatus,
 } from '@/domain/customer-info/customer-info';
 import type { DraftRequestProduct } from '@/domain/customer-info/hermes';
+import { isMedicineGalleryItem } from '@/lib/product-gallery';
 
 export function hashJaBody(body: string): string {
   return createHash('sha256').update(body, 'utf8').digest('hex');
@@ -83,16 +86,30 @@ async function loadCardSources(productIds: number[]): Promise<ProductCardSource[
   }));
 }
 
+/**
+ * A medicine's card text (dose, limits, who should not take it) is for admins
+ * only. A product counts as a medicine by its badge classification or when any
+ * of its catalogue items is a medicine in the Product Space export, so a
+ * product left at the default classification is still covered.
+ */
+export function isMedicineSource(source: Pick<ProductCardSource, 'product_type' | 'risk_class' | 'rows'>): boolean {
+  return isMedicineClassification(source.product_type, source.risk_class)
+    || source.rows.some((row) => row.item_key !== '' && isMedicineGalleryItem(row.item_key));
+}
+
 export type CardLookup =
   | { status: 'not_found' }
   | { status: 'unavailable'; available_languages: CustomerLanguage[] }
+  /** A medicine with a card, read by staff without medicine access: no text is returned. */
+  | { status: 'restricted' }
   | { status: 'ok'; items: CustomerInfoCard[] };
 
 /** Every item card the product has in one language ('' item first). */
-export async function getCustomerInfoCards(productId: number, language: CustomerLanguage): Promise<CardLookup> {
+export async function getCustomerInfoCards(productId: number, language: CustomerLanguage, access: CardAccess): Promise<CardLookup> {
   const [source] = await loadCardSources([productId]);
   if (!source) return { status: 'not_found' };
   const cards = buildCards(source);
+  if (!access.medicineDetail && isMedicineSource(source) && Object.keys(cards).length > 0) return { status: 'restricted' };
   const items = cards[language];
   if (!items?.length) return { status: 'unavailable', available_languages: Object.keys(cards) as CustomerLanguage[] };
   return { status: 'ok', items };
@@ -103,6 +120,8 @@ export type ItemCards = {
   product_name: string;
   /** The item's published card per language; a language without one is left out. */
   cards: Partial<Record<CustomerLanguage, CustomerInfoCard>>;
+  /** True when the item is a medicine and the viewer may not read its text (cards is then empty). */
+  restricted: boolean;
 };
 
 /**
@@ -110,7 +129,7 @@ export type ItemCards = {
  * the product gallery. Same filters as the ⓘ card: active shared products and
  * published rows only, so drafts held for review never show here.
  */
-export async function getItemCards(itemKey: string): Promise<ItemCards | null> {
+export async function getItemCards(itemKey: string, access: CardAccess): Promise<ItemCards | null> {
   const owner = await queryOne<{ product_id: string }>(
     `SELECT pci.product_id
      FROM product_customer_info pci
@@ -123,13 +142,16 @@ export async function getItemCards(itemKey: string): Promise<ItemCards | null> {
   if (!owner) return null;
   const [source] = await loadCardSources([Number(owner.product_id)]);
   if (!source) return null;
+  if (!access.medicineDetail && (isMedicineSource(source) || isMedicineGalleryItem(itemKey))) {
+    return { product_id: source.product_id, product_name: source.product_name, cards: {}, restricted: true };
+  }
   const byLanguage = buildCards(source);
   const cards: Partial<Record<CustomerLanguage, CustomerInfoCard>> = {};
   for (const [language, items] of Object.entries(byLanguage) as [CustomerLanguage, CustomerInfoCard[]][]) {
     const card = items.find((item) => item.item_key === itemKey);
     if (card) cards[language] = card;
   }
-  return { product_id: source.product_id, product_name: source.product_name, cards };
+  return { product_id: source.product_id, product_name: source.product_name, cards, restricted: false };
 }
 
 /**
@@ -151,10 +173,17 @@ export async function listPhotoItemKeysByProduct(): Promise<Array<{ product_id: 
 export type CustomerInfoBundle = {
   version: number;
   products: Array<{ product_id: number; cards: Partial<Record<CustomerLanguage, CustomerInfoCard[]>> }>;
-  /** Every product that currently has a card; the client drops anything else. */
+  /** Every product whose card the device may keep; the client drops anything else. */
   carded_product_ids: number[];
+  /** Medicines that have a card. Never sent in the bundle: their ⓘ asks the server each time. */
+  restricted_product_ids: number[];
 };
 
+/**
+ * The offline bundle never carries a medicine's card, for anyone: a phone can
+ * be shared or handed over, and cached text would outlive the server's admin
+ * check. Admins read medicine cards online through the per-product endpoint.
+ */
 export async function getCustomerInfoBundle(since: number): Promise<CustomerInfoBundle> {
   const versionRow = await queryOne<{ version: string }>(
     'SELECT COALESCE(MAX(content_version), 0)::text AS version FROM product_customer_info',
@@ -168,7 +197,9 @@ export async function getCustomerInfoBundle(since: number): Promise<CustomerInfo
     [since],
   );
   const changedSources = await loadCardSources(changed.map((row) => Number(row.product_id)));
-  const products = changedSources.map((source) => ({ product_id: source.product_id, cards: buildCards(source) }));
+  const products = changedSources
+    .filter((source) => !isMedicineSource(source))
+    .map((source) => ({ product_id: source.product_id, cards: buildCards(source) }));
 
   const publishedProducts = await query<{ product_id: string }>(
     `SELECT DISTINCT pci.product_id
@@ -179,10 +210,13 @@ export async function getCustomerInfoBundle(since: number): Promise<CustomerInfo
   const allSources = since > 0
     ? await loadCardSources(publishedProducts.map((row) => Number(row.product_id)))
     : changedSources;
-  const carded = allSources
-    .filter((source) => Object.keys(buildCards(source)).length > 0)
-    .map((source) => source.product_id);
-  return { version, products: products.filter((product) => Object.keys(product.cards).length > 0), carded_product_ids: carded };
+  const withCards = allSources.filter((source) => Object.keys(buildCards(source)).length > 0);
+  return {
+    version,
+    products: products.filter((product) => Object.keys(product.cards).length > 0),
+    carded_product_ids: withCards.filter((source) => !isMedicineSource(source)).map((source) => source.product_id),
+    restricted_product_ids: withCards.filter((source) => isMedicineSource(source)).map((source) => source.product_id),
+  };
 }
 
 // ── Review queue ─────────────────────────────────────────────────────────────

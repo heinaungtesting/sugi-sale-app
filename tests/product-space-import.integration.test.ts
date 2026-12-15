@@ -15,6 +15,9 @@ const record = (id: string) => structuredClone(all.find((candidate) => candidate
 const translated = (id: string, review?: string) => withTranslations([record(id)], { [id]: { ...translations[id], review } })[0];
 
 describe.skipIf(!databaseUrl)('Product Space import (PostgreSQL)', () => {
+
+// Medicine cards (guard-kowa) are admin-only; these checks read as an admin.
+const ADMIN = { medicineDetail: true };
   let pool: Pool;
   let importer: typeof import('@/repositories/product-space-import-repository');
   let repo: typeof import('@/repositories/customer-info-repository');
@@ -90,10 +93,12 @@ describe.skipIf(!databaseUrl)('Product Space import (PostgreSQL)', () => {
     const arougeClass = await pool.query('SELECT product_type, risk_class FROM products WHERE id = $1', [ids.arouge]);
     expect(arougeClass.rows[0]).toEqual({ product_type: 'other', risk_class: null });
     expect(report.classified).not.toContain(ids.arouge);
-    const arouge = await repo.getCustomerInfoCards(ids.arouge, 'en');
+    const arouge = await repo.getCustomerInfoCards(ids.arouge, 'en', ADMIN);
     expect(arouge.status === 'ok' && arouge.items.map((item) => item.item_key)).toEqual(['arouge-lip', 'arouge-liquid']);
-    const guardJa = await repo.getCustomerInfoCards(ids.guard, 'ja');
+    const guardJa = await repo.getCustomerInfoCards(ids.guard, 'ja', ADMIN);
     expect(guardJa).toMatchObject({ status: 'ok', items: [{ item_key: 'guard-kowa', layout: 'guide' }] });
+    expect(await repo.getCustomerInfoCards(ids.guard, 'ja', { medicineDetail: false })).toEqual({ status: 'restricted' });
+    expect(await repo.getCustomerInfoCards(ids.arouge, 'en', { medicineDetail: false })).toMatchObject({ status: 'ok' });
     const reviewed = await pool.query(`SELECT DISTINCT reviewed_by, generated_by FROM product_customer_info WHERE status = 'published'`);
     expect(reviewed.rows).toEqual([{ reviewed_by: String(ids.reviewer), generated_by: 'product-space-v32' }]);
     expect(await count(`SELECT count(*) FROM sugi_activity_logs WHERE action = 'product_space_import'`)).toBe(1);
@@ -108,12 +113,12 @@ describe.skipIf(!databaseUrl)('Product Space import (PostgreSQL)', () => {
   });
 
   it('publishes Korean and Thai, but holds reviewed products as drafts', async () => {
-    const guardKo = await repo.getCustomerInfoCards(ids.guard, 'ko');
+    const guardKo = await repo.getCustomerInfoCards(ids.guard, 'ko', ADMIN);
     expect(guardKo).toMatchObject({ status: 'ok', items: [{ item_key: 'guard-kowa', layout: 'guide' }] });
     expect(await count(`SELECT count(*) FROM product_customer_info WHERE product_id = $1 AND language = 'th' AND status = 'published'`, [ids.guard])).toBe(9);
     expect(await count(`SELECT count(*) FROM product_customer_info WHERE product_id = $1 AND language IN ('ko', 'th') AND status <> 'draft'`, [ids.supplement])).toBe(0);
     expect(await count(`SELECT count(*) FROM product_customer_info WHERE product_id = $1 AND language IN ('ko', 'th') AND status = 'draft'`, [ids.supplement])).toBeGreaterThan(0);
-    expect((await repo.getCustomerInfoCards(ids.supplement, 'ko')).status).not.toBe('ok');
+    expect((await repo.getCustomerInfoCards(ids.supplement, 'ko', ADMIN)).status).not.toBe('ok');
   });
 
   it('re-run is idempotent and keeps admin edits', async () => {

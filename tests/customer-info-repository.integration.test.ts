@@ -5,6 +5,9 @@ import type { Pool } from 'pg';
 // the Prisma migrations applied. Opt in with CUSTOMER_INFO_TEST_DATABASE_URL;
 // the suite TRUNCATEs product tables, so never point it at a shared database.
 const databaseUrl = process.env.CUSTOMER_INFO_TEST_DATABASE_URL;
+// The test product is a kampo (第2類) medicine: its text is admin-only.
+const ADMIN = { medicineDetail: true };
+const STAFF = { medicineDetail: false };
 
 describe.skipIf(!databaseUrl)('customer info repository (PostgreSQL)', () => {
   let repo: typeof import('@/repositories/customer-info-repository');
@@ -79,10 +82,10 @@ describe.skipIf(!databaseUrl)('customer info repository (PostgreSQL)', () => {
     for (const field of REQUIRED.slice(0, -1)) {
       expect((await repo.reviewCustomerInfoRow(await rowId('en', field), { action: 'approve', body: null }, reviewer)).ok).toBe(true);
     }
-    expect(await repo.getCustomerInfoCards(productId, 'en')).toEqual({ status: 'unavailable', available_languages: [] });
+    expect(await repo.getCustomerInfoCards(productId, 'en', ADMIN)).toEqual({ status: 'unavailable', available_languages: [] });
 
     await repo.reviewCustomerInfoRow(await rowId('en', 'ingredients'), { action: 'approve', body: null }, reviewer);
-    const lookup = await repo.getCustomerInfoCards(productId, 'en');
+    const lookup = await repo.getCustomerInfoCards(productId, 'en', ADMIN);
     expect(lookup.status).toBe('ok');
     if (lookup.status === 'ok') {
       expect(lookup.items).toHaveLength(1);
@@ -90,28 +93,38 @@ describe.skipIf(!databaseUrl)('customer info repository (PostgreSQL)', () => {
       expect(lookup.items[0].fields.unique_features).toBe('EN unique_features');
       expect(lookup.items[0].available_languages).toEqual(['en']);
     }
-    expect(await repo.getCustomerInfoCards(productId, 'zh-Hans')).toMatchObject({ status: 'unavailable' });
-    expect(await repo.getCustomerInfoCards(privateProductId, 'en')).toEqual({ status: 'not_found' });
+    expect(await repo.getCustomerInfoCards(productId, 'zh-Hans', ADMIN)).toMatchObject({ status: 'unavailable' });
+    expect(await repo.getCustomerInfoCards(privateProductId, 'en', ADMIN)).toEqual({ status: 'not_found' });
     const after = Number((await pool.query('SELECT COUNT(*) FROM enrichment_audit WHERE event = $1', ['customer_info_approve'])).rows[0].count);
     expect(after - before).toBe(REQUIRED.length * 2);
   });
 
-  it('puts published cards in the offline bundle', async () => {
+  it('hides a medicine card from staff without medicine access, on the server', async () => {
+    expect(await repo.getCustomerInfoCards(productId, 'en', STAFF)).toEqual({ status: 'restricted' });
+    // Every language answers the same, so staff can't tell which languages exist.
+    expect(await repo.getCustomerInfoCards(productId, 'zh-Hans', STAFF)).toEqual({ status: 'restricted' });
+    expect(await repo.getCustomerInfoCards(privateProductId, 'en', STAFF)).toEqual({ status: 'not_found' });
+  });
+
+  it('never puts a medicine card in the offline bundle, only its id', async () => {
     const bundle = await repo.getCustomerInfoBundle(0);
-    expect(bundle.carded_product_ids).toEqual([productId]);
-    expect(bundle.products[0].cards.en?.[0].fields.purpose).toBe('EN purpose');
-    expect(await repo.getCustomerInfoBundle(bundle.version)).toMatchObject({ products: [], carded_product_ids: [productId] });
+    expect(bundle.products).toEqual([]);
+    expect(bundle.carded_product_ids).toEqual([]);
+    expect(bundle.restricted_product_ids).toEqual([productId]);
+    expect(JSON.stringify(bundle)).not.toContain('EN purpose');
+    expect(await repo.getCustomerInfoBundle(bundle.version)).toMatchObject({ products: [], carded_product_ids: [], restricted_product_ids: [productId] });
   });
 
   it('marks translations stale and hides the card when the Japanese source changes', async () => {
     const { version } = await repo.getCustomerInfoBundle(0);
     const result = await repo.reviewCustomerInfoRow(await rowId('ja', 'purpose'), { action: 'approve', body: 'JA purpose (改訂)' }, reviewer);
     expect(result.ok && result.staled_row_ids).toEqual([await rowId('en', 'purpose')]);
-    expect(await repo.getCustomerInfoCards(productId, 'en')).toMatchObject({ status: 'unavailable' });
+    expect(await repo.getCustomerInfoCards(productId, 'en', ADMIN)).toMatchObject({ status: 'unavailable' });
 
     const bundle = await repo.getCustomerInfoBundle(version);
     expect(bundle.version).toBeGreaterThan(version);
     expect(bundle.carded_product_ids).toEqual([]);
+    expect(bundle.restricted_product_ids).toEqual([]);
   });
 
   it('rejects with a reason and audits it', async () => {
@@ -140,7 +153,7 @@ describe.skipIf(!databaseUrl)('customer info repository (PostgreSQL)', () => {
     expect(result.ok).toBe(true);
     const guide = await pool.query(`SELECT DISTINCT status FROM product_customer_info WHERE product_id = $1 AND item_key = 'kakkonto-guide'`, [productId]);
     expect(guide.rows).toEqual([{ status: 'published' }]);
-    const lookup = await repo.getCustomerInfoCards(productId, 'ja');
+    const lookup = await repo.getCustomerInfoCards(productId, 'ja', ADMIN);
     expect(lookup).toMatchObject({ status: 'ok', items: [{ item_key: 'kakkonto-guide', layout: 'guide' }] });
   });
 

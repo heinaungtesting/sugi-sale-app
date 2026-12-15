@@ -62,7 +62,7 @@ describe('product gallery pages source contract', () => {
     expect(grid).toContain("loading={index < 6 ? 'eager' : 'lazy'}");
     const detail = source('app/products/[id]/page.tsx');
     expect(detail).toContain('notFound()');
-    expect(detail).toContain('getItemCards(product.id)');
+    expect(detail).toContain('getItemCards(product.id, access)');
     expect(detail).toContain('href="/products"');
   });
 

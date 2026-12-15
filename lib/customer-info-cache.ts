@@ -6,10 +6,14 @@ import { isCustomerLanguage, type CustomerInfoCard, type CustomerLanguage } from
 
 // Published customer cards cached on the device so the card opens with no
 // signal (FR offline). Cards are shared catalog content, not per-user data.
+// Medicine cards are never cached: only admins may read them, and the server
+// checks that on every open. The device keeps just their product ids so the ⓘ
+// button still shows.
 
 const DB_NAME = 'sugi-customer-info';
 // v2: a product holds a list of item cards per language (Product Space import).
-const DB_VERSION = 2;
+// v3: medicine cards leave the cache; the upgrade drops anything cached before.
+const DB_VERSION = 3;
 const SYNC_INTERVAL_MS = 6 * 60 * 60 * 1000;
 const CACHE_OPEN_TIMEOUT_MS = 1500;
 export const CARD_LANGUAGE_STORAGE_KEY = 'sugi-customer-info-language';
@@ -20,11 +24,13 @@ type BundleResponse = {
   version: number;
   products: CachedProductCards[];
   carded_product_ids: number[];
+  /** Medicines with a card: ids only, their text is read online each time. */
+  restricted_product_ids?: number[];
 };
 
 interface CustomerInfoDb extends DBSchema {
   cards: { key: number; value: CachedProductCards };
-  meta: { key: string; value: { key: string; version: number; syncedAt: number } };
+  meta: { key: string; value: { key: string; version: number; syncedAt: number; restrictedIds?: number[] } };
 }
 
 let dbPromise: Promise<IDBPDatabase<CustomerInfoDb>> | null = null;
@@ -38,8 +44,8 @@ function db() {
   if (!dbPromise) {
     dbPromise = openDB<CustomerInfoDb>(DB_NAME, DB_VERSION, {
       upgrade(database, oldVersion) {
-        // Older caches hold one card per language: drop them and the sync
-        // version so the next sync is a full one in the new shape.
+        // Older caches hold one card per language (v1) or medicine text (v2):
+        // drop them and the sync version so the next sync is a full one.
         if (oldVersion >= 1) {
           database.deleteObjectStore('cards');
           database.deleteObjectStore('meta');
@@ -83,7 +89,7 @@ async function loadCachedIndex(): Promise<void> {
     const database = await db();
     const [keys, meta] = await Promise.all([database.getAllKeys('cards'), database.get('meta', 'bundle')]);
     lastSyncAt = meta?.syncedAt ?? 0;
-    publish(new Set(keys.map(Number)));
+    publish(new Set([...keys.map(Number), ...(meta?.restrictedIds ?? [])]));
   } catch {
     // IndexedDB unavailable (private mode): the card still opens online.
   }
@@ -104,18 +110,21 @@ export function syncCustomerInfo(options: { force?: boolean } = {}): Promise<voi
       if (!response.ok) return;
       const bundle = await response.json() as BundleResponse;
       const keep = new Set(bundle.carded_product_ids);
+      const restrictedIds = (bundle.restricted_product_ids ?? []).filter((id) => Number.isSafeInteger(id));
       const tx = database.transaction(['cards', 'meta'], 'readwrite');
       const cards = tx.objectStore('cards');
       for (const key of await cards.getAllKeys()) {
         if (!keep.has(Number(key))) await cards.delete(key);
       }
-      for (const product of bundle.products) await cards.put(product);
+      for (const product of bundle.products) {
+        if (keep.has(product.product_id)) await cards.put(product);
+      }
       const syncedAt = Date.now();
-      await tx.objectStore('meta').put({ key: 'bundle', version: bundle.version, syncedAt });
+      await tx.objectStore('meta').put({ key: 'bundle', version: bundle.version, syncedAt, restrictedIds });
       await tx.done;
       lastSyncAt = syncedAt;
       syncedThisSession = true;
-      publish(keep);
+      publish(new Set([...keep, ...restrictedIds]));
     } catch {
       // Offline or server error: keep serving the cached cards.
     } finally {

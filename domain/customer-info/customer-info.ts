@@ -520,3 +520,31 @@ export function badgeText(card: Pick<CustomerInfoCard, 'language' | 'product_typ
   const type = copy.productType[card.product_type];
   return card.risk_class ? `${type} (${copy.riskClass[card.risk_class]})` : type;
 }
+
+// ── Medicine detail access ───────────────────────────────────────────────────
+// Dose, limits and who should not take an OTC medicine are for a 薬剤師 or
+// 登録販売者 to explain (薬機法 36条の10), so a medicine's card text is served to
+// admin accounts only. Other staff still see and log the product itself.
+
+/** Product types that are 医薬品: OTC medicines and OTC kampo. */
+export const MEDICINE_PRODUCT_TYPES = ['medicine', 'kampo'] as const satisfies readonly ProductType[];
+/** 第2類, 指定第2類 and 第3類 医薬品; quasi-drugs and foods stay open to all staff. */
+export const MEDICINE_RISK_CLASSES = ['class2', 'designated2', 'class3'] as const satisfies readonly RiskClass[];
+
+export type CardAccess = { medicineDetail: boolean };
+
+export function isMedicineClassification(productType: ProductType | string | null, riskClass: RiskClass | string | null): boolean {
+  return (MEDICINE_PRODUCT_TYPES as readonly string[]).includes(productType ?? '')
+    || (MEDICINE_RISK_CLASSES as readonly string[]).includes(riskClass ?? '');
+}
+
+/** Only admin accounts may read a medicine's card text. */
+export function cardAccessFor(user: { role: string } | null | undefined): CardAccess {
+  return { medicineDetail: user?.role === 'admin' };
+}
+
+/** Shown to staff in place of a medicine's card text. */
+export const MEDICINE_RESTRICTED_COPY = {
+  ja: 'この医薬品の説明は、薬剤師・登録販売者にご確認ください。',
+  en: 'Please ask a pharmacist or registered seller about this medicine.',
+} as const;
