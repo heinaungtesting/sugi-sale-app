@@ -8,7 +8,9 @@ import {
   GUIDE_SECTION_ORDER,
   LIST_FIELDS,
   MEDICINE_RESTRICTED_COPY,
+  SOURCE_FIELD,
   badgeText,
+  parseSourceLines,
   selectCard,
   type CustomerInfoCard as Card,
   type CustomerLanguage,
@@ -41,6 +43,22 @@ export function CustomerInfoSection({ field, card }: { field: Exclude<FieldKey, 
   if (!body) return null;
   const copy = CARD_COPY[card.language];
   const isList = (LIST_FIELDS as readonly string[]).includes(field);
+  if (field === SOURCE_FIELD) {
+    const links = parseSourceLines(body);
+    if (links.length === 0) return null;
+    return (
+      <section className={`customer-info-section customer-info-${field}`}>
+        <h3>{copy.sections[field]}</h3>
+        <ul>
+          {links.map((link) => (
+            <li key={link.url}>
+              <a href={link.url} target="_blank" rel="noopener noreferrer" lang="ja">{link.title}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  }
   return (
     <section className={`customer-info-section customer-info-${field}`}>
       <h3>{copy.sections[field]}</h3>

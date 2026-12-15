@@ -69,3 +69,19 @@ describe('Korean and Thai content migration', () => {
     expect(migration).not.toMatch(/^\s*(?:INSERT|UPDATE|DELETE|DROP TABLE|TRUNCATE)\b/im);
   });
 });
+
+describe('Official sources field migration', () => {
+  it('only widens the field key check to sources', () => {
+    const migration = readFileSync(
+      join(process.cwd(), 'prisma/migrations/20261215_customer_info_sources/migration.sql'),
+      'utf8',
+    );
+    expect(migration).toMatch(/^BEGIN;/m);
+    expect(migration).toMatch(/^COMMIT;/m);
+    expect(migration).toContain('DROP CONSTRAINT IF EXISTS "product_customer_info_field_key_check"');
+    for (const key of ['display_name', 'unique_features', 'claim', 'what', 'features', 'supports', 'say', 'sources']) {
+      expect(migration).toContain(`'${key}'`);
+    }
+    expect(migration).not.toMatch(/^\s*(?:INSERT|UPDATE|DELETE|DROP TABLE|TRUNCATE)\b/im);
+  });
+});

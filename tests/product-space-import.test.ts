@@ -18,9 +18,9 @@ const byId = (id: string) => records.find((record) => record.id === id)!;
 const translations = load('data/product-space/translations.json') as ProductSpaceTranslations;
 
 describe('Product Space import rows', () => {
-  it('turns one product into nine fields in four languages', () => {
+  it('turns one product into ten fields in four languages', () => {
     const rows = buildImportRows(byId('guard-kowa'));
-    expect(rows).toHaveLength(36);
+    expect(rows).toHaveLength(40);
     const features = rows.find((row) => row.language === 'en' && row.field_key === 'features')!;
     expect(features.body.split('\n')).toHaveLength(12);
     expect(rows.find((row) => row.language === 'zh-Hant' && row.field_key === 'display_name')?.body).toBe('The Guard Kowa 整腸片 α³+');

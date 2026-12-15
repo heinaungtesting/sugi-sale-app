@@ -16,11 +16,13 @@ export const OPTIONAL_FIELDS = ['kampo_formula', 'claim'] as const;
 export const HERMES_FIELD_KEYS = [...REQUIRED_FIELDS, ...OPTIONAL_FIELDS] as const;
 // Guide cards come from the Product Space export: every language is its own
 // reviewed text (no Japanese source), and one product can carry several items.
-export const GUIDE_FIELDS = ['what', 'why', 'features', 'best_for', 'limits', 'dose', 'supports', 'say'] as const;
+export const GUIDE_FIELDS = ['what', 'why', 'features', 'best_for', 'limits', 'dose', 'supports', 'say', 'sources'] as const;
 export const GUIDE_REQUIRED_FIELDS = ['display_name', 'what', 'limits'] as const;
 export const FIELD_KEYS = [...HERMES_FIELD_KEYS, ...GUIDE_FIELDS] as const;
 /** Stored as one line per bullet. */
-export const LIST_FIELDS = ['features', 'supports'] as const;
+export const LIST_FIELDS = ['features', 'supports', 'sources'] as const;
+/** Official pages the text was checked against: one `title | https://…` per line, the same in every language. */
+export const SOURCE_FIELD = 'sources' as const;
 /** Safety text: allowed to say "consult a doctor if under treatment". */
 export const CAUTION_FIELDS = ['limits', 'dose', 'risks'] as const;
 
@@ -103,7 +105,33 @@ export function isHermesFieldKey(value: unknown): value is HermesFieldKey {
 
 /** Caution text and registered claims are never run through the effect-word blocklist. */
 export function isClaimCheckedField(field: FieldKey): boolean {
-  return field !== 'claim' && !(CAUTION_FIELDS as readonly string[]).includes(field);
+  // Source lines are page titles and links, not our claims about the product.
+  return field !== 'claim' && field !== SOURCE_FIELD && !(CAUTION_FIELDS as readonly string[]).includes(field);
+}
+
+export type SourceLink = { title: string; url: string };
+
+/** Only absolute https links are ever shown; anything else on a line is dropped. */
+export function safeSourceUrl(value: string): string | null {
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === 'https:' && url.hostname.includes('.') && !url.username && !url.password ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Parses a `sources` body (`title | url` per line) into safe links. */
+export function parseSourceLines(body: string): SourceLink[] {
+  const links: SourceLink[] = [];
+  for (const line of body.split('\n')) {
+    const cut = line.lastIndexOf(' | ');
+    if (cut < 0) continue;
+    const url = safeSourceUrl(line.slice(cut + 3));
+    const title = line.slice(0, cut).trim();
+    if (url && title) links.push({ title, url });
+  }
+  return links;
 }
 
 function publishedFields(rows: CustomerInfoRow[], itemKey: string, language: CustomerLanguage) {
@@ -362,6 +390,7 @@ export const CARD_COPY = {
       dose: 'How to use',
       supports: 'Also in this product',
       say: 'Say to the customer',
+      sources: 'Official sources',
     },
     productType: { medicine: 'Pharmacy medicine', kampo: 'Kampo medicine', supplement: 'Food supplement', other: 'Product' },
     riskClass: {
@@ -390,6 +419,7 @@ export const CARD_COPY = {
       dose: '用法用量',
       supports: '其他成分',
       say: '对顾客说',
+      sources: '官方资料来源',
     },
     productType: { medicine: '药店药品', kampo: '汉方药', supplement: '保健食品', other: '商品' },
     riskClass: {
@@ -418,6 +448,7 @@ export const CARD_COPY = {
       dose: '用法用量',
       supports: '其他成分',
       say: '對顧客說',
+      sources: '官方資料來源',
     },
     productType: { medicine: '藥局藥品', kampo: '漢方藥', supplement: '保健食品', other: '商品' },
     riskClass: {
@@ -446,6 +477,7 @@ export const CARD_COPY = {
       dose: '사용 방법',
       supports: '그 밖의 성분',
       say: '고객에게 할 말',
+      sources: '공식 정보 출처',
     },
     productType: { medicine: '일반의약품', kampo: '한방약', supplement: '건강식품', other: '상품' },
     riskClass: {
@@ -474,6 +506,7 @@ export const CARD_COPY = {
       dose: 'วิธีใช้',
       supports: 'ส่วนประกอบอื่น ๆ',
       say: 'สิ่งที่บอกลูกค้า',
+      sources: 'แหล่งข้อมูลทางการ',
     },
     productType: { medicine: 'ยาจำหน่ายในร้านยา', kampo: 'ยาคัมโป', supplement: 'อาหารเสริม', other: 'สินค้า' },
     riskClass: {
@@ -502,6 +535,7 @@ export const CARD_COPY = {
       dose: '使い方',
       supports: 'その他の成分',
       say: 'お客様へのひとこと',
+      sources: '公式情報（確認元）',
     },
     productType: { medicine: '一般用医薬品', kampo: '漢方薬', supplement: '健康食品', other: '商品' },
     riskClass: {
