@@ -56,7 +56,7 @@ describe('customer info UI contract', () => {
 
   it('drops the old single-card offline cache when the cache shape changes', () => {
     const cache = source('lib/customer-info-cache.ts');
-    expect(cache).toContain('const DB_VERSION = 2;');
+    expect(cache).toContain('const DB_VERSION = 3;');
     expect(cache).toContain("deleteObjectStore('cards')");
     expect(cache).toContain('CustomerInfoCard[]');
   });
