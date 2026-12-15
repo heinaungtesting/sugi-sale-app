@@ -91,6 +91,23 @@ describe('GET /api/products/[id]/customer-info', () => {
     expect(bad.status).toBe(400);
   });
 
+  it('refuses a medicine card to staff with 403 and no text, and asks the repository with staff access', async () => {
+    mocks.currentUser.mockResolvedValue(staff);
+    mocks.getCustomerInfoCards.mockResolvedValue({ status: 'restricted' });
+    const response = await readCard(new Request('http://localhost/api/products/146/customer-info?lang=en'), params({ id: '146' }));
+    expect(response.status).toBe(403);
+    expect(await response.json()).toEqual({ error: 'medicine_restricted' });
+    expect(mocks.getCustomerInfoCards).toHaveBeenCalledWith(146, 'en', { medicineDetail: false });
+  });
+
+  it('asks the repository with medicine access for admins', async () => {
+    mocks.currentUser.mockResolvedValue(admin);
+    mocks.getCustomerInfoCards.mockResolvedValue({ status: 'ok', items: [{ product_id: 146, item_key: 'guard-kowa' }] });
+    const response = await readCard(new Request('http://localhost/api/products/146/customer-info?lang=en'), params({ id: '146' }));
+    expect(response.status).toBe(200);
+    expect(mocks.getCustomerInfoCards).toHaveBeenCalledWith(146, 'en', { medicineDetail: true });
+  });
+
   it('never logs a sale', async () => {
     mocks.currentUser.mockResolvedValue(staff);
     mocks.getCustomerInfoCards.mockResolvedValue({ status: 'ok', items: [] });

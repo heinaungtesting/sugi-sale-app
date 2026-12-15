@@ -7,6 +7,7 @@ import {
   CUSTOMER_LANGUAGES,
   GUIDE_SECTION_ORDER,
   LIST_FIELDS,
+  MEDICINE_RESTRICTED_COPY,
   badgeText,
   selectCard,
   type CustomerInfoCard as Card,
@@ -16,17 +17,23 @@ import {
 import { getCachedCards, readCardLanguage, saveCardLanguage } from '@/lib/customer-info-cache';
 
 type Cards = Partial<Record<CustomerLanguage, Card[]>>;
+/** restricted: a medicine this account may not read. offline: no answer from the server. */
+type Fetched = { cards: Cards; restricted: boolean; offline: boolean };
 
-async function fetchCards(productId: number): Promise<Cards> {
+async function fetchCards(productId: number): Promise<Fetched> {
   const cards: Cards = {};
+  let restricted = false;
+  let answered = false;
   await Promise.all(CUSTOMER_LANGUAGES.map(async (language) => {
     const response = await fetch(`/api/products/${productId}/customer-info?lang=${language}`, { cache: 'no-store' }).catch(() => null);
+    if (response) answered = true;
+    if (response?.status === 403) restricted = true;
     if (response?.status === 200) {
       const { items } = await response.json() as { items: Card[] };
       if (items.length > 0) cards[language] = items;
     }
   }));
-  return cards;
+  return { cards: restricted ? {} : cards, restricted, offline: !answered };
 }
 
 export function CustomerInfoSection({ field, card }: { field: Exclude<FieldKey, 'display_name'>; card: Card }) {
@@ -55,6 +62,8 @@ export function CustomerInfoSection({ field, card }: { field: Exclude<FieldKey, 
  */
 export function CustomerInfoCard({ productId, productName, onClose }: { productId: number; productName: string; onClose: () => void }) {
   const [cards, setCards] = useState<Cards | null>(null);
+  const [restricted, setRestricted] = useState(false);
+  const [offline, setOffline] = useState(false);
   const [language, setLanguage] = useState<CustomerLanguage>('en');
   const [itemKey, setItemKey] = useState<string | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -70,7 +79,10 @@ export function CustomerInfoCard({ productId, productName, onClose }: { productI
         return;
       }
       const fetched = await fetchCards(productId);
-      if (!cancelled) setCards(fetched);
+      if (cancelled) return;
+      setRestricted(fetched.restricted);
+      setOffline(fetched.offline);
+      setCards(fetched.cards);
     })();
     return () => {
       cancelled = true;
@@ -132,6 +144,18 @@ export function CustomerInfoCard({ productId, productName, onClose }: { productI
 
         {cards === null ? (
           <p className="customer-info-status" aria-live="polite">…</p>
+        ) : restricted ? (
+          <div className="customer-info-status medicine-restricted" role="note">
+            <h2 id="customer-info-title" lang="ja">{productName}</h2>
+            <p lang="ja">{MEDICINE_RESTRICTED_COPY.ja}</p>
+            <p lang="en">{MEDICINE_RESTRICTED_COPY.en}</p>
+          </div>
+        ) : items.length === 0 && offline ? (
+          <div className="customer-info-status">
+            <h2 id="customer-info-title" lang="ja">{productName}</h2>
+            <p lang="ja">オフラインのため表示できません。電波のある場所で開いてください。</p>
+            <p>You are offline. Open this again when you have a signal.</p>
+          </div>
         ) : items.length === 0 ? (
           <div className="customer-info-status">
             <h2 id="customer-info-title" lang="ja">{productName}</h2>

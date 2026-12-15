@@ -6,6 +6,7 @@ import {
   CARD_SECTION_ORDER,
   CUSTOMER_LANGUAGES,
   GUIDE_SECTION_ORDER,
+  MEDICINE_RESTRICTED_COPY,
   badgeText,
   type CustomerInfoCard,
   type CustomerLanguage,
@@ -13,16 +14,31 @@ import {
 import { CustomerInfoSection } from '@/components/CustomerInfoCard';
 import { readCardLanguage, saveCardLanguage } from '@/lib/customer-info-cache';
 
-type Props = { cards: Partial<Record<CustomerLanguage, CustomerInfoCard>> };
+type Props = {
+  cards: Partial<Record<CustomerLanguage, CustomerInfoCard>>;
+  /** A medicine viewed by staff without medicine access: the server sent no text. */
+  restricted?: boolean;
+  /** A medicine viewed by an admin: label the text as admin-only. */
+  adminOnly?: boolean;
+};
 
 /** The product's customer-info sections with the same language toggle as the ⓘ card. */
-export function ProductDetailClient({ cards }: Props) {
+export function ProductDetailClient({ cards, restricted = false, adminOnly = false }: Props) {
   const languages = CUSTOMER_LANGUAGES.filter((code) => cards[code]);
   const [language, setLanguage] = useState<CustomerLanguage>('ja');
 
   useEffect(() => {
     setLanguage(readCardLanguage());
   }, []);
+
+  if (restricted) {
+    return (
+      <div className="product-detail-empty medicine-restricted" role="note">
+        <strong lang="ja">{MEDICINE_RESTRICTED_COPY.ja}</strong>
+        <span lang="en">{MEDICINE_RESTRICTED_COPY.en}</span>
+      </div>
+    );
+  }
 
   if (languages.length === 0) {
     return (
@@ -59,6 +75,7 @@ export function ProductDetailClient({ cards }: Props) {
         ))}
       </div>
       <div className="customer-info-body">
+        {adminOnly && <p className="medicine-admin-only" lang="ja">管理者のみ表示 (医薬品)</p>}
         <header>
           <h3 className="product-detail-display-name">{card.fields.display_name}</h3>
           <p className="customer-info-badge">{badgeText(card)}</p>

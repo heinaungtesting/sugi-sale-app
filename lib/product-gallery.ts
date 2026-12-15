@@ -51,3 +51,10 @@ export function thumbSrc(id: string): string {
 export function fullSrc(id: string): string {
   return `/product-images/full/${id}.webp`;
 }
+
+const MEDICINE_ITEM_IDS: ReadonlySet<string> = new Set(PRODUCTS.filter((product) => product.category === 'medicine').map((product) => product.id));
+
+/** True when the catalogue item is an OTC medicine (its card text is for admins only). */
+export function isMedicineGalleryItem(id: string): boolean {
+  return MEDICINE_ITEM_IDS.has(id);
+}
