@@ -84,9 +84,9 @@ describe('Korean and Thai translations', () => {
 
   it('adds ko and th rows through the same import path', () => {
     const rows = buildImportRows(translated.find((record) => record.id === 'guard-kowa')!);
-    expect(rows).toHaveLength(54);
-    expect(rows.filter((row) => row.language === 'ko')).toHaveLength(9);
-    expect(rows.filter((row) => row.language === 'th')).toHaveLength(9);
+    expect(rows).toHaveLength(60);
+    expect(rows.filter((row) => row.language === 'ko')).toHaveLength(10);
+    expect(rows.filter((row) => row.language === 'th')).toHaveLength(10);
     const enFeatures = rows.find((row) => row.language === 'en' && row.field_key === 'features')!.body.split('\n');
     const koFeatures = rows.find((row) => row.language === 'ko' && row.field_key === 'features')!.body.split('\n');
     expect(koFeatures).toHaveLength(enFeatures.length);
