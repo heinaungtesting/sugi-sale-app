@@ -5,9 +5,10 @@ import {
   CARD_COPY,
   CARD_SECTION_ORDER,
   CUSTOMER_LANGUAGES,
-  GUIDE_SECTION_ORDER,
+  DETAIL_GUIDE_SECTION_ORDER,
   MEDICINE_RESTRICTED_COPY,
   badgeText,
+  customerSummary,
   type CustomerInfoCard,
   type CustomerLanguage,
 } from '@/domain/customer-info/customer-info';
@@ -16,14 +17,16 @@ import { readCardLanguage, saveCardLanguage } from '@/lib/customer-info-cache';
 
 type Props = {
   cards: Partial<Record<CustomerLanguage, CustomerInfoCard>>;
-  /** A medicine viewed by staff without medicine access: the server sent no text. */
+  /** A medicine this account may not read: the server sent no text. */
   restricted?: boolean;
-  /** A medicine viewed by an admin: label the text as admin-only. */
-  adminOnly?: boolean;
 };
 
-/** The product's customer-info sections with the same language toggle as the ⓘ card. */
-export function ProductDetailClient({ cards, restricted = false, adminOnly = false }: Props) {
+/**
+ * The product's customer text, shown to the customer on the detail page, with
+ * the same language toggle as the ⓘ card. Nothing here is for staff: no sale
+ * logging, no staff labels, no phrase for staff to read aloud.
+ */
+export function ProductDetailClient({ cards, restricted = false }: Props) {
   const languages = CUSTOMER_LANGUAGES.filter((code) => cards[code]);
   const [language, setLanguage] = useState<CustomerLanguage>('ja');
 
@@ -52,6 +55,7 @@ export function ProductDetailClient({ cards, restricted = false, adminOnly = fal
   const active = cards[language] ? language : languages[0];
   const card = cards[active]!;
   const copy = CARD_COPY[active];
+  const summary = card.layout === 'guide' ? customerSummary(card.fields.say) : '';
 
   function choose(next: CustomerLanguage) {
     setLanguage(next);
@@ -75,12 +79,12 @@ export function ProductDetailClient({ cards, restricted = false, adminOnly = fal
         ))}
       </div>
       <div className="customer-info-body">
-        {adminOnly && <p className="medicine-admin-only" lang="ja">管理者のみ表示 (医薬品)</p>}
         <header>
           <h3 className="product-detail-display-name">{card.fields.display_name}</h3>
           <p className="customer-info-badge">{badgeText(card)}</p>
         </header>
-        {(card.layout === 'guide' ? GUIDE_SECTION_ORDER : CARD_SECTION_ORDER).map((field) => (
+        {summary && <p className="product-detail-summary">{summary}</p>}
+        {(card.layout === 'guide' ? DETAIL_GUIDE_SECTION_ORDER : CARD_SECTION_ORDER).map((field) => (
           <CustomerInfoSection key={field} field={field} card={card} />
         ))}
         {card.product_type === 'supplement' && <p className="customer-info-note">{copy.supplementNote}</p>}
