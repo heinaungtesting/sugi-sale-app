@@ -45,12 +45,12 @@ describe('UX round two contracts', () => {
     expect(header).toContain('header-devices-link');
   });
 
-  it('connects 商品 with logging', () => {
+  it('keeps logging on Home and off the customer-facing product page', () => {
     const gallery = source('components/ProductGalleryClient.tsx');
     const detail = source('app/products/[id]/page.tsx');
     const home = source('app/page.tsx');
     expect(gallery).toContain('product-gallery-search');
-    expect(detail).toContain('<ProductLogButtons');
+    expect(detail).not.toContain('ProductLogButtons');
     expect(home).toContain('loadProductPhotoIds()');
   });
 });

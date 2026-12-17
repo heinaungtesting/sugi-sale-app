@@ -4,7 +4,6 @@ import { AppHeader } from '@/components/AppHeader';
 import { AppShell } from '@/components/AppShell';
 import { PageCard } from '@/components/PageCard';
 import { ProductDetailClient } from '@/components/ProductDetailClient';
-import { ProductLogButtons } from '@/components/ProductLogButtons';
 import { currentUser } from '@/lib/auth';
 import { cardAccessFor } from '@/domain/customer-info/customer-info';
 import { categoryLabel, fullSrc, getGalleryProduct, isMedicineGalleryItem } from '@/lib/product-gallery';
@@ -20,6 +19,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   if (!product) notFound();
   // Only published, reviewed text is shown; without it the page shows the photo alone.
   // A medicine's text (dose, limits) is served to admins only; other staff see a note.
+  // The page is a display for the customer: no sale logging or staff-only labels here.
   const access = cardAccessFor(user);
   const info = await getItemCards(product.id, access);
   const medicine = isMedicineGalleryItem(product.id) || Boolean(info?.restricted);
@@ -30,6 +30,12 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
       <AppHeader user={user} totalPoints={0} totalItems={0} activePage="products" showMetrics={false} />
       <PageCard className="product-detail-card" aria-label={product.nameJa}>
         <Link className="product-detail-back" href="/products">‹ 商品一覧へ戻る</Link>
+        <header className="product-detail-heading">
+          <span className="product-detail-category">{categoryLabel(product.category)}</span>
+          <h2 lang="ja">{product.nameJa}</h2>
+          {product.nameEn && <p lang="en">{product.nameEn}</p>}
+          {product.size && <p className="product-detail-size">内容量: {product.size}</p>}
+        </header>
         <figure className="product-detail-photo">
           <img
             src={fullSrc(product.id)}
@@ -39,14 +45,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             decoding="async"
           />
         </figure>
-        <header className="product-detail-heading">
-          <span className="product-detail-category">{categoryLabel(product.category)}</span>
-          <h2 lang="ja">{product.nameJa}</h2>
-          {product.nameEn && <p lang="en">{product.nameEn}</p>}
-          {product.size && <p className="product-detail-size">内容量: {product.size}</p>}
-        </header>
-        {info?.product_id ? <ProductLogButtons userId={user.id} productId={info.product_id} /> : null}
-        <ProductDetailClient cards={restricted ? {} : info?.cards ?? {}} restricted={restricted} adminOnly={medicine && access.medicineDetail} />
+        <ProductDetailClient cards={restricted ? {} : info?.cards ?? {}} restricted={restricted} />
       </PageCard>
     </AppShell>
   );

@@ -549,6 +549,25 @@ export const CARD_COPY = {
 export const CARD_SECTION_ORDER: Exclude<HermesFieldKey, 'display_name'>[] = ['unique_features', 'purpose', 'risks', 'ingredients', 'kampo_formula', 'claim'];
 export const GUIDE_SECTION_ORDER: (typeof GUIDE_FIELDS)[number][] = [...GUIDE_FIELDS];
 
+// ── Product detail page (customer display) ───────────────────────────────────
+// The detail page is shown to the customer, not read aloud by staff. The `say`
+// text is already written to the customer, so it leads the page as a short
+// summary (no "Say to the customer" heading, no quote marks) and is not
+// repeated in the section list.
+
+/** Guide sections on the detail page: `say` is shown as the summary instead. */
+export const DETAIL_GUIDE_SECTION_ORDER = GUIDE_SECTION_ORDER.filter((field) => field !== 'say');
+
+const QUOTE_PAIRS: Record<string, string> = { '“': '”', '"': '"', '「': '」', '『': '』', '„': '“', '«': '»' };
+
+/** The `say` text as a plain customer summary: drops one pair of quote marks wrapping the whole text. */
+export function customerSummary(say: string | undefined): string {
+  const text = (say ?? '').trim();
+  const close = QUOTE_PAIRS[text[0]];
+  if (close && text.length > 1 && text.endsWith(close)) return text.slice(1, -1).trim();
+  return text;
+}
+
 export function badgeText(card: Pick<CustomerInfoCard, 'language' | 'product_type' | 'risk_class'>): string {
   const copy = CARD_COPY[card.language];
   const type = copy.productType[card.product_type];
